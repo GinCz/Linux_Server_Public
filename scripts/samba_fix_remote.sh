@@ -16,7 +16,6 @@ SERVERS=(
     "109-RU-FastVDS:xxx.xxx.xxx.109:22:root"
     "STOLB-24:144.124.239.24:22:root"
     "PILIK-33:195.63.138.33:22:root"
-    "SO-38:144.124.233.38:22:root"
     "IONOS:82.223.116.38:22:root"
 )
 

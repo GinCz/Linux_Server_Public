@@ -87,7 +87,6 @@ curl -s -o /dev/null -w "%{http_code}\n" -H "User-Agent: Mozilla/5.0 (Windows NT
 | **STOLB-24** | `144.124.239.24` | VPN Node | 125 IPs | ACTIVE | ACTIVE (5 bans) | ??? OPERATIONAL |
 | **PILIK-33** | `195.63.138.33` | VPN Node | 125 IPs | ACTIVE | ACTIVE | ??? OPERATIONAL |
 | **ILYA-176** | `89.110.69.221` | VPN Node | 125 IPs | ACTIVE | ACTIVE | ??? OPERATIONAL |
-| **SO-38** | `144.124.233.38` | VPN Node | 125 IPs | ACTIVE | ACTIVE (14 bans) | ??? OPERATIONAL |
 
 ---
 

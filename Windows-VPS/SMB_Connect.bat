@@ -30,7 +30,6 @@ rem -- Launch all connections in parallel --
 for %%S in (
     "K:,AWS_12,18.195.117.12,skip"
     "N:,PILIK_33,195.63.138.33,skip"
-    "Q:,SO_38,144.124.233.38,skip"
     "W:,STOLB_24,144.124.239.24,skip"
 ) do (
     for /f "tokens=1-4 delims=," %%A in (%%S) do (
@@ -56,7 +55,6 @@ timeout /t 8 /nobreak >nul
 for %%S in (
     "K:,AWS_12,18.195.117.12"
     "N:,PILIK_33,195.63.138.33"
-    "Q:,SO_38,144.124.233.38"
     "W:,STOLB_24,144.124.239.24"
 ) do (
     for /f "tokens=1-3 delims=," %%A in (%%S) do (

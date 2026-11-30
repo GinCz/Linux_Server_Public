@@ -34,7 +34,6 @@ WHITELIST_IPS=(
   # VPN nodes
   "144.124.239.24"   # VPN STOLB_24
   "195.63.138.33"    # VPN PILIK_33
-  "144.124.233.38"   # VPN SO_38
   # Home IPs
   "185.100.197.16"   # Home IP
   "185.14.233.235"   # Home IP

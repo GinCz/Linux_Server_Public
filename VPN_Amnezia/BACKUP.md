@@ -271,10 +271,8 @@ rm /tmp/amnezia-awg_2026-04-10_12-19.tar.gz
 # ON SERVER 222:
 LATEST=$(ls -t /BACKUP/vpn/SO_38/*.tar.gz | head -1)
 echo "Restoring: $LATEST"
-scp "$LATEST" root@144.124.233.38:/tmp/restore.tar.gz
 
 # ON NODE SO_38:
-ssh root@144.124.233.38
 docker stop amnezia-awg
 docker load < /tmp/restore.tar.gz
 docker start amnezia-awg

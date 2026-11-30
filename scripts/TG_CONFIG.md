@@ -60,7 +60,6 @@ ssh root@NEW_SERVER_IP 'chmod 600 /root/.tg_config'
 | 144.124.239.24 | VPN STOLB_24 | ✅ | ✅ |
 | 195.63.138.33 | VPN PILIK_33 | ✅ | ❌ offline 2026-06-15 |
 | 89.110.69.221 | VPN ILYA_221 | ✅ | ✅ |
-| 144.124.233.38 | VPN SO_38 | ✅ | ✅ |
 
 > ⚠️ **PILIK_33** (195.63.138.33) — when back online, update manually:
 > ```bash

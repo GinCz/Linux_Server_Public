@@ -54,7 +54,6 @@ echo "=== [3/3] Backing up all 10 VPN Nodes ==="
 VPN_NODES=(
   "144.124.239.24:vpn_stolb_24"
   "78.40.193.108:vpn_4er_108"
-  "144.124.233.38:vpn_so_38"
   "130.61.212.1:vpn_oracle_1"
   "92.5.111.49:vpn_oracle_49"
   "31.59.126.191:vpn_gin_chat"

@@ -38,7 +38,6 @@ This directory contains scripts and configuration files for managing VPN servers
 | VPN-EU-Pilik-178 | 195.63.138.33 | AmneziaWG + AdGuard + Samba |
 | VPN-EU-Stolb-24 | 144.124.239.24 | AmneziaWG + AdGuard + Samba |
 | VPN-EU-Ilya-221 | 89.110.69.221 | AmneziaWG + AdGuard + Samba |
-| VPN-EU-So-38 | 144.124.233.38 | AmneziaWG + AdGuard + Samba |
 | VPN-IONOS-38 | 82.223.116.38 | Xray VLESS REALITY + 3x-ui |
 
 > Panel logins/passwords — stored in private repository `Secret_Privat`.

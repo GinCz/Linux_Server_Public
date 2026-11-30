@@ -57,7 +57,6 @@ tail -20 /var/log/monitor-ipguard.log
 | STOLB-24 | 144.124.239.24 | VPN + AdGuard |
 | PILIK-33 | 195.63.138.33 | VPN |
 | ILYA-221 | 89.110.69.221 | VPN |
-| SO-38 | 144.124.233.38 | VPN |
 
 ## Telegram Report Format
 

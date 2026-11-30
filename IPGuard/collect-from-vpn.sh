@@ -28,7 +28,6 @@ WHITELIST=(
   "xxx.xxx.xxx.109"  # 109-RU-FastVDS
   "144.124.239.24"   # EU-Stolb-AG-24
   "195.63.138.33"    # VPN-EU-Pilik-178
-  "144.124.233.38"   # EU-SO-38
   "3.79.14.42"       # AWS VPN node
   "185.100.197.16"   # trusted home/work IP
   "185.14.232.0"     # trusted home/work IP
@@ -45,7 +44,6 @@ ALL_NODES=(
   "109-RU-FastVDS:xxx.xxx.xxx.109"
   "EU-Stolb-AG-24:144.124.239.24"
   "VPN-EU-Pilik-178:195.63.138.33"
-  "EU-SO-38:144.124.233.38"
 )
 
 TMP_ALL=$(mktemp)

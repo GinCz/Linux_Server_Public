@@ -55,7 +55,6 @@ The **IPGuard** system runs on servers spread across Europe and Russia:
 | EU-Stolb-AG-24 | `144.124.239.24` | Europe | — | ✅ Active |
 | VPN-EU-Pilik-178 | `195.63.138.33` | Europe | — | ⚫ Offline |
 | VPN-EU-ILYA-221 | `89.110.69.221` | Europe | — | ✅ Active |
-| EU-SO-38 | `144.124.233.38` | Europe | — | ✅ Active |
 
 ★ = Master collector node (server 222)
 ⚫ = Node temporarily offline — excluded from collection, not removed from infrastructure
@@ -221,7 +220,6 @@ xxx.xxx.xxx.109  # 109-RU-FastVDS
 144.124.239.24   # EU-Stolb-AG-24
 195.63.138.33    # VPN-EU-Pilik-178
 89.110.69.221  # VPN-EU-ILYA-221
-144.124.233.38   # EU-SO-38
 3.79.14.42       # AWS VPN node
 185.100.197.16   # trusted home/work
 185.14.232.0     # trusted home/work

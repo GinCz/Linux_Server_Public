@@ -84,7 +84,6 @@ Expected: `sshd-logs` 🟢 green
 | VPN-STOLB_24 | 144.124.239.24 | 8 | ✅ Working |
 | VPN-PILIK_33 | 195.63.138.33 | 0 | ✅ Normal (no attacks, whitelist active) |
 | VPN-ILYA_221 | 89.110.69.221 | 0 | ✅ Normal (no attacks, whitelist active) |
-| VPN-SO_38 | 144.124.233.38 | 0 | ✅ Normal (scenarios active: ssh-time-based-bf) |
 
 ---
 

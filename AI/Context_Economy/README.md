@@ -1,7 +1,7 @@
 # ⚡ AI Token Economy: Practical DevOps Engineering Guide
 
 > **Production engineering patterns for context optimization and 90%+ token reduction across autonomous AI coding agents and LLMs (Cursor, Google Antigravity, Claude Code, OpenAI Codex, GitHub Copilot, Google Gemini).**  
-> 🔗 Repository: [GitHub: Linux_Server_Public/AI/Context_Economy ↗](https://github.com/GinCz/Linux_Server_Public/tree/main/AI_Tokens) | Author: [GinCz ↗](https://github.com/GinCz)
+> 🔗 Repository: [GitHub: Linux_Server_Public/AI/Context_Economy](https://github.com/GinCz/Linux_Server_Public/tree/main/AI/Context_Economy) | Author: [GinCz](https://github.com/GinCz)
 
 ---
 

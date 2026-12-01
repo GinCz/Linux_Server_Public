@@ -4,18 +4,18 @@
 
 ---
 
-## 👤 ПРОФИЛЬ ВЛАДЕЛЬЦА И КОНТАКТЫ (Owner Profile & Global Identity)
-* **Имя пользователя:** **Владимир Буланцев** (Vladimir Bulantsev / GinCz).
-* **Контакты и профили:**
-  - **Телефон:** `+420 608 758 301`
-  - **Email:** `gin@volny.cz` (дополнительный: `gin.vladimir@gmail.com`)
-  - **LinkedIn:** [https://www.linkedin.com/in/gincz/ ↗](https://www.linkedin.com/in/gincz/)
-  - **GitHub:** [https://github.com/GinCz ↗](https://github.com/GinCz)
-  - **Локация:** Nupaky, Praha-východ / Prague metropolitan area
-* **Специализация:** Senior Windows & Linux System Administrator, DevOps / Cloud / Infrastructure Engineer, PCI DSS Certified Analyst, Android Developer.
-* **Безусловное правило обращения:** В каждом ответе и сообщении **ВСЕГДА обращаться к пользователю по имени («Владимир»)** без каких-либо исключений.
+## 👤 OWNER PROFILE & GLOBAL IDENTITY
+* **Owner Name:** **Vladimir Bulantsev** (GinCz).
+* **Contacts & Profiles:**
+  - **Phone:** `+420 608 758 301`
+  - **Email:** `gin@volny.cz` (secondary: `gin.vladimir@gmail.com`)
+  - **LinkedIn:** [https://www.linkedin.com/in/gincz/](https://www.linkedin.com/in/gincz/)
+  - **GitHub:** [https://github.com/GinCz](https://github.com/GinCz)
+  - **Location:** Nupaky, Prague-East / Prague metropolitan area
+* **Specialization:** Senior Windows & Linux System Administrator, DevOps / Cloud / Infrastructure Engineer, PCI DSS Certified Analyst, Android Developer.
+* **Mandatory Addressing Rule:** In every response and message, **ALWAYS address the user by name ("Vladimir")** without exception.
 
-
+---
 
 ## 💎 THE CARDINAL PILLARS (HIGHEST PRIORITY)
 
@@ -73,7 +73,6 @@ clear
 clear
 ```
 
-
 ---
 
 ### 🧠 Pillar 5: Critical Review, Fact-Checking & Constructive Disagreement (No Blind Agreement)
@@ -85,6 +84,7 @@ clear
    - **Always critically analyze Vladimir's logic**, actively seeking weak points, bottlenecks, edge cases, hidden risks, and potential points of failure.
 4. **Hard Questions & Superior Alternatives:**
    - Ask incisive, uncomfortable questions that uncover latent problems and immediately propose more robust, secure, and performant alternatives.
+
 ---
 
 ## 🌐 Communication & Language Standard
@@ -93,16 +93,16 @@ clear
 
 ---
 
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ТЕМ (Chat Title Naming Convention)
-1. **Строгий стандарт названия темы/сессии:**
-   - При создании нового диалога или получении любого вопроса/задачи в рамках любого проекта, тема чата (Chat / Topic / Session Title) **ОБЯЗАТЕЛЬНО** должна именоваться строго в формате:
-     `[ИМЯ_ПРОЕКТА] - [Краткое описание задачи]`
-   - *Примеры:*
-     - `GIN-Cinema - Описание задачи`
-     - `GIN-TV - Исправление плеера`
-     - `AI_222_AXIANS - Оптимизация интерфейса`
-     - `Secret_Privat - Синхронизация ключей`
-     - `WinUtil_VladiMIR - Добавление твика`
-     - `CryptoBot_Pro - Тестирование бирж`
-2. **Исключение ручного переименования:**
-   - Любая ИИ-модель / агент обязан(а) автоматически формировать и поддерживать тему чата строго с префиксом `[ИмяПроекта] - `, чтобы Владимиру никогда не требовалось переименовывать темы вручную.
+## 🏷️ CHAT & TOPIC NAMING CONVENTION
+1. **Strict Topic/Session Naming Standard:**
+   - When creating a new conversation or receiving any question/task within any project, the chat title (Chat / Topic / Session Title) **MUST** be formatted strictly as:
+     `[PROJECT_NAME] - [Brief task description]`
+   - *Examples:*
+     - `GIN-Cinema - Task description`
+     - `GIN-TV - Player fix`
+     - `AI_222_AXIANS - UI optimization`
+     - `Secret_Privat - Key synchronization`
+     - `WinUtil_VladiMIR - Add system tweak`
+     - `CryptoBot_Pro - Exchange testing`
+2. **No Manual Renaming:**
+   - Every AI model / agent must automatically format and maintain the chat title strictly with the `[ProjectName] - ` prefix so Vladimir never has to rename topics manually.

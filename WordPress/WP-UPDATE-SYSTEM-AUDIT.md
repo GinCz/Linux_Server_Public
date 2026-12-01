@@ -45,15 +45,15 @@ Two key issues were identified and resolved:
 
 ## 🚀 Optimization & Refinement (v2026-10-03)
 * **Concise 4-Line Success Telegram Format:**
-  * Cleaned up the successful notification template — completely eliminated the verbose 25+ site listing (`📦 Обновленные сайты:`), keeping only the clean, compact 4-line summary:
+  * Cleaned up the successful notification template — completely eliminated the verbose 25+ site listing (`📦 Updated sites:`), keeping only the clean, compact 4-line summary:
     ```text
     ✅ WP Update Complete — <HOST> (<IP>)
     📅 YYYY-MM-DD HH:MM
-    📊 Сайтов: X | Успешно: X | Ошибок: 0
-    🔄 Обновлено: 🔌 Плагинов: P | ⚙️ WP Core: C | 🎨 Тем: T
+    📊 Sites: X | Success: X | Errors: 0
+    🔄 Updated: 🔌 Plugins: P | ⚙️ WP Core: C | 🎨 Themes: T
     ```
 * **Detailed Per-Site Failure Breakdown:**
-  * When errors occur (`$FAIL > 0`), the 4-line summary is sent alongside a detailed domain-by-domain list of exact errors (`❌ Ошибки обновления:`) detailing plugin/core/theme failure messages.
+  * When errors occur (`$FAIL > 0`), the 4-line summary is sent alongside a detailed domain-by-domain list of exact errors (`❌ Update errors:`) detailing plugin/core/theme failure messages.
 * **Nodes Synchronized:** DE-222 (`152.53.182.222`) & RU-109 (`212.109.223.109`).
 
 ---
@@ -66,7 +66,7 @@ Two key issues were identified and resolved:
   3. **Local Mail Binary (`mail -s`):** Secondary fallback.
 * **Notification Formats:**
   - **Success Run:** Subject `✅ WP Update Complete — <HOST> (<IP>)`, clean text summary body.
-  - **Failure Run:** Subject `⚠️ WP Update Report — <HOST> (<IP>)`, summary body + detailed `❌ Ошибки обновления:` breakdown.
+  - **Failure Run:** Subject `⚠️ WP Update Report — <HOST> (<IP>)`, summary body + detailed `❌ Update errors:` breakdown.
 * **Nodes Synchronized:** DE-222 (`152.53.182.222`) & RU-109 (`212.109.223.109`).
 
 

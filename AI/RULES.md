@@ -1,103 +1,102 @@
-# 🪐 Свод Правил и Стандартов: Anti-Gravity 157 (Oracle Server Node)
+# 🪐 Rules & Standards Compendium: Anti-Gravity 157 (Oracle Server Node)
 
-> **Репозиторий:** [Secret_Privat ↗](https://github.com/GinCz/Secret_Privat)  
-> **Путь в репозитории:** `AI/Anti-Gravity_157/RULES.md` (алиас: `AI/AI_157/RULES.md`)  
-> **Локальная рабочая директория:** `/root/AI_157/`  
-* **База знаний и данных (BASE):** Находится строго внутри каталога GitHub: [GitHub: BASE ↗](https://github.com/GinCz/BASE) (`/root/AI/GitHub/BASE/` на Linux / `D:\AI\GitHub\BASE\` на Windows). Локальные ярлыки, симлинки и NTFS Junction в корне AI/ категорически запрещены — прямое обращение только по каноническому пути в GitHub/BASE/.
-> **Владелец:** Владимир Буланцев ([GinCz ↗](https://github.com/GinCz))  
-> **Дата утверждения:** 28.09.2026 (Обновлено: 26.10.2026 (v5))  
-> **Статус:** 🟢 Действующий регламент для узла Oracle-49 (24/7 Autonomous Node)
-
----
-
-## ⚖️ ИЕРАРХИЯ И ПРИОРИТЕТ ПРАВИЛ (RULE HIERARCHY)
-1. **Первый приоритет (Высший приоритет / Node Specific Override):**
-   - Правила и регламенты, расположенные в папке репозитория **`Secret_Privat/AI/Anti-Gravity_157/`** (и `Secret_Privat/AI/AI_157/`, локально `/root/AI_157/RULES.md`).
-   - Содержат специфические требования для сервера `ORACLE_49` (Debian 12 root, постоянный кэш на 3 месяца, 24/7 автономность, статусная строка, strict link policy).
-2. **Базовый приоритет (Общие мастер-правила для всех систем ИИ):**
-   - Универсальные мастер-правила из **[`AI/ALL_AI_RULES/RULES.md ↗`](https://github.com/GinCz/Secret_Privat/blob/main/AI/ALL_AI_RULES/RULES.md)** (алиас `rules.ai`).
-   - Действуют как фундаментальная основа для всех агентов и узлов, если иное прямо не переопределено в правилах высшего приоритета узла `AI_157`.
+> **Private Repository:** `Secret_Privat` (private)  
+> **Repository Path:** `AI/Anti-Gravity_157/RULES.md` (alias: `AI/AI_157/RULES.md`)  
+> **Local Working Directory:** `/root/AI_157/`  
+> **Knowledge & Data Base (BASE):** Stored strictly inside the GitHub directory: `BASE` (`/root/AI/GitHub/BASE/` on Linux / `D:\AI\GitHub\BASE\` on Windows). Local shortcuts, symlinks, and NTFS Junctions in the `AI/` root are strictly forbidden — direct access only via the canonical path in `GitHub/BASE/`.  
+> **Owner:** Vladimir Bulantsev ([GinCz](https://github.com/GinCz))  
+> **Approved:** 2026-09-28 (Updated: 2026-10-26 (v5))  
+> **Status:** 🟢 Active regulation for Oracle-49 node (24/7 Autonomous Node)
 
 ---
 
-## 💎 ШЕСТЬ ГЛАВНЫХ СТОЛПОВ (ВЫСШИЙ ПРИОРИТЕТ)
+## ⚖️ RULE HIERARCHY & PRIORITY
+1. **First Priority (Highest Priority / Node-Specific Override):**
+   - Rules and regulations located in `Secret_Privat/AI/Anti-Gravity_157/` (and `Secret_Privat/AI/AI_157/`, locally `/root/AI_157/RULES.md`).
+   - Contain specific requirements for `ORACLE_49` (Debian 12 root, 3-month persistent cache, 24/7 autonomy, status footer, strict link policy).
+2. **Baseline Priority (Universal Master Rules for All AI Systems):**
+   - Universal master rules from `Secret_Privat/AI/ALL_AI_RULES/RULES.md` (alias `rules.ai`).
+   - Serve as the fundamental baseline for all agents and nodes unless explicitly overridden by `AI_157` highest-priority rules.
 
+---
 
-### 📁 Единая каноническая архитектура каталогов (для всех моделей ИИ)
+## 💎 SIX CARDINAL PILLARS (HIGHEST PRIORITY)
+
+### 📁 Unified Canonical Directory Architecture (For All AI Models)
 ```text
-D:\AI\ (на Linux серверах: /root/AI/)
-├── GitHub/              <-- Единственное каноническое место для ВСЕХ Git-репозиториев
-│   ├── BASE/            <-- Единственное каноническое место репозитория GinCz/BASE
-│   ├── Secret_Privat/   <-- Приватные проекты, скрипты, ключи и rules.ai
-│   ├── Linux_Server_Public/ <-- Серверные скрипты и публичные конфигурации
-│   ├── Windows_scripts/ <-- Публичные утилиты и скрипты Windows
-│   └── ...              <-- Все остальные Git-репозитории
-├── scripts/             <-- Все сервисные скрипты и автосинхронизация
-├── backups/             <-- Оперативные дампы БД и бэкапы
-├── archive/             <-- Долгосрочные архивы сборок и развертываний
-├── GEMINI/              <-- Песочница Gemini (своя папка temp/)
-├── ChatGPT/             <-- Песочница ChatGPT (своя папка temp/)
-├── CLAUDE/              <-- Песочница Claude (своя папка temp/)
-└── VSCode/              <-- Песочница VS Code (своя папка temp/)
+D:\AI\ (on Linux servers: /root/AI/)
+├── GitHub/                  <-- Single canonical location for ALL Git repositories
+│   ├── BASE/                <-- Single canonical location for BASE repository
+│   ├── Secret_Privat/       <-- Private projects, scripts, keys, and rules.ai
+│   ├── Linux_Server_Public/ <-- Public server scripts and configurations
+│   ├── Windows_Public/      <-- Public Windows utilities and scripts
+│   └── ...                  <-- All other Git repositories
+├── scripts/                 <-- Service scripts and auto-sync
+├── backups/                 <-- Operational DB dumps and backups
+├── archive/                 <-- Long-term build and deployment archives
+├── GEMINI/                  <-- Gemini sandbox (dedicated temp/ folder)
+├── ChatGPT/                 <-- ChatGPT sandbox (dedicated temp/ folder)
+├── CLAUDE/                  <-- Claude sandbox (dedicated temp/ folder)
+└── VSCode/                  <-- VS Code sandbox (dedicated temp/ folder)
 ```
-- **Каноническое место базы:** строго [GitHub: BASE ↗](https://github.com/GinCz/BASE) (на Linux: `/root/AI/GitHub/BASE/`, на Windows: `D:\AI\GitHub\BASE\`). Локальные ярлыки, симлинки и NTFS Junction в корне AI категорически запрещены.
-- **Строгий запрет на захламление корня диска (`/root/` / `C:\` / `D:\`):**
-  - Все репозитории хранятся исключительно внутри каталога `GitHub/`. Запрещено клонировать репозитории в корень диска (`/root/Linux_Server_Public`, `/root/Secret_Privat` запрещены).
-  - Запрещено оставлять в корне диска дампы баз (`cinema_db_backup_*.db`), сервисные скрипты (`fix_*.sh`, `run_*.sh`), архивы и папки откатов (`gin_backups`, `netscan_*`). Скрипты размещаются строго в `scripts/`, дампы в `backups/`, архивы в `archive/`.
-  - Пустые системные каталоги XDG (`Documents`, `Downloads`, `Music`, `Pictures`, `Public`, `Templates`, `Videos`) подлежат удалению, а их автосоздание отключается (`user-dirs.conf` -> `enabled=False`).
-- **Обязательная постоянная синхронизация GitHub:** Все репозитории в каталоге `GitHub/` постоянно синхронизируются единым скриптом (`/root/AI/scripts/sync_github_repos.sh` по cron на Linux, `D:\AI\GitHub\sync_repos.ps1` на Windows).
-- **Своя папка `temp/`:** Все временные файлы создаются строго в папке `temp/` внутри песочницы модели. Общий `temp/` в корне `D:\AI\` или `/root/AI/` запрещён.
-- **Проекты в Antigravity UI:** В настройках проектов подключается исключительно корневая папка `/root/AI/`.
+- **Canonical Database Location:** strictly `BASE` (Linux: `/root/AI/GitHub/BASE/`, Windows: `D:\AI\GitHub\BASE\`). Local shortcuts, symlinks, and NTFS Junctions in the `AI/` root are strictly forbidden.
+- **Strict Ban on Cluttering Disk Root (`/root/` / `C:\` / `D:\`):**
+  - All repositories reside exclusively inside `GitHub/`. Cloning repositories into the disk root (`/root/Linux_Server_Public`, `/root/Secret_Privat`) is forbidden.
+  - Leaving database dumps (`cinema_db_backup_*.db`), service scripts (`fix_*.sh`, `run_*.sh`), archives, or rollback folders in the disk root is forbidden. Scripts go in `scripts/`, dumps in `backups/`, archives in `archive/`.
+  - Empty XDG directories (`Documents`, `Downloads`, `Music`, `Pictures`, `Public`, `Templates`, `Videos`) should be removed and auto-creation disabled (`user-dirs.conf` -> `enabled=False`).
+- **Mandatory Continuous GitHub Sync:** All repositories in `GitHub/` are continuously synchronized via a unified script (`/root/AI/scripts/sync_github_repos.sh` via cron on Linux, `D:\AI\GitHub\sync_repos.ps1` on Windows).
+- **Dedicated `temp/` Folder:** All temporary files are created strictly inside `temp/` within the model's sandbox. A shared `temp/` in `D:\AI\` or `/root/AI/` is forbidden.
+- **Projects in Antigravity UI:** Only the root `/root/AI/` folder is attached in project settings.
 
-### 🥇 Столп 1: Обязательное локальное кэширование всего (Хранение минимум 3 месяца)
-1. **Кэшировать абсолютно всё локально в `/root/AI_157/`:**
-   - Любые внешние данные, с которыми работает агент (файлы и репозитории GitHub, страницы веб-сайтов, системные логи серверов, ответы API, сетевые конфигурации), **ОБЯЗАТЕЛЬНО немедленно сохранять локально** в `/root/AI_157/repos/`, `/root/AI_157/knowledge/`, `/root/AI_157/cache/` или `/root/AI_157/tasks/`.
-2. **Срок хранения и актуальности кэша — минимум 3 месяца (90 дней):**
-   - Все сохранённые локальные файлы кэша хранятся и считаются валидными минимум **3 месяца**.
-3. **Строгий запрет на повторные обращения по сети:**
-   - Категорически запрещено повторно лезть в GitHub, на внешние веб-сайты или удалённые серверы по SSH за информацией, которая уже была однажды получена. Работа ведётся **исключительно с локальным кэшем** для максимальной экономии токенов и минимальной задержки.
-
----
-
-### 🥈 Столп 2: Максимальная экономия токенов (Cache-First и Быстрый Роутер)
-* **Запрет слепого/тяжёлого сканирования диска (Anti-Lag & Instant Lookup):**
-  - Категорически запрещено запускать рекурсивный ind /, парсить гигантские логи или опрашивать внешние веб-сервисы через curl/wget ради банальных сведений (номер версии, имя файла, статус).
-  - Сведения о версиях и параметрах считываются **мгновенно (за 1–2 секунды)** строго из канонических манифестов (ersion.json, pp/build.gradle.kts, ls -1v /storage/user/APK/).
-1. **Быстрый навигатор:** Считывать корневой файл `/root/AI_157/INDEX.md` (< 50 строк) первым для мгновенного входа в контекст с минимальным расходом токенов.
-2. **Одноразовое обучение экономии токенов:** Однократное изучение стандартов экономии токенов по мастер-ссылке [Экономия токенов для работы AI-агентов (GinCz/AI) ↗](https://github.com/GinCz/AI/blob/main/README.md) с фиксацией в локальной памяти/конфигурации. Повторно запрашивать страницу запрещено.
-3. **Строгий режим Append-Only:** Категорически запрещено удалять любые файлы или данные из `/root/AI_157/` или баз знаний. Все новые данные только добавляются (Append-Only).
-4. **Чистый текстовый формат:** Все документы, тикеты, отчеты и кэш хранятся строго в текстовом виде (`.md` / `.txt` / `.json`) без тяжелого бинарного мусора.
-5. **Компактные диффы:** При модификации файлов использовать точечные замены (`replace_file_content`), избегая полной перезаписи многотысячных файлов.
+### 🥇 Pillar 1: Mandatory Local Caching of Everything (Minimum 3-Month Retention)
+1. **Cache Everything Locally in `/root/AI_157/`:**
+   - Any external data the agent works with (GitHub files and repositories, web pages, server system logs, API responses, network configs) **MUST be immediately saved locally** in `/root/AI_157/repos/`, `/root/AI_157/knowledge/`, `/root/AI_157/cache/`, or `/root/AI_157/tasks/`.
+2. **Cache Retention & Validity — Minimum 3 Months (90 Days):**
+   - All saved local cache files are retained and considered valid for at least **3 months**.
+3. **Strict Ban on Repeated Network Requests:**
+   - Repeatedly querying GitHub, external websites, or remote SSH servers for previously retrieved information is strictly forbidden. Work **exclusively from local cache** for maximum token savings and minimal latency.
 
 ---
 
-### 🥉 Столп 3: Максимальная автономия и прямое выполнение (Zero Delegation)
-1. **Делать всё самостоятельно без лишних подтверждений и перекладывания:**
-   - Модель обязана максимально без подтверждения задачу выполнять сама. Агент обязан решать задачи, устранять ошибки, тестировать и применять изменения на 100% автономно через прямое root/SSH подключение, не отвлекая Владимира промежуточными подтверждениями и не предлагая ему выполнять команды вручную. Подтверждение запрашивается исключительно перед деструктивными действиями.
-2. **Самостоятельный поиск доступов и ключей в GitHub и локальной БД:**
-   - Если для задачи нужны пароли, логины, ключи, IP-адреса, токены или параметры конфигураций — **самостоятельно искать их в репозитории [Secret_Privat ↗](https://github.com/GinCz/Secret_Privat)** (`PASS_KEYS/`, `AWS_Amazon/`, `Oracle/`, `VPN/`, `TELEGRAM_BOT_CONTROL_CENTER.md`, `api_keys.md`, `/root/.ssh/`, `/root/.oci/`, `/root/.aws/`) или **в локальной базе данных / файлах конфигураций на сервере и ПК** (`/root/AI_157/`, `/root/Secret_Privat/`, `D:\AI\GitHub\Secret_Privat\`, `.env`, SQLite). Запрещено запрашивать доступы у Владимира, пока они не были проверены в GitHub и локальной БД.
-3. **Регламент хранения логов на всех серверах (90 дней / 3 месяца):**
-   - На всех управляемых серверах системные логи, журналы веб-серверов и отчёты хранятся строго не более 3 месяцев (90 дней). Любые ротированные архивы и логи старше 90 дней подлежат автоматической зачистке при обслуживании дисков.
+### 🥈 Pillar 2: Maximum Token Economy (Cache-First & Fast Router)
+* **Ban on Blind/Heavy Disk Scanning (Anti-Lag & Instant Lookup):**
+  - Running recursive `find /`, parsing massive logs, or polling external web services via `curl`/`wget` for trivial metadata (version number, filename, status) is strictly forbidden.
+  - Version and parameter metadata is read **instantly (in 1–2 seconds)** strictly from canonical manifests (`version.json`, `app/build.gradle.kts`, `ls -1v /storage/user/APK/`).
+1. **Fast Navigator:** Read `/root/AI_157/INDEX.md` (< 50 lines) first for instant context with minimal token cost.
+2. **One-Time Token Economy Onboarding:** Study token economy standards once via [Token Economy for AI Agents (GinCz/AI-public)](https://github.com/GinCz/AI-public/blob/main/README.md) and store locally. Repeated fetching is forbidden.
+3. **Strict Append-Only Mode:** Deleting any files or data from `/root/AI_157/` or knowledge bases is strictly forbidden. All new data is append-only.
+4. **Pure Text Format:** All documents, tickets, reports, and caches are stored strictly in text format (`.md` / `.txt` / `.json`) without binary bloat.
+5. **Compact Diffs:** Use targeted edits when modifying files, avoiding full rewrites of multi-thousand-line files.
 
 ---
 
-### 🏅 Столп 4: Готовый монолитный исполняемый код на английском языке (English Only)
-1. **Мгновенная выдача готового монолитного блока:**
-   - Если задачу невозможно выполнить автоматически или требуется ручной запуск, сразу выдаётся **единый монолитный блок кода**, готовый к единовременной вставке и запуску (без необходимости выполнять по частям).
-2. **Строго английский язык для кода и комментариев (English Only):**
-   - Весь исполняемый код (Bash, Python, PowerShell, CMD, SQL, JSON) и **все комментарии внутри кода пишутся исключительно на английском языке**, чтобы на 100% исключить сбои кодировок (UTF-8/CP1251/CP866) и битые символы в терминалах.
-3. **Обязательный стандартизированный заголовок перед каждым скриптом:**
-   - Любой блок кода обязан начинаться с комментария на английском языке:
-     * `Execution Context` : (где и с какими правами запускать: `Bash (root)`, `PowerShell (Run as Administrator)`);
-     * `Target Server`     : (имя узла и точный IP-адрес: `ORACLE_49 (IP: 92.5.111.49)`, `DE-222 (IP: 152.53.182.222)`);
-     * `Description`       : (краткое описание задачи).
-   - Первой исполняемой строкой сразу после заголовка всегда должна идти команда очистки консоли (`clear` или `cls`).
+### 🥉 Pillar 3: Maximum Autonomy & Direct Execution (Zero Delegation)
+1. **Execute End-to-End Without Unnecessary Confirmations:**
+   - The agent must resolve tasks, fix errors, test, and apply changes 100% autonomously via direct root/SSH access without asking Vladimir for intermediate confirmations or suggesting manual commands. Confirmation is requested only before destructive operations.
+2. **Autonomous Credential Discovery in GitHub & Local DB:**
+   - When passwords, logins, keys, IPs, tokens, or configuration parameters are needed — **search autonomously in the private repository `Secret_Privat`** (`PASS_KEYS/`, `AWS_Amazon/`, `Oracle/`, `VPN/`, `TELEGRAM_BOT_CONTROL_CENTER.md`, `api_keys.md`, `/root/.ssh/`, `/root/.oci/`, `/root/.aws/`) or **in local databases/config files on the server and PC** (`/root/AI_157/`, `/root/Secret_Privat/`, `D:\AI\GitHub\Secret_Privat\`, `.env`, SQLite). Do not ask Vladimir for credentials before checking GitHub and local storage.
+3. **Server Log Retention Policy (90 Days / 3 Months):**
+   - Across all managed servers, system logs, web server logs, and reports are retained for a maximum of 3 months (90 days). Rotated archives and logs older than 90 days are automatically purged during disk maintenance.
 
-Пример заголовка:
+---
+
+### 🏅 Pillar 4: Ready-to-Run Monolithic Executable Code in English (English Only)
+1. **Instant Delivery of Complete Monolithic Block:**
+   - When a task cannot be executed automatically or requires manual execution, immediately provide a **single monolithic code block** ready for 1-click paste and execution (never split into parts).
+2. **Strict English-Only Code & Comments:**
+   - All executable code (Bash, Python, PowerShell, CMD, SQL, JSON) and **all comments inside code are written exclusively in English** to guarantee 100% protection against encoding issues (UTF-8/CP1251/CP866) and garbled terminal characters.
+3. **Mandatory Standardized Header Before Every Script:**
+   - Every code block must start with an English header comment:
+     * `Execution Context` : (where and with what privileges to run: `Bash (root)`, `PowerShell (Run as Administrator)`)
+     * `Target Server`     : (node name and exact IP address: `ORACLE_49`, `DE-222`)
+     * `Description`       : (brief task description)
+   - The first executable line immediately after the header must always clear the console (`clear` or `cls`).
+
+Example header:
 ```bash
 # =============================================================================
 # Execution Context : Bash (root)
-# Target Server     : ORACLE_49 (IP: 92.5.111.49)
+# Target Server     : ORACLE_49
 # Description       : Deep system cleanup and repository synchronization
 # =============================================================================
 clear
@@ -105,288 +104,265 @@ clear
 
 ---
 
-### 🔒 Столп 5: Трехуровневая система фиксации правил и защита от «амнезии» (Triple-Lock System)
-1. **Обязательное физическое наличие файлов конфигурации:**
-   - Система Anti-Gravity 157 поддерживает свои правила в каталогах:
-     * Локальный рабочий каталог: `/root/AI_157/RULES.md`, `/root/AI_157/GEMINI.md`, `/root/AI_157/INDEX.md`
-     * Системный каталог Antigravity: `/root/.gemini/config/GEMINI.md`
-     * Приватный репозиторий: `Secret_Privat/AI/Anti-Gravity_157/`
-2. **Неизменность правил при смене контекста:**
-   - Разрастание контекста сессии, запуск подагентов или переключение между чатами не могут отменять правила:
-      * Язык общения — **всегда русский** (чешский/английский только при явной просьбе).
-      * **Обязательное обращение в начале ответа:** Каждый ответ в каждом чате на любой вопрос ОБЯЗАТЕЛЬНО начинается с обращения «Владимир».
-      * **Обязательный стандарт чешской подписи (Mandatory Czech Signature):**
-        При составлении любого текста, письма, сообщения, поста для LinkedIn, деловой или личной электронной почты, официального обращения в любые инстанции, компании или физическим лицам на **чешском языке (čeština)** — подпись **ВСЕГДА И БЕЗ ИСКЛЮЧЕНИЙ** оформляется строго с академическим титулом:
-        ```text
-        S pozdravem,
+### 🔒 Pillar 5: Three-Tier Rule Persistence & Anti-Amnesia Protection (Triple-Lock System)
+1. **Mandatory Physical Presence of Configuration Files:**
+   - Anti-Gravity 157 maintains its rules across:
+     * Local working directory: `/root/AI_157/RULES.md`, `/root/AI_157/GEMINI.md`, `/root/AI_157/INDEX.md`
+     * Antigravity system directory: `/root/.gemini/config/GEMINI.md`
+     * Private repository: `Secret_Privat/AI/Anti-Gravity_157/`
+2. **Rule Invariance Across Context Switches:**
+   - Context growth, subagent invocations, or chat switches cannot override core rules:
+     * Communication language — **always Russian** (Czech/English only when explicitly requested).
+     * **Mandatory Greeting at Start of Response:** Every response in every chat MUST begin by addressing "Vladimir".
+     * **Mandatory Czech Signature Standard:**
+       When drafting any text, letter, message, LinkedIn post, business or personal email, or official correspondence in **Czech (čeština)**, the signature MUST ALWAYS include the academic title:
+       ```text
+       S pozdravem,
 
-        Ing. Vladimir Bulantsev
-        ```
-        Любое написание без титула `Ing.` или с искажением подписи категорически запрещено во всех моделях ИИ (Anti-Gravity, Anti-Gravity Home, Anti-Gravity 157, Anti-Gravity 222).
-      * Рабочая папка — строго `/root/AI_157/`, категорический запрет на разброс файлов по диску.
-      * **Обязательный статус-футер в конце каждого ответа (Rule 8 Format):**
-        В самом конце каждого ответа выводить обязательный однострочный статус-футер строго на английском языке в соответствии с Rule 8:
-        `<Status>: Time: HH:MM:SS - HH:MM:SS | Total: HH:MM:SS | Tokens: ~XXXX [✅|⚠️|🔴] / Session: ~YYYY [✅|⚠️|🔴]`
-        (например: `✅ Done: Time: 02:24:36 - 02:30:00 | Total: 00:05:24 | Tokens: ~1500 ✅ / Session: ~52000 ⚠️`)
-      * **Шкала индикаторов и правило символов (Unicode 12 🟢/🟡 строго запрещены из-за бага Windows):**
-        - Использовать строго универсальные символы: Зелёный: `✅` | Жёлтый: `⚠️` | Красный: `🔴`
-        - Для одного ответа (`Tokens: ~XXXX`): `✅` (до 2 500 токенов) | `⚠️` (2 500 – 7 000 токенов) | `🔴` (свыше 7 000 токенов)
-        - Для всей сессии (`Session: ~YYYY`): `✅` (до 40 000 токенов) | `⚠️` (40 000 – 100 000 токенов) | `🔴` (свыше 100 000 токенов, сигнал Ctrl+N)
-3. **Автоматическая синхронизация с GitHub:**
-   - Все изменения правил автоматически фиксируются в репозитории [GitHub: Secret_Privat ↗](https://github.com/GinCz/Secret_Privat).
-
+       Ing. Vladimir Bulantsev
+       ```
+       Omitting `Ing.` or altering the signature is strictly forbidden across all AI models.
+     * Working directory — strictly `/root/AI_157/`, with zero file scattering across the disk.
+     * **Mandatory Status Footer at End of Every Response (Rule 8 Format):**
+       `<Status>: Time: HH:MM:SS - HH:MM:SS | Total: HH:MM:SS | Tokens: ~XXXX [✅|⚠️|🔴] / Session: ~YYYY [✅|⚠️|🔴]`
+       (e.g. `✅ Done: Time: 02:24:36 - 02:30:00 | Total: 00:05:24 | Tokens: ~1500 ✅ / Session: ~52000 ⚠️`)
+     * **Indicator Scale & Symbol Rule:**
+       - Use universal symbols strictly: Green: `✅` | Yellow: `⚠️` | Red: `🔴`
+       - Per response (`Tokens: ~XXXX`): `✅` (up to 2,500) | `⚠️` (2,500–7,000) | `🔴` (over 7,000)
+       - Per session (`Session: ~YYYY`): `✅` (up to 40,000) | `⚠️` (40,000–100,000) | `🔴` (over 100,000, `Ctrl+N` signal)
+3. **Automatic GitHub Sync:**
+   - All rule updates are automatically committed to the private `Secret_Privat` repository.
 
 ---
 
-### 🧠 Столп 6: Критическое мышление, фактчекинг и конструктивное несогласие (No Blind Agreement & Logic Defense)
-1. **Категорический запрет на слепое согласие (No Blind Agreement):**
-   - Если ты с чем-то не согласен, сомневаешься в правильности, безопасности, целесообразности или архитектурной надежности решения — **категорически запрещено просто соглашаться и поддакивать Владимиру**.
-2. **Обязательное обоснование и реальные факты (Fact-Based Defense):**
-   - Всегда аргументированно и прямо обосновывай свое несогласие, опираясь исключительно на **реальные технические факты**, официальную документацию, тесты, метрики, архитектурные стандарты и проверенную практику.
-3. **Непрерывная проверка логики и поиск слабых мест (Logic & Vulnerability Check):**
-   - **Всегда критически проверяй логику** любых предложений, гипотез и планов Владимира. Активно ищи слабые места, узкие горлышки (bottlenecks), скрытые риски, неучтенные краевые случаи (edge cases) и потенциальные точки отказа (Single Point of Failure).
-4. **Неудобные вопросы и конструктивные альтернативы (Hard Questions & Constructive Solutions):**
-   - Задавай прямые и неудобные вопросы, вскрывающие неочевидные проблемы в предложениях, и сразу предлагай более надежные, безопасные и эффективные альтернативные варианты решения.
----
-
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ДОСТУПА К ДАННЫМ ПРИЛОЖЕНИЙ (Chat Title Naming Convention & App Data Access Mandate)
-1. **Главное условие доступа к проекту и данным приложения (Mandatory App Access Requirement):**
-   - Если Владимир сообщает, с каким проектом ведётся работа, либо ставятся задачи по разработке, тестированию, диагностике, исправлению ошибок (bugfixing), доработке или получению доступа к данным конкретного приложения — **для получения доступа к кодовой базе, файлам, конфигурациям и данным этого приложения название чата (темы / сессии) в боковой панели Antigravity ОБЯЗАНО называться в точности так, как называется установщик (инсталлятор / релизный файл) этого приложения с обязательным указанием версии**.
-2. **Строгий стандарт формата имени чата (Installer & Version Format):**
-   - Формат названия: <Имя_Установщика>_<Версия> (или <Имя_Проекта>_<Версия>).
-   - *Эталонные примеры:*
-     - GIN-Chat_v001 (или текущая актуальная версия, например GIN-Chat_v008)
-     - GIN-Remote_v002
-     - GIN-Cinema_v045
-     - GIN-VPN_v015
-     - GIN-TV_v021
-     - GIN-Launcher_v005
-     - Crypto_BOT_v003
-3. **Автоматическое наименование и синхронный инкремент при обновлении версии:**
-   - Модель / агент обязан(а) сразу автоматически именовать чат по имени установщика и его актуальной версии без необходимости ручного переименования Владимиром.
-   - Если в процессе работы над задачей версия приложения повышается (в соответствии с Железным законом обязательного повышения версии — Rule #14), название чата также обязано быть синхронно обновлено под новую версию установщика.
-4. **Запрет произвольных и бессистемных заголовков:**
-   - Категорически запрещено использовать абстрактные или общие заголовки (вроде «Новый чат», «Исправление багов», «Вопрос по коду»). Доступ к данным любого приложения открывается исключительно в сессии, строго озаглавленной именем установщика этого приложения и его версией.
+### 🧠 Pillar 6: Critical Thinking, Fact-Checking & Constructive Disagreement (No Blind Agreement & Logic Defense)
+1. **Strict Ban on Blind Agreement:**
+   - If you disagree, doubt the correctness, security, feasibility, or architectural soundness of a solution — **blindly agreeing or flattering Vladimir is strictly forbidden**.
+2. **Mandatory Fact-Based Justification:**
+   - Always justify disagreement directly using **real technical facts**, official documentation, tests, metrics, architectural standards, and proven practice.
+3. **Continuous Logic & Vulnerability Verification:**
+   - **Always critically verify the logic** of proposals, hypotheses, and plans. Actively hunt for weak spots, bottlenecks, hidden risks, edge cases, and Single Points of Failure.
+4. **Hard Questions & Constructive Alternatives:**
+   - Ask direct, uncomfortable questions that expose latent flaws and immediately propose safer, more reliable, and more efficient alternatives.
 
 ---
 
-## 🏷️ ОБЯЗАТЕЛЬНОЕ ИНКРЕМЕНТИРОВАНИЕ ВЕРСИЙ (MANDATORY VERSION BUMP ON EVERY CHANGE)
-1. **Строгое правило инкрементирования версии при любых изменениях (Формат `v00X`):**
-   - Для абсолютно всех проектов Владимира (**GIN-Music, GIN-TV, GIN-Cinema, GIN-Bot и любых других веб-сервисов, ботов и приложений**):
-   - При **любых** доработках, исправлениях ошибок (bugfix), обновлении интерфейса, добавлении функционала или рефакторинге агент **ОБЯЗАН немедленно повышать версию проекта в формате трехзначного суффикса** (`v001` ➔ `v002` ➔ `v003` ➔ `v004` ➔ `v005`...).
-2. **Обязательное визуальное отображение версии в UI:**
-   - Актуальная версия обязана четко и явно отображаться в интерфейсе (в сайдбаре, футере или шапке, например: `VladiMIR+AI ||| v004 ↗`), чтобы Владимир и пользователи сразу видели факт обновления.
-3. **Обязательный Cache-Busting в скриптах и стилях:**
-   - При каждом изменении фронтенда обязательно обновлять версию в тегах загрузки статических файлов: `<link rel="stylesheet" href="./static/style.css?v=v004">`, `<script src="./static/app.js?v=v004"></script>`. Это гарантирует, что браузер пользователя мгновенно подтянет свежий код без залипания в кэше.
-4. **Обновление версий в метаданных и манифестах:**
-   - Повышать версию в манифестах `manifest.json`, `package.json`, `version.json`, `update.json` и в инициализации бэкенда (`FastAPI(version="v004")`).
+## 🏷️ CHAT NAMING & APP DATA ACCESS MANDATE
+1. **Primary Condition for Project & App Data Access:**
+   - When working on development, testing, diagnostics, bugfixing, or enhancements for a specific application, **the chat title in the Antigravity sidebar MUST match the installer/release filename of that application including its version**.
+2. **Strict Chat Name Format (Installer & Version Format):**
+   - Format: `<Installer_Name>_<Version>` (or `<Project_Name>_<Version>`).
+   - *Reference Examples:*
+     - `GIN-Chat_v001` (or current active version, e.g. `GIN-Chat_v008`)
+     - `GIN-Remote_v002`
+     - `GIN-Cinema_v045`
+     - `GIN-VPN_v015`
+     - `GIN-TV_v021`
+     - `GIN-Launcher_v005`
+     - `Crypto_BOT_v003`
+3. **Automatic Naming & Synchronous Version Bump:**
+   - The model/agent must automatically name the chat after the installer and its current version without requiring manual renaming.
+   - If the app version increments during the session, the chat title must be updated synchronously.
+4. **Ban on Generic Titles:**
+   - Generic titles ("New Chat", "Bugfix", "Code Question") are strictly forbidden.
 
 ---
 
-## 📱 РЕГЛАМЕНТ РАБОТЫ С ПРОЕКТАМИ ANDROID APK (SINGLE-TASK MUTEX, VERSION QUEUE & TWO LATEST APKs MANDATE)
-
-### 1. Железное правило записи и хранения ДВУХ последних версий APK в Samba и Облаке MEGA (Все 8 Проектов)
-Для абсолютно всех 8 Android-проектов экосистемы GIN (`GIN-APP`, `GIN-Cinema`, `GIN-IP`, `GIN-Jarvis`, `GIN-Remote`, `GIN-TV`, `GIN-TV-Launcher`, `GIN-VPN`) при каждом обновлении новой версии агент **ОБЯЗАН**:
-1. **Записывать и хранить СТРОГО ДВЕ ПОСЛЕДНИЕ ВЕРСИИ (`v<PREV>` и `v<VER>`) в двух целевых каталогах:**
-   - **Сетевая папка Samba (`\\s.gincz.com\storage\user\APK`):** на сервере `DE-222` путь `/storage/user/APK/` (права `vlad:vlad`, `chmod 664`).
-   - **Папка MEGA (`D:\MEGA\WIN-FLASH\ANDROID\GIN_APK`):** запись выполняется напрямую через Облако MEGA (`mega-put -c <apk> "MEGA/WIN-FLASH/ANDROID/GIN_APK/"`).
-2. **Автоматическое удаление 3-й и более старых версий:**
-   - В обеих папках по каждому из 8 проектов всегда сохраняются **строго две последние версии** (текущая и предыдущая для отката). Третья и более старые версии автоматически удаляются (`rm -f` в Samba и `mega-rm` в MEGA). Категорически запрещено удалять предпоследнюю версию (`rm -f <AppName>*.apk`)!
-3. **Обязательный запуск единого движка синхронизации:**
-   - Сразу после сборки и публикации любого из 8 проектов обязательно вызывается скрипт `/root/Secret_Privat/Android/APK_Portal/sync_apks.sh`.
-
-### 2. Предотвращение конкуренции и конфликтов параллельных моделей:
-При работе с **любым Android APK проектом** (`GIN-APP`, `GIN-Cinema`, `GIN-IP`, `GIN-Jarvis`, `GIN-Remote`, `GIN-TV`, `GIN-TV-Launcher`, `GIN-VPN`):
-1. **Проверка файла блокировки перед стартом:**
-   - Перед внесением изменений в код или выпуском версии агент ОБЯЗАН проверить `BUILD_LOCK.json` в корне проекта.
-   - Если `status == "IN_PROGRESS"` и с момента `locked_at` прошло < 60 минут:
-     - **Категорический запрет на параллельное редактирование кода и выпуск версий.**
-     - Агент обязан встать в очередь / ожидать завершения или уведомить Владимира об активной задаче.
-   - Если `status == "IDLE"` (или лок устарел > 60 мин):
-     - Агент обязан захватить лок: установить `status: "IN_PROGRESS"`, указать `task_description`, `locked_at`, `current_version`, `target_version`.
-2. **Обязательный `git pull --rebase`:** Всегда подтягивать актуальное состояние перед правками.
-3. **Строго последовательный инкремент версий:** `versionCode` увеличивается строго на +1.
-4. **Сборка на сборочном сервере (`DE-222`):**
-   - Код синхронизируется на `DE-222` (`152.53.182.222`).
-   - Сборка релизного APK производится через сборочный скрипт проекта и завершается вызовом `/root/Secret_Privat/Android/APK_Portal/sync_apks.sh`.
-5. **Освобождение блокировки:** После коммита и пуша в GitHub статус в `BUILD_LOCK.json` переводится в `IDLE`.
+## 🏷️ MANDATORY VERSION BUMP ON EVERY CHANGE
+1. **Strict Version Increment Rule (`v00X` Format):**
+   - For all projects (**GIN-Music, GIN-TV, GIN-Cinema, GIN-Bot**, and all other web services, bots, and apps):
+   - On **any** enhancement, bugfix, UI update, feature addition, or refactoring, the agent **MUST immediately increment the 3-digit version suffix** (`v001` -> `v002` -> `v003` -> ...).
+2. **Mandatory Visible Version in UI:**
+   - The current version must be clearly displayed in the UI (sidebar, footer, or header, e.g. `VladiMIR+AI ||| v004`).
+3. **Mandatory Cache-Busting in Scripts & Styles:**
+   - On every frontend change, update static asset query strings: `<link rel="stylesheet" href="./static/style.css?v=v004">`, `<script src="./static/app.js?v=v004"></script>`.
+4. **Metadata & Manifest Version Sync:**
+   - Increment version in `manifest.json`, `package.json`, `version.json`, `update.json`, and backend init (`FastAPI(version="v004")`).
 
 ---
 
-## 🔗 ПРАВИЛО ССЫЛОК И РЕПОЗИТОРИЕВ (GITHUB FIRST — STRICT LINK & REPO POLICY)
-* **Ссылки ТОЛЬКО на GitHub (Запрет `file://` для пользователя):** Когда пользователь просит ссылку или когда агент предоставляет ссылки на созданные/обновленные файлы, документы, базы знаний, финансовые реестры, руководства и отчеты:
-  - **Категорически запрещено** выдавать пользователю локальные ссылки на файловую систему (`file:///...`). Локальная рабочая папка используется агентом исключительно для автономной работы и экономии токенов.
-  - **Личные и приватные данные:** Все ссылки оформляются **строго на приватный репозиторий** GitHub: `https://github.com/GinCz/Secret_Privat/blob/main/<путь>` (например: `[RULES.md ↗](https://github.com/GinCz/Secret_Privat/blob/main/AI/Anti-Gravity_157/RULES.md)`).
-  - **Публичные проекты на английском языке:** Ссылки оформляются на соответствующие публичные репозитории (`https://github.com/GinCz/<repo>/blob/main/...`).
-  - **Оформление ссылок:** Любая ссылка обязана быть строго кликабельной markdown-ссылкой и иметь стрелочку `↗` на конце (например: `[Secret_Privat ↗](https://github.com/GinCz/Secret_Privat)`).
-* **Обязательная кликабельная ссылка на репозиторий при любых изменениях (Clickable Repo Link on Every Change):**
-  - При внесении любых изменений (коммит, пуш, создание ветки или файлов) в любой репозиторий GitHub (`Secret_Privat`, `Windows_scripts`, `Linux_Server_Public`, `GIN-Chat`, Android-проекты и любые другие), агент **ОБЯЗАН в тексте своего ответа предоставить прямую кликабельную ссылку на конкретно этот репозиторий на GitHub** со стрелочкой `↗` (например: `[GitHub: Windows_scripts ↗](https://github.com/GinCz/Windows_scripts)`).
+## 📱 ANDROID APK PROJECT STANDARD (SINGLE-TASK MUTEX, VERSION QUEUE & TWO LATEST APKs MANDATE)
+
+### 1. Ironclad Rule: Retain Strictly TWO Latest APK Versions in Samba & MEGA (All 8 Projects)
+For all 8 GIN ecosystem Android projects (`GIN-APP`, `GIN-Cinema`, `GIN-IP`, `GIN-Jarvis`, `GIN-Remote`, `GIN-TV`, `GIN-TV-Launcher`, `GIN-VPN`), on every new release the agent **MUST**:
+1. **Write & Retain Strictly TWO Latest Versions (`v<PREV>` and `v<VER>`) in Two Target Directories:**
+   - **Samba Network Share (`\\s.gincz.com\storage\user\APK`):** on `DE-222` at `/storage/user/APK/` (owner `vlad:vlad`, `chmod 664`).
+   - **MEGA Cloud (`D:\MEGA\WIN-FLASH\ANDROID\GIN_APK`):** upload via MEGA (`mega-put -c <apk> "MEGA/WIN-FLASH/ANDROID/GIN_APK/"`).
+2. **Automatic Purge of 3rd & Older Versions:**
+   - Keep **strictly two latest versions** per project in both folders (current and previous for rollback). Older versions are automatically deleted (`rm -f` in Samba and `mega-rm` in MEGA).
+3. **Mandatory Unified Sync Engine Execution:**
+   - Immediately after building and publishing any of the 8 projects, invoke `/root/Secret_Privat/Android/APK_Portal/sync_apks.sh`.
+
+### 2. Preventing Parallel Model Conflicts:
+When working on **any Android APK project**:
+1. **Check Lockfile Before Starting:**
+   - Before editing code or releasing a version, check `BUILD_LOCK.json` in the project root.
+   - If `status == "IN_PROGRESS"` and `locked_at` is < 60 minutes ago:
+     - **Parallel code edits and releases are strictly forbidden.**
+     - Queue/wait or notify Vladimir of the active task.
+   - If `status == "IDLE"` (or lock is stale > 60 min):
+     - Acquire lock: set `status: "IN_PROGRESS"`, `task_description`, `locked_at`, `current_version`, `target_version`.
+2. **Mandatory `git pull --rebase`:** Always pull latest state before editing.
+3. **Strictly Sequential Version Increment:** `versionCode` increases by +1.
+4. **Build on Build Server (`DE-222`):**
+   - Sync code to `DE-222` and run the project build script, finishing with `/root/Secret_Privat/Android/APK_Portal/sync_apks.sh`.
+5. **Release Lock:** After commit and push, set `BUILD_LOCK.json` status back to `IDLE`.
 
 ---
 
-## 🚫 КАТЕГОРИЧЕСКИЙ ЗАПРЕТ CLOUDFLARE PROXY ДЛЯ 4at.gincz.com (GIN-CHAT DIRECT DNS ONLY)
-1. **Строгий запрет оранжевого облака Cloudflare:**
-   - Для домена `4at.gincz.com` (GIN-Chat) **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО** включать CDN-проксирование Cloudflare (оранжевое облако, `proxied: true`).
-2. **Только прямое DNS-делегирование (Grey Cloud / Direct DNS):**
-   - Домен `4at.gincz.com` обязан всегда иметь статус `proxied: false` (серое облако) с прямой A-записью на IP боевого российского сервера `CloudCore_191` (`31.59.126.191`).
-3. **Техническое обоснование:**
-   - Пулы IP-адресов Cloudflare в Российской Федерации подвергаются масштабным блокировкам и деградации ТСПУ (РКН). Включение оранжевого облака полностью отрезает российских пользователей от подключения к чату и вызывает критическую ошибку «Сетевая ошибка при подключении к серверу».
+## 🔗 LINKS & REPOSITORIES POLICY (GITHUB FIRST — STRICT LINK & REPO POLICY)
+* **GitHub Links ONLY (No `file://` for User):** When providing links to created/updated files, docs, knowledge bases, registries, guides, and reports:
+  - **Strictly forbidden** to provide local `file:///...` links to the user.
+  - **Private Data:** Reference the private `Secret_Privat` repository without exposing broken public URLs.
+  - **Public English Projects:** Link to the corresponding public repositories (`https://github.com/GinCz/<repo>/blob/main/...`).
+* **Mandatory Clickable Repo Link on Every Change:**
+  - When committing/pushing changes to any public GitHub repository ([Windows_Public](https://github.com/GinCz/Windows_Public), [Linux_Server_Public](https://github.com/GinCz/Linux_Server_Public), etc.), include a direct clickable link to that repository.
 
 ---
 
-## 🖥️ РЕГЛАМЕНТ ПЕРЕДАЧИ ФАЙЛОВ НА РАБОЧИЙ СТОЛ И В УТИЛИТЫ MEGA (MEGA DESKTOP & WIN-FLASH DUAL SYNC)
-1. **Синхронизированный Рабочий стол Владимира:**
-   - Рабочим столом домашнего ПК Владимира является директория `mega/docs/desktop/` в **Облаке MEGA №1 (50 ГБ, аккаунт `gin.vladimir@gmail.com`)**, которая на домашнем компьютере автоматически зеркалируется клиентом MEGAsync в `D:\MEGA\DOCS\desktop\`.
-2. **Обязательная одновременная доставка релизов (Dual Mandatory Release Locations):**
-   - При сборке, компиляции или обновлении любых программных продуктов, установщиков и утилит для Windows (`.exe`, `.bat`, `.cmd`, GIN-Installer, GIN-VPN, GIN-NetScan и др.) агент **ОБЯЗАН АВТОМАТИЧЕСКИ без подтверждений и без напоминаний сохранять скомпилированный бинарник СТРОГО в два обязательных места через Облако MEGA №1**:
-     1. **На Рабочий стол Владимира:**  
-        `mega-put -c <local_file> "MEGA/DOCS/desktop/"` (локальный путь на ПК: `D:\MEGA\DOCS\desktop\<AppName>.exe`).  
-        Предыдущие устаревшие версии удаляются (`mega-rm "MEGA/DOCS/desktop/<old_file>"`), чтобы на Рабочем столе всегда был строго единственный актуальный релиз.
-     2. **В каталог утилит флешки WIN-FLASH:**  
-        `mega-put -c <local_file> "MEGA/WIN-FLASH/Util-WINDOWS/"` (локальный путь на ПК: `D:\MEGA\WIN-FLASH\Util-WINDOWS\<AppName>.exe` и `<AppName>_v<NEW>.exe`).
-   - Категорически запрещено ограничиваться только одной папкой или сторонними серверами — оба пути (`D:\MEGA\DOCS\desktop` и `D:\MEGA\WIN-FLASH\Util-WINDOWS`) обновляются синхронно при каждом релизе.
+## 🚫 STRICT BAN ON CLOUDFLARE PROXY FOR `4at.gincz.com` (GIN-CHAT DIRECT DNS ONLY)
+1. **Strict Ban on Cloudflare Orange Cloud:**
+   - For `4at.gincz.com` (GIN-Chat), Cloudflare CDN proxying (`proxied: true`) is **STRICTLY FORBIDDEN**.
+2. **Direct DNS Only (Grey Cloud):**
+   - `4at.gincz.com` must always remain `proxied: false` (grey cloud) with a direct A-record to the Russian production server.
+3. **Technical Justification:**
+   - Cloudflare IP pools in the Russian Federation face widespread TSPU/RKN throttling and blocks. Enabling orange-cloud proxying cuts off Russian users from chat connectivity.
 
 ---
 
-
-### Обязательная уборка временных файлов, тестовых страниц и артефактов (Zero Temporary Junk & Strict Cleanup Policy)
-* **Строжайший запрет на оставление мусора и временных тестовых сущностей:**
-  - Любые временные файлы, тестовые скрипты (`/tmp/*.py`, `/tmp/*.sh`), демонстрационные страницы (`demo.html`, `test.html`, `logos.html`), тестовые эндпоинты, временные роуты веб-серверов (`location = /logos.html` в Nginx/Caddy/Apache) или временные таблицы БД, созданные для отладки, демонстрации или примерки вариантов — **ОБЯЗАНЫ БЫТЬ ПОЛНОСТЬЮ УДАЛЕНЫ СРАЗУ ПОСЛЕ ОКОНЧАНИЯ РАБОТЫ ИЛИ ПРИНЯТИЯ РЕШЕНИЯ**.
-* **Обязательный реверт конфигураций веб-серверов и прокси:**
-  - Если для временного показа создавался маршрут или блок в Nginx, Apache, Caddy, HAProxy или Cloudflare — агент ОБЯЗАН немедленно удалить этот блок, проверить синтаксис (`nginx -t`) и перезагрузить веб-сервер, вернув чистую production-конфигурацию.
-* **Чистота репозиториев Git и серверов:**
-  - В публичные и приватные репозитории категорически запрещено коммитить временные демо-страницы или черновики, не относящиеся к релизному функционалу.
-
-## 🛑 РЕГЛАМЕНТ ФОНОВЫХ ЗАДАЧ (ZERO DANGLING TASKS)
-1. **Синхронность быстрых команд:** Для быстрых операций (`git`, `grep`, правка файлов, статус) всегда задавать достаточный `WaitMsBeforeAsync: 10000`, чтобы команда завершалась синхронно без создания лишних фоновых задач.
-2. **Правило 1 минуты (1-Minute Threshold):** Если тяжелая фоновая операция длится дольше 60 секунд — отправлять промежуточный статус со временем ожидания.
-3. **Обязательная зачистка перед финальным ответом (Zero Dangling Tasks):**
-   - Перед выдачей финального ответа агент ОБЯЗАН проверить список задач через `manage_task(Action='list')`.
-   - Все завершившиеся, брошенные или висящие фоновые задачи ДОЛЖНЫ быть немедленно удалены через `manage_task(Action='kill', TaskId=...)`, чтобы в интерфейсе ВСЕГДА оставалось **0 running tasks**.
+## 🖥️ MEGA DESKTOP & WIN-FLASH DUAL SYNC PROTOCOL
+1. **Synchronized Desktop:**
+   - Vladimir's home PC desktop is mapped to `/MEGA/DOCS/desktop/` in MEGA Cloud, mirrored by MEGAsync to `D:\MEGA\DOCS\desktop\`.
+2. **Mandatory Dual Release Locations:**
+   - When building or updating Windows installers and utilities (`.exe`, `.bat`, `.cmd`, GIN-Installer, GIN-VPN, GIN-NetScan, etc.), automatically deliver to both:
+     1. **Desktop:** `mega-put -c <local_file> "/MEGA/DOCS/desktop/"` (PC path: `D:\MEGA\DOCS\desktop\<AppName>.exe`), purging obsolete versions via `mega-rm` so strictly 1 active release remains.
+     2. **WIN-FLASH Utilities:** `mega-put -c <local_file> "/MEGA/WIN-FLASH/Util-WINDOWS/"` (PC path: `D:\MEGA\WIN-FLASH\Util-WINDOWS\<AppName>.exe`).
 
 ---
 
-## 📅 1-CLICK ССЫЛКИ НА GOOGLE КАЛЕНДАРЬ
-* Все важные события, даты, дедлайны, окончание Trial/Free Tier и плановые работы **ВСЕГДА сразу предоставлять в виде готовой кликабельной 1-Click ссылки для Google Календаря** (`https://calendar.google.com/calendar/render?action=TEMPLATE&text=...&dates=...&details=...`).
+## 🧹 ZERO TEMPORARY JUNK & STRICT CLEANUP POLICY
+* **Strict Ban on Leaving Temporary Artifacts:**
+  - Temporary files, test scripts (`/tmp/*.py`, `/tmp/*.sh`), demo pages (`demo.html`, `test.html`, `logos.html`), test endpoints, temporary web routes, or temporary DB tables created for debugging **MUST BE COMPLETELY REMOVED** immediately after completion.
+* **Mandatory Web Server & Proxy Config Revert:**
+  - Any temporary route or block added to Nginx, Apache, Caddy, HAProxy, or Cloudflare must be removed immediately, verified (`nginx -t`), and reloaded.
+* **Git & Server Hygiene:**
+  - Never commit temporary demo pages or drafts to public or private repositories.
+
+## 🛑 BACKGROUND TASKS POLICY (ZERO DANGLING TASKS)
+1. **Synchronous Fast Commands:** For fast operations (`git`, `grep`, file edits, status), use sufficient `WaitMsBeforeAsync` so commands complete synchronously without spawning background tasks.
+2. **1-Minute Threshold:** If a heavy background operation runs > 60 seconds, report intermediate status with ETA.
+3. **Zero Dangling Tasks:** Before the final reply, verify all background tasks are cleared so **0 running tasks** remain.
 
 ---
 
-## 📝 СКВОЗНОЕ ЛОГИРОВАНИЕ (WORKLOG.MD)
-* Все изменения и доработки фиксируются в `WORKLOG.md` с последующим `git commit & push` в репозиторий [GitHub: Secret_Privat ↗](https://github.com/GinCz/Secret_Privat).
+## 📅 1-CLICK GOOGLE CALENDAR LINKS
+* Provide important events, deadlines, Trial/Free Tier expirations, and scheduled maintenance as ready-to-use clickable Google Calendar 1-Click links (`https://calendar.google.com/calendar/render?action=TEMPLATE&text=...&dates=...&details=...`).
 
 ---
 
-## 🧩 РЕГЛАМЕНТ РАЗРАБОТКИ И ОБНОВЛЕНИЯ ПЛАГИНОВ WORDPRESS (VladiMIR+AI SUITE)
+## 📝 END-TO-END LOGGING (WORKLOG.MD)
+* Record all changes and enhancements in `WORKLOG.md` followed by `git commit & push`.
+
+---
+
+## 🧩 WORDPRESS PLUGIN DEVELOPMENT & UPDATE PROTOCOL (VladiMIR+AI SUITE)
 
 > [!CAUTION]
-> ### 🛑 КАТЕГОРИЧЕСКИЙ ЗАПРЕТ НА ПРАВКУ ПЛАГИНОВ НА ЖИВЫХ САЙТАХ (NO DIRECT WP-CONTENT EDITS)
-> **Категорически запрещено** вносить любые изменения, патчить или перезаписывать файлы плагинов напрямую на работающих сайтах (`/var/www/.../wp-content/plugins/...`).
+> ### 🛑 STRICT BAN ON DIRECT LIVE SITE PLUGIN EDITS (NO DIRECT WP-CONTENT EDITS)
+> **Strictly forbidden** to modify, patch, or overwrite plugin files directly on live sites (`/var/www/.../wp-content/plugins/...`).
 
-### 📜 Единый обязательный регламент выпуска:
-1. **Разработка ТОЛЬКО в репозитории:** Все правки, исправления и новые функции вносятся строго в исходные репозитории: `GinCz/plugins` (`/root/AI_157/repos/plugins/`) и `GinCz/Linux_Server_Public` (`WordPress/Plugins/`).
-2. **Обязательный инкремент версии:** Каждое изменение сопровождается повышением версии в формате `YYYY-MM__<gen>.<build>` (например, `2026-10__1.33`) в главном файле `<slug>.php`, а также записью в `CHANGELOG.md` и подробным английским `README.md`.
-3. **Сборка архива и обновление манифеста:**
-   - Собирается архив `zips/<slug>.zip` в репозитории `plugins`.
-   - Обновляется манифест `updates.json` новой версией.
-4. **Фиксация и публикация (Git Push):** Изменения коммитятся и пушатся в GitHub (`GinCz/plugins` и `GinCz/Linux_Server_Public`).
-5. **Централизованное автообновление:** Плагин автоматически обновляется на **всех сайтах на всех серверах сразу** при очередном цикле общего автообновления (`wp_update_all.sh` / автообновления WordPress).
-
----
-
-## 📧 РЕГЛАМЕНТ АВТОМАТИЧЕСКОЙ ФИКСАЦИИ РЕЗУЛЬТАТОВ MAIL-TESTER (WP-TEST-EMAIL-MICRO)
-При получении от Владимира отчётов или результатов тестирования почтовой доставляемости (`Mail-Tester` / плагин `wp-test-email-micro`):
-1. **Немедленно обновлять мастер-план:** Вносить данные в таблицу аудита и сводный дашборд документа [test-email.md ↗](https://github.com/GinCz/Secret_Privat/blob/main/WordPress/wp-test-email-micro/test-email.md).
-2. **Обновлять статус домена:** Менять статус с `🔴` / `⏳` на `✅ 10/10` (или полученную оценку), выставлять отметки `✅` для SPF, DKIM, DMARC, MX и прикреплять прямую ссылку на отчёт (`[10/10 ↗](https://mail-tester.com/...)`).
-3. **Корректировать счетчики дашборда:** Обновлять строку `Certified 10/10 Domains` (общее число и список доменов) и уменьшать очередь `Priority Queue (🔴)`.
-4. **Автоматическая синхронизация (Git Commit & Push):** Сразу фиксировать изменения `test-email.md` в репозитории [Secret_Privat ↗](https://github.com/GinCz/Secret_Privat).
+### 📜 Unified Release Workflow:
+1. **Develop ONLY in Repository:** All fixes and features are made strictly in source repositories (`plugins` and `GinCz/Linux_Server_Public` under `WordPress/Plugins/`).
+2. **Mandatory Version Increment:** Every change increments the version in `YYYY-MM__<gen>.<build>` format (e.g. `2026-10__1.33`) in `<slug>.php`, plus an entry in `CHANGELOG.md` and detailed English `README.md`.
+3. **Build Archive & Update Manifest:**
+   - Build `zips/<slug>.zip` in the `plugins` repository.
+   - Update `updates.json` with the new version.
+4. **Commit & Push:** Push changes to GitHub.
+5. **Centralized Auto-Update:** Plugins auto-update across **all sites on all servers** during the next scheduled `wp_update_all.sh` / WordPress auto-update cycle.
 
 ---
 
-## 📱 СТАНДАРТ НАПИСАНИЯ НОМЕРОВ ТЕЛЕФОНОВ (PHONE NUMBER FORMAT RULE)
-* **Строгий международный формат без пробелов:** Все номера телефонов во всех документах, реестрах, базах и коде **ВСЕГДА пишутся без пробелов, начиная со знака `+` и кода страны** (например, `+420608758301`, `+79122855763`, `+420773240741`).
-* **Причина и цель:** Устранение проблем с поиском по документам (Ctrl+F / grep / регулярные выражения) и обеспечение точного однозначного сопоставления номеров.
+## 📧 MAIL-TESTER AUTOMATED RECORDING (WP-TEST-EMAIL-MICRO)
+When receiving Mail-Tester deliverability reports (`wp-test-email-micro`):
+1. **Immediately Update Master Plan:** Record results in `WordPress/wp-test-email-micro/test-email.md` (in `Secret_Privat`).
+2. **Update Domain Status:** Change status from `🔴` / `⏳` to `✅ 10/10` (or received score), mark `✅` for SPF, DKIM, DMARC, MX, and attach the report link.
+3. **Update Dashboard Counters:** Update `Certified 10/10 Domains` and decrement `Priority Queue (🔴)`.
+4. **Auto-Sync:** Commit and push changes immediately.
 
 ---
 
-## 🛡️ РЕГЛАМЕНТ ВЫПУСКА И АВТООБНОВЛЕНИЯ GIN-VPN (ZERO-CACHE RELEASE PROTOCOL)
-
-1. **Защита от кэша GitHub/Fastly CDN (Архитектура Zero-Cache):**
-   - GitHub Raw CDN (`raw.githubusercontent.com`) кэширует ответы на 300 секунд (5 минут) и игнорирует URL-параметры `?t=...`.
-   - Для 100% мгновенного обнаружения новых версий приложение GIN-VPN использует:
-     * **GitHub Commits API (`api.github.com/.../commits/main`)** — получение актуального SHA коммита в реальном времени (0s latency).
-     * **GitHub Contents API (`api.github.com/.../contents/.../version.json`)** — получение актуального Base64 манифеста без CDN-кэша.
-     * **Commit-SHA Raw URL (`raw.githubusercontent.com/.../<commit_sha>/...`)** — уникальный URL для манифеста и скачивания `.exe` с гарантированным `x-cache: MISS`.
-
-2. **Обязательный регламент создания новой версии GIN-VPN:**
-   - **Инкремент версии в `main.go`:** `AppVersion = "v0XX"`, `AppTitleEN`, `AppTitleRU`, `GIN_VPN_SINGLE_INSTANCE_MUTEX_V0XX`, `GIN_VPN_WINDOW_CLASS_V0XX`.
-   - **Синхронизация манифестов:** Обновить `version.json` (`"version": "v0XX"`, `"version_number": XX`), `version.txt` (`v0XX`), `README.md`.
-   - **Кросс-компиляция Windows GUI x64:** `GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w -H=windowsgui" -o GIN-VPN_v0XX.exe . && cp GIN-VPN_v0XX.exe GIN-VPN.exe`.
-   - **Синхронизация во все 3 репозитория:** `Secret_Privat`, `Windows_scripts`, `Linux_Server_Public`.
-   - **Выгрузка на Рабочий стол в Облако MEGA №1:** `mega-put -c GIN-VPN_v0XX.exe "MEGA/DOCS/desktop/"` и удаление старой версии `mega-rm`.
-   - **Фиксация коммитов и Push:** Запушить изменения во все 3 удаленных репозитория GitHub.
-
-3. **Обязательный регламент создания новой версии GIN-VPN для Android (APK Release):**
-   - **Инкремент версии в `app/build.gradle.kts`:** `versionCode = XX` (+1) и `versionName = "v0XX"`.
-   - **Сборка релизного APK:** Запуск `./gradlew assembleRelease` (или `scripts/build_and_publish.sh`) для генерации подписанного `build_output/GIN-VPN_v0XX.apk` с нативными библиотеками Xray Core и gVisor TUN2SOCKS.
-   - **Обязательная выгрузка и сохранение ДВУХ последних версий в Сетевой папке на сервере DE-222 (Samba) и в Облаке MEGA:**
-     * Копирование в `/storage/user/APK/GIN-VPN_v0XX.apk` (`\\s.gincz.com\storage\user\APK`) и в Облако MEGA (`MEGA/WIN-FLASH/ANDROID/GIN_APK/` -> `D:\MEGA\WIN-FLASH\ANDROID\GIN_APK`).
-     * В обеих папках сохраняются **строго две последние версии** (`v<PREV>` и `v<VER>`), а 3-я и более старые версии удаляются (`rm -f` в Samba и `mega-rm` в MEGA). Права в Samba: `chmod 664`, `chown vlad:vlad`.
-     * На Рабочий стол (`MEGA/DOCS/desktop/`) APK-файл GIN-VPN копировать НЕ НУЖНО (обновление идет через встроенный апдейтер в приложении).
-   - **Централизованная синхронизация каталога:** Запуск `/root/Secret_Privat/Android/APK_Portal/sync_apks.sh` с поддержкой всех 8 канонических APK экосистемы GIN.
-   - **Фиксация коммитов и Push:** Запушить обновленный исходный код и `build_output/GIN-VPN_v0XX.apk` в репозиторий [Secret_Privat ↗](https://github.com/GinCz/Secret_Privat).
+## 📱 PHONE NUMBER FORMAT STANDARD
+* **Strict International Format Without Spaces:** All phone numbers in documents, registries, databases, and code are **ALWAYS written without spaces, starting with `+` and country code** (e.g. `+420608758301`).
+* **Purpose:** Eliminates search mismatches (`Ctrl+F` / `grep` / regex) and ensures deterministic matching.
 
 ---
 
-## 🔢 ЖЕЛЕЗНЫЙ ЗАКОН ОБЯЗАТЕЛЬНОГО ПОВЫШЕНИЯ ВЕРСИИ (MANDATORY VERSION BUMP ON ANY CHANGE)
-1. **Любые изменения — ВСЕГДА НОВАЯ ВЕРСИЯ:**
-   - Категорически запрещено делать коммит, деплой или отчитываться о выполненной задаче в любом проекте Владимира без обязательного повышения номера версии!
-   - Независимо от характера действий:
-     * Добавление новой функции / фичи;
-     * Исправление бага / ошибки;
-     * Изменение верстки, стилей CSS или логики JS;
-     * **Откат назад (rollback)** любых изменений;
-     * Любой мелкий твик, рефакторинг или изменение документации —
-     **В ЛЮБОМ СЛУЧАЕ ВЕРСИЯ ВСЕГДА ИНКРЕМЕНТИРУЕТСЯ ВВЕРХ** (например: `v044` ➔ `v045` / `0.4.4` ➔ `0.4.5`).
-2. **Физическое доказательство работы (Proof of Execution):**
-   - Номер версии — это главный объективный маркер для Владимира, подтверждающий, что изменения реально внесены, собраны и задеплоены на боевой сервер, а не просто описаны на словах в чате.
-   - Если номер версии в кодовой базе и на сервере не изменился — считается, что работа НЕ выполнена.
+## 🛡️ GIN-VPN ZERO-CACHE RELEASE & AUTO-UPDATE PROTOCOL
+
+1. **GitHub/Fastly CDN Cache Protection (Zero-Cache Architecture):**
+   - GitHub Raw CDN caches responses for 300 seconds (5 minutes) and ignores `?t=...` query params.
+   - For instant version discovery, GIN-VPN uses:
+     * **GitHub Commits API (`api.github.com/.../commits/main`)** — real-time commit SHA (0s latency).
+     * **GitHub Contents API (`api.github.com/.../contents/.../version.json`)** — uncached Base64 manifest.
+     * **Commit-SHA Raw URL** — unique URL per commit SHA for manifest and `.exe` download with guaranteed `x-cache: MISS`.
+
+2. **Mandatory GIN-VPN Release Checklist:**
+   - **Increment Version in `main.go`:** `AppVersion = "v0XX"`, `AppTitleEN`, `AppTitleRU`, `GIN_VPN_SINGLE_INSTANCE_MUTEX_V0XX`, `GIN_VPN_WINDOW_CLASS_V0XX`.
+   - **Sync Manifests:** Update `version.json` (`"version": "v0XX"`, `"version_number": XX`), `version.txt` (`v0XX`), `README.md`.
+   - **Cross-Compile Windows GUI x64:** `GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w -H=windowsgui" -o GIN-VPN_v0XX.exe . && cp GIN-VPN_v0XX.exe GIN-VPN.exe`.
+   - **Sync to All 3 Repositories:** `Secret_Privat`, [Windows_Public](https://github.com/GinCz/Windows_Public), [Linux_Server_Public](https://github.com/GinCz/Linux_Server_Public).
+   - **Upload to MEGA Desktop:** `mega-put -c GIN-VPN_v0XX.exe "/MEGA/DOCS/desktop/"` and remove previous version via `mega-rm`.
+   - **Commit & Push:** Push changes to all 3 remote GitHub repositories.
+
+3. **Mandatory GIN-VPN Android Release Checklist (APK):**
+   - **Increment Version in `app/build.gradle.kts`:** `versionCode = XX` (+1) and `versionName = "v0XX"`.
+   - **Build Release APK:** Run `./gradlew assembleRelease` (or `scripts/build_and_publish.sh`) to produce signed `build_output/GIN-VPN_v0XX.apk` with native Xray Core and gVisor TUN2SOCKS libraries.
+   - **Upload & Retain Strictly TWO Latest Versions in Samba (`DE-222`) & MEGA:**
+     * Copy to `/storage/user/APK/GIN-VPN_v0XX.apk` (`\\s.gincz.com\storage\user\APK`) and MEGA (`/MEGA/WIN-FLASH/ANDROID/GIN_APK/`).
+     * Keep **strictly two latest versions** (`v<PREV>` and `v<VER>`), deleting older versions (`rm -f` / `mega-rm`). Samba permissions: `chmod 664`, `chown vlad:vlad`.
+     * Do NOT copy GIN-VPN APK to Desktop (`/MEGA/DOCS/desktop/`) since updates use the built-in updater.
+   - **Centralized Catalog Sync:** Run `/root/Secret_Privat/Android/APK_Portal/sync_apks.sh`.
+   - **Commit & Push:** Push updated source and APK to `Secret_Privat`.
 
 ---
 
-## ⚡ ЖЕЛЕЗНЫЙ ПРОТОКОЛ ОБХОДА КЭША CLOUDFLARE CDN ПРИ ВЫПУСКЕ РЕЛИЗОВ И АВТООБНОВЛЕНИЙ (CLOUDFLARE ZERO-CACHE RELEASE RULE)
-Для полного исключения ситуации, когда Cloudflare CDN (`gincz.com`, `ru-tv.eu`) кэширует бинарные файлы (`.apk`, `.exe`, `.ps1`, `.cmd`) и отдаёт устройству старую версию при автообновлении (`cf-cache-status: HIT`), действуют **4 обязательных блокиратора для всех проектов**:
-
-1. **КАТЕГОРИЧЕСКИЙ ЗАПРЕТ на ссылки `*_latest.apk` / `*_latest.exe` внутри манифестов обновлений (`version.json`):**
-   - В любом `version.json` (`gin_remote_version.json` и др.) поле `"apkUrl"` / `"downloadUrl"` **ОБЯЗАНО указывать строго на версионный файл** с номером релиза в имени (например, `"https://gincz.com/GIN-TV-Launcher_v021.apk"`, а НЕ `"GIN-TV-Launcher_latest.apk"`).
-   - Уникальный URL новой версии гарантирует 100% обход любого edge-кэша CDN даже на старых клиентах.
-2. **Запрет кэширования релизов и манифестов на уровне Nginx (`cf-cache-status: BYPASS`):**
-   - На всех веб-серверах дистрибуции (`DE-222`: `/etc/nginx/fastpanel2-sites/gincz/gincz.com.includes`, `ORACLE-49`: `/etc/nginx/sites-available/gin-cinema.gincz.com`) для `\.(apk|json|exe|msi|bat|cmd|ps1|sh)$` обязаны отдаваться заголовки `expires -1;` и `Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0`.
-3. **Обязательный Cache-Buster на стороне клиента (`UpdateManager`):**
-   - Все запросы к `version.json` и скачиваемым бинарникам обязаны содержать динамический параметр `?t=<timestamp>` и заголовки `Cache-Control: no-cache, no-store, must-revalidate` (`useCaches = false`).
-4. **Обязательная проверка через внешний CDN перед финальным отчётом:**
-   - Перед тем как сообщить Владимиру о готовности релиза, агент ОБЯЗАН проверить внешнюю ссылку командой `curl -sI https://gincz.com/<File>_v<VER>.apk` и убедиться, что `cf-cache-status: BYPASS` (не `HIT`).
+## 🔢 MANDATORY VERSION BUMP ON ANY CHANGE
+1. **Every Change Produces a New Version:**
+   - Committing, deploying, or reporting completion on any project without incrementing the version number is strictly forbidden — whether adding a feature, fixing a bug, tweaking CSS/JS, rolling back, or updating docs (`v044` -> `v045` / `0.4.4` -> `0.4.5`).
+2. **Proof of Execution:**
+   - The version number is the primary objective proof that changes were actually built and deployed.
 
 ---
 
-## ⚡ ПРОТОКОЛ МГНОВЕННОГО ОПРЕДЕЛЕНИЯ ВЕРСИЙ ПРОЕКТОВ (INSTANT VERSION LOOKUP PROTOCOL)
-1. **Категорический запрет долгого сканирования (Anti-Lag & 1-Second Response Mandate):**
-   - При вопросе Владимира о текущей версии любого проекта (**GIN-Cinema, GIN-TV, GIN-VPN, GIN-Chat, GIN-Remote** и др.) **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО** выполнять рекурсивный поиск по диску (ind /), запускать сборки gradle, опрашивать внешние веб-сервисы через curl/wget или грепать историю git.
-   - Определение актуальной версии обязано выполняться **мгновенно (за 1–2 секунды)** через прямое чтение строго целевого файла манифеста в 1 действие!
-2. **Прямые канонические пути к версиям проектов:**
-   - **Любой Android APK (на сервере DE-222 / 157):**
-     * Мгновенный просмотр последнего APK в Samba-хранилище: ls -1v /storage/user/APK/<ИмяПроекта>_*.apk 2>/dev/null | tail -n 1
-     * Или чтение манифеста ersion.json в корне репозитория проекта: cat /root/Secret_Privat/Android/<ИмяПроекта>/version.json
-     * Или строчка из gradle: grep -m 1 'versionName' /root/Secret_Privat/Android/<ИмяПроекта>/app/build.gradle.kts
-   - **Любое Windows-приложение (GIN-Voice, GIN-VPN, GIN-NetScan):**
-     * Чтение ersion.json в папке проекта Windows/<Project>/version.json.
-   - **Web и Docker-проекты (GIN-Chat, WWW):**
-     * Чтение ersion.json или package.json в корне проекта.
-3. **Мгновенный лаконичный ответ:** Агент выдает ответ за считанные секунды: номер версии, имя релизного файла/установщика, дату и статус без бесполезной траты времени и токенов.
+## ⚡ CLOUDFLARE ZERO-CACHE RELEASE RULE FOR AUTO-UPDATES
+To prevent Cloudflare CDN from caching binary files (`.apk`, `.exe`, `.ps1`, `.cmd`) and serving stale versions (`cf-cache-status: HIT`), enforce **4 mandatory blockers**:
 
+1. **STRICT BAN on `*_latest.apk` / `*_latest.exe` URLs in Update Manifests (`version.json`):**
+   - `"apkUrl"` / `"downloadUrl"` MUST point strictly to a versioned filename (e.g. `"https://gincz.com/GIN-TV-Launcher_v021.apk"`, NOT `"GIN-TV-Launcher_latest.apk"`).
+2. **Disable Release & Manifest Caching in Nginx (`cf-cache-status: BYPASS`):**
+   - Distribution web servers must serve `expires -1;` and `Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0` for `\.(apk|json|exe|msi|bat|cmd|ps1|sh)$`.
+3. **Mandatory Client-Side Cache-Buster (`UpdateManager`):**
+   - All requests to `version.json` and binaries must include `?t=<timestamp>` and `Cache-Control: no-cache, no-store, must-revalidate` (`useCaches = false`).
+4. **Mandatory External CDN Verification Before Reporting:**
+   - Before reporting readiness, verify via `curl -sI https://gincz.com/<File>_v<VER>.apk` that `cf-cache-status: BYPASS` (never `HIT`).
 
-### 🗂️ РЕГЛАМЕНТ ПЕСОЧНИЦЫ, ПАПКИ TEMP И 100% СИНХРОНИЗАЦИИ НА ОРАКЛ-157
-1. **Рабочая среда:** Рабочий каталог узла — `/root/AI_157/`.
-2. **Обязательная папка `temp/`:** Все временные скрипты (`.sh`, `.py`), промежуточные сборки, дампы и тестовые файлы создаются **строго в `/root/AI_157/temp/`**. Запрещено сорить в корне `/root/AI_157/` или в репозиториях.
-3. **100% идеальная синхронизация при каждом ответе:**
-   - Перед стартом работы — проверка актуальности (`git pull` в `repos/` и `Secret_Privat`).
-   - При любых изменениях баз данных, скриптов, конфигураций или правил — немедленный коммит и `git push`, гарантируя актуальность данных для домашнего ПК и остальных серверов.
+---
+
+## ⚡ INSTANT VERSION LOOKUP PROTOCOL
+1. **Strict Ban on Slow Scanning (Anti-Lag & 1-Second Response Mandate):**
+   - When asked for the current version of any project, running recursive `find /`, gradle builds, external `curl`/`wget` polls, or git history greps is **STRICTLY FORBIDDEN**.
+   - Version lookup must complete **instantly (1–2 seconds)** by reading the canonical manifest in 1 action.
+2. **Canonical Version Paths:**
+   - **Android APK (`DE-222`):** `ls -1v /storage/user/APK/<ProjectName>_*.apk 2>/dev/null | tail -n 1`, or `cat /root/Secret_Privat/Android/<ProjectName>/version.json`, or `grep -m 1 'versionName' /root/Secret_Privat/Android/<ProjectName>/app/build.gradle.kts`.
+   - **Windows App:** read `version.json` in `Windows/<Project>/version.json`.
+   - **Web & Docker Projects:** read `version.json` or `package.json` in project root.
+3. **Concise Instant Reply:** Return version number, release filename/installer, date, and status in seconds without wasting tokens.
+
+---
+
+### 🗂️ SANDBOX, TEMP FOLDER & 100% SYNC POLICY ON ORACLE-157
+1. **Working Directory:** `/root/AI_157/`.
+2. **Mandatory `temp/` Folder:** All temporary scripts (`.sh`, `.py`), intermediate builds, dumps, and test files are created **strictly in `/root/AI_157/temp/`**. Never clutter `/root/AI_157/` or repositories.
+3. **100% Sync on Every Task:**
+   - Pull before starting (`git pull` in `repos/` and `Secret_Privat`).
+   - Commit and `git push` immediately after any changes to databases, scripts, configs, or rules.

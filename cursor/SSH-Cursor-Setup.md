@@ -3,33 +3,33 @@
 
 ---
 
-## 🎯 Цель
-Подключить Cursor IDE на Windows к серверу **222-DE-NetCup** (xxx.xxx.xxx.222) по SSH на порту 2222,
-и через него (ProxyJump) ко всем остальным серверам на порту 22.
+## 🎯 Goal
+Connect Cursor IDE on Windows to server **222-DE-NetCup** (xxx.xxx.xxx.222) via SSH on port 2222,
+and through it (ProxyJump) to all other servers on port 22.
 
 ---
 
-## 🖥 Серверы
+## 🖥 Servers
 
-| Хост | IP | Порт | Панель |
-|------|----|------|--------|
+| Host | IP | Port | Panel |
+|------|----|------|-------|
 | 222-DE-NetCup | xxx.xxx.xxx.222 | **2222** | FASTPANEL |
 | fastvds (109) | xxx.xxx.xxx.109 | 22 | FASTPANEL |
-| alex47, 4ton237, tatra9, shahin227, stolb24, pilik33, ilya221, so38 | разные | 22 | через ProxyJump |
+| edge nodes | various | 22 | via ProxyJump |
 
 ---
 
-## ❌ Проблемы которые встретились и как их решили
+## ❌ Issues Encountered & Resolutions
 
-### Проблема 1 — SSH слушал только IPv6 `[::]`, не слушал `0.0.0.0`
-**Симптом:** `Connection refused` при подключении с Windows
+### Issue 1 — SSH Listened Only on IPv6 `[::]`, Not `0.0.0.0`
+**Symptom:** `Connection refused` when connecting from Windows
 ```
 ssh: connect to host xxx.xxx.xxx.222 port 2222: Connection refused
 ```
-**Причина:** `ssh.socket` (systemd) управляет портами в Ubuntu 24, а не `sshd_config`.
-По умолчанию слушал только `[::]` без явного `0.0.0.0`.
+**Root Cause:** `ssh.socket` (systemd) manages ports on Ubuntu 24 instead of `sshd_config`.
+By default it listened only on `[::]` without an explicit `0.0.0.0`.
 
-**Решение:**
+**Resolution:**
 ```bash
 mkdir -p /etc/systemd/system/ssh.socket.d/
 cat > /etc/systemd/system/ssh.socket.d/listen.conf << 'EOF'
@@ -45,18 +45,18 @@ systemctl daemon-reload
 systemctl restart ssh.socket
 systemctl restart sshd
 ```
-**Проверка:**
+**Verification:**
 ```bash
 ss -tlnp | grep -E ':22|:2222'
-# Должно быть 4 строки: 0.0.0.0:22, 0.0.0.0:2222, [::]:22, [::]:2222
+# Should show 4 lines: 0.0.0.0:22, 0.0.0.0:2222, [::]:22, [::]:2222
 ```
 
 ---
 
-### Проблема 2 — UFW не был открыт для порта 2222
-**Симптом:** Соединение refused даже после настройки socket
+### Issue 2 — UFW Was Not Open for Port 2222
+**Symptom:** Connection refused even after socket configuration
 
-**Решение:**
+**Resolution:**
 ```bash
 ufw allow 2222/tcp
 ufw allow 22/tcp
@@ -65,40 +65,40 @@ ufw status
 
 ---
 
-### Проблема 3 — Неправильное имя файла ключа в config
-**Симптом:** `ssh-keygen: id_ed25519_222: No such file or directory`
+### Issue 3 — Wrong Key Filename in SSH Config
+**Symptom:** `ssh-keygen: id_ed25519_222: No such file or directory`
 
-**Причина:** В config на Windows был указан несуществующий файл `id_ed25519_222`
+**Root Cause:** The Windows SSH config referenced a non-existent `id_ed25519_222` file
 
-**Решение:** Вернуть правильное имя файла или создать новый ключ (см. ниже)
+**Resolution:** Restore the correct filename or generate a new key (see below)
 
 ---
 
-### Проблема 4 — Публичный ключ Windows не был добавлен в authorized_keys
-**Симптом:** Cursor зависал на `Waiting for SSH handshake`, PowerShell просил пароль
+### Issue 4 — Windows Public Key Was Not Added to authorized_keys
+**Symptom:** Cursor hung on `Waiting for SSH handshake`, PowerShell prompted for a password
 ```
 debug1: Authentications that can continue: publickey,password
 debug1: Next authentication method: password
 ```
-**Причина:** Файл `id_ed25519.pub` на Windows оказался ключом **самого сервера** (`root@222-DE-NetCup`),
-а не Windows машины — был скопирован с сервера ранее!
+**Root Cause:** The `id_ed25519.pub` file on Windows turned out to be the **server's own key** (`root@222-DE-NetCup`),
+not the Windows machine's key — it had been copied from the server earlier.
 
-**Решение:** Создать новый ключ на Windows:
+**Resolution:** Generate a new key on Windows:
 ```powershell
 ssh-keygen -t ed25519 -C "VladiMIR-Windows" -f "$HOME\.ssh\id_ed25519_win"
 cat "$HOME\.ssh\id_ed25519_win.pub"
 ```
-Добавить на сервере:
+Add on the server:
 ```bash
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEcQBnsNusXZtXoxmt97Harmijm4ibe6OqR231FV7zNu VladiMIR-Windows" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 <YOUR_PUBLIC_KEY> VladiMIR-Windows" >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
 ---
 
-## ✅ Итоговая рабочая конфигурация
+## ✅ Final Working Configuration
 
-### /etc/ssh/sshd_config на 222-DE-NetCup
+### /etc/ssh/sshd_config on 222-DE-NetCup
 ```
 Port 22
 Port 2222
@@ -114,7 +114,7 @@ ListenStream=0.0.0.0:22
 ListenStream=0.0.0.0:2222
 ```
 
-### C:\Users\USER\.ssh\config на Windows
+### C:\Users\USER\.ssh\config on Windows
 ```
 Host netcup
     HostName xxx.xxx.xxx.222
@@ -122,8 +122,8 @@ Host netcup
     Port 2222
     IdentityFile C:\\Users\\USER\\.ssh\\id_ed25519_win
 
-# Все остальные серверы идут через netcup (ProxyJump)
-Host fastvds alex47 4ton237 tatra9 shahin227 stolb24 pilik33 ilya221 so38
+# All other servers connect through netcup (ProxyJump)
+Host fastvds node1 node2
     User root
     Port 22
     IdentityFile C:\\Users\\USER\\.ssh\\id_ed25519_win
@@ -132,34 +132,34 @@ Host fastvds alex47 4ton237 tatra9 shahin227 stolb24 pilik33 ilya221 so38
 
 ---
 
-## 🔑 Ключи на сервере (~/.ssh/authorized_keys)
-См. файл `cursor/authorized_keys.md`
+## 🔑 Keys on Server (~/.ssh/authorized_keys)
+See `cursor/authorized_keys.md`
 
 ---
 
-## 📋 Полезные команды для диагностики
+## 📋 Useful Diagnostic Commands
 
 ```bash
-# Проверить какие порты слушает SSH
+# Check which ports SSH is listening on
 ss -tlnp | grep -E ':22|:2222'
 
-# Проверить sshd_config
+# Check sshd_config
 grep -E '^Port|^ListenAddress|^AddressFamily' /etc/ssh/sshd_config
 
-# Проверить socket конфиг
+# Check socket config
 cat /etc/systemd/system/ssh.socket.d/listen.conf
 
-# Проверить UFW
+# Check UFW
 ufw status
 
-# Проверить authorized_keys
+# Check authorized_keys
 cat ~/.ssh/authorized_keys
 ```
 
 ```powershell
-# Тест подключения с Windows
+# Test connection from Windows
 ssh -v -p 2222 -i "$HOME\.ssh\id_ed25519_win" root@xxx.xxx.xxx.222
 
-# Список ключей на Windows
+# List keys on Windows
 dir $HOME\.ssh\
 ```

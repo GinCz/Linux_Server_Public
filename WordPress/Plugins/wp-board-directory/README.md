@@ -6,14 +6,14 @@
 
 ---
 
-## 📌 Описание
-Единая сверхбыстрая доска объявлений и каталог фирм нового поколения для WordPress.
-Заменяет собой тяжелые сторонние плагины (ACADP, Directorist), объединяя частные объявления и профили организаций в чистом, адаптивном и быстродействующем ядре.
+## 📌 Description
+Next-generation ultra-fast classifieds board and business directory for WordPress.
+Replaces bloated third-party plugins (ACADP, Directorist), unifying private listings and company profiles in a clean, responsive, high-performance core.
 
-## 🚀 Ключевые возможности
-- **Единый профиль:** Частное лицо или Компания (с логотипом, описанием, IČO, адресом и часами работы).
-- **Оценки с защитой от накрутки:** Голосование (+ / -) и отзывы только для авторизованных пользователей с защитой от повторного голосования, запретом самооценки и проверкой Cloudflare IP.
-- **Умные фото (до 15 штук):** Клиентское сжатие в WebP до 1024px прямо в браузере (15 фото весят ~1 MB вместо 100 MB).
-- **Прямая связь в 1 клик:** Кнопки WhatsApp, Telegram, Viber и Телефон.
-- **1-Click Миграция:** Встроенный мастер переноса всех объявлений, категорий, компаний и фото из ACADP и Directorist с сохранением авторов.
-- **100% Совместимость с Flatsome UX Builder:** Шорткоды `[vb_categories]`, `[vb_listings]`, `[vb_companies]`, `[vb_dashboard]`.
+## 🚀 Key Features
+- **Unified Profile:** Individual or Company (with logo, description, IČO, address, and business hours).
+- **Anti-Abuse Ratings:** Voting (+ / -) and reviews restricted to authenticated users with duplicate-vote protection, self-rating prevention, and Cloudflare IP verification.
+- **Smart Photos (up to 15):** Client-side WebP compression up to 1024px directly in the browser (15 photos take ~1 MB instead of 100 MB).
+- **1-Click Direct Contact:** WhatsApp, Telegram, Viber, and Phone buttons.
+- **1-Click Migration:** Built-in migration wizard to transfer all listings, categories, companies, and photos from ACADP and Directorist while preserving authors.
+- **100% Flatsome UX Builder Compatible:** Shortcodes `[vb_categories]`, `[vb_listings]`, `[vb_companies]`, `[vb_dashboard]`.

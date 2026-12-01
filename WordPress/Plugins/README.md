@@ -4,7 +4,7 @@
 > **Author:** `VladiMIR (GinCz) + AI`  
 > **Brand Tag:** `(VladiMIR+AI✅)`  
 > **Version Format:** `YYYY-MM__G.BB` (e.g. `2026-09__1.37`) — See [RULES.md ↗](RULES.md) for full versioning policy  
-> **Roadmap & Plans:** [PLANS.md ↗](PLANS.md) — очереди и кандидаты на разработку микро-плагинов  
+> **Roadmap & Plans:** [PLANS.md](PLANS.md) — micro-plugin development queue and candidates  
 
 A collection of ultra-lightweight, secure, and high-performance micro-plugins for **WordPress** and **WooCommerce**, engineered by **VladiMIR (GinCz) + AI** and **Antigravity AI**.
 
@@ -69,7 +69,7 @@ All plugins in this repository automatically update directly from WordPress with
 
 ---
 
-## 🌍 Multilingual Module Descriptions (8 Languages)
+## 🌍 Multilingual Module Descriptions (7 Languages)
 
 ### 1. English (`en`)
 * **`404-410-301`**: Returns true HTTP 404/410 for SEO and redirects visitors to homepage via smooth countdown (0–60s).
@@ -86,22 +86,7 @@ All plugins in this repository automatically update directly from WordPress with
 * **`wp-simple-post-order`**: Native HTML5 drag-and-drop reordering for posts, products, and taxonomies (categories).
 * **`wp-test-email-micro`**: Administrator-only on-demand email delivery test; no database logging or global mail interception.
 
-### 2. Русский (`ru`)
-* **`404-410-301`**: Отдаёт поисковикам честный HTTP 404/410 для быстрого удаления битых ссылок из индекса и плавно перенаправляет посетителя на главную по таймеру.
-* **`classic-editor-tinymce`**: Возвращает классический редактор: отключает Gutenberg и блочные виджеты, держит открытой вторую строку панели форматирования.
-* **`clean-head-meta`**: Чистит мусор в `<head>`, скрывает номер версии WordPress, закрывает XML-RPC и пингбеки, убирает emoji-скрипты и добавляет авторские мета-теги.
-* **`disable-update-emails`**: Полностью отключает спам уведомлениями об автообновлениях движка, плагинов и тем на почту администратора.
-* **`image-resizer`**: Автоматически масштабирует огромные фото при загрузке до 1600×1600 px с сохранением качества 95% JPEG/WebP.
-* **`translit-cyr-lat`**: Быстрая SEO-транслитерация кириллицы (RU, UA) и чешско-словацких символов в чистые латинские URL (slug).
-* **`wp-allow-html-cats`**: Разрешает безопасное HTML-форматирование в описаниях рубрик и таксономий с защитой от XSS.
-* **`wp-auto-sku`**: Генерирует уникальные случайные 5-значные артикулы (например, 74921) для товаров WooCommerce и ускоряет поиск по артикулу.
-* **`wp-bulk-delete-clean`**: Быстрое массовое удаление постов, товаров WooCommerce и страниц по дате, статусу и рубрикам через AJAX без рекламы и зависаний сервера.
-* **`wp-online-counter`**: Реальный счётчик онлайн-посетителей и администраторов в админ-баре и колонке пользователей.
-* **`wp-seo-micro`**: Лёгкий SEO-модуль: title, meta description, Open Graph, канонические ссылки и XML-карта сайта без лишнего веса.
-* **`wp-simple-post-order`**: Сортировка записей, страниц, товаров WooCommerce и рубрик перетаскиванием мышью.
-* **`wp-test-email-micro`**: Диагностика почты по требованию: отправляет тестовое письмо через `wp_mail()` и показывает точную причину сбоя.
-
-### 3. Čeština (`cs`)
+### 2. Čeština (`cs`)
 * **`404-410-301`**: Vrací vyhledávačům korektní HTTP 404/410 pro rychlé odstranění mrtvých odkazů z indexu a návštěvníka plynule přesměruje na úvodní stránku s odpočtem.
 * **`classic-editor-tinymce`**: Vrací klasický editor: vypíná Gutenberg i blokové widgety a nechává otevřenou druhou řádku formátovací lišty.
 * **`clean-head-meta`**: Čistí nepořádek v `<head>`, skrývá verzi WordPressu, zavírá XML-RPC a pingbacky, odstraňuje emoji skripty a přidává autorské meta tagy.
@@ -116,7 +101,7 @@ All plugins in this repository automatically update directly from WordPress with
 * **`wp-simple-post-order`**: Řazení příspěvků, stránek, produktů WooCommerce a rubrik přetažením myší.
 * **`wp-test-email-micro`**: Diagnostika pošty na vyžádání: odešle testovací e-mail přes `wp_mail()` a zobrazí přesnou příčinu selhání.
 
-### 4. Deutsch (`de`)
+### 3. Deutsch (`de`)
 * **`404-410-301`**: Liefert Suchmaschinen einen echten HTTP-404/410-Status zur schnellen Deindexierung toter Links und leitet Besucher sanft zur Startseite weiter.
 * **`classic-editor-tinymce`**: Stellt den klassischen Editor wieder her: deaktiviert Gutenberg und hält die zweite Formatierungsleiste geöffnet.
 * **`clean-head-meta`**: Räumt den `<head>` auf, verbirgt die WordPress-Version, schließt XML-RPC und Pingbacks, entfernt Emoji-Skripte.
@@ -131,7 +116,7 @@ All plugins in this repository automatically update directly from WordPress with
 * **`wp-simple-post-order`**: Sortierung von Beiträgen, Seiten, Produkten und Kategorien per Drag-and-drop.
 * **`wp-test-email-micro`**: Mail-Diagnose auf Abruf: versendet eine Testnachricht über `wp_mail()` und zeigt die genaue Fehlerursache.
 
-### 5. Italiano (`it`)
+### 4. Italiano (`it`)
 * **`404-410-301`**: Restituisce ai motori di ricerca un vero stato HTTP 404/410 e reindirizza i visitatori alla home con conto alla rovescia.
 * **`classic-editor-tinymce`**: Ripristina l'editor classico: disattiva Gutenberg e mantiene aperta la seconda barra di formattazione.
 * **`clean-head-meta`**: Pulisce l'intestazione `<head>`, nasconde la versione di WordPress e chiude XML-RPC.
@@ -146,7 +131,7 @@ All plugins in this repository automatically update directly from WordPress with
 * **`wp-simple-post-order`**: Ordinamento di articoli, pagine, prodotti WooCommerce e categorie tramite trascinamento.
 * **`wp-test-email-micro`**: Diagnostica e-mail su richiesta: invia un messaggio di prova tramite `wp_mail()` e mostra l'errore.
 
-### 6. Español (`es`)
+### 5. Español (`es`)
 * **`404-410-301`**: Devuelve a los buscadores un estado HTTP 404/410 real y redirige a las visitas a la portada con cuenta atrás.
 * **`classic-editor-tinymce`**: Restaura el editor clásico: desactiva Gutenberg y mantiene abierta la segunda barra de formato.
 * **`clean-head-meta`**: Limpia `<head>`, oculta la versión de WordPress, cierra XML-RPC y pingbacks.
@@ -161,7 +146,7 @@ All plugins in this repository automatically update directly from WordPress with
 * **`wp-simple-post-order`**: Ordenación de entradas, páginas, productos y categorías arrastrando y soltando.
 * **`wp-test-email-micro`**: Diagnóstico de correo a demanda: envía un mensaje de prueba mediante `wp_mail()` y muestra el fallo.
 
-### 7. Français (`fr`)
+### 6. Français (`fr`)
 * **`404-410-301`**: Renvoie aux moteurs un vrai statut HTTP 404/410 et redirige les visiteurs vers l'accueil avec un compte à rebours.
 * **`classic-editor-tinymce`**: Rétablit l'éditeur classique : désactive Gutenberg et garde ouverte la 2ème barre d'outils.
 * **`clean-head-meta`**: Nettoie `<head>`, masque la version de WordPress, désactive XML-RPC et les emojis.
@@ -176,7 +161,7 @@ All plugins in this repository automatically update directly from WordPress with
 * **`wp-simple-post-order`**: Tri des articles, pages, produits WooCommerce et catégories par glisser-déposer.
 * **`wp-test-email-micro`**: Diagnostic e-mail à la demande : envoie un message de test via `wp_mail()` avec diagnostic précis.
 
-### 8. Polski (`pl`)
+### 7. Polski (`pl`)
 * **`404-410-301`**: Zwraca wyszukiwarkom prawdziwy status HTTP 404/410 i płynnie przekierowuje na stronę główną z odliczaniem.
 * **`classic-editor-tinymce`**: Przywraca klasyczny edytor: wyłącza Gutenberga i trzyma otwarty drugi rząd paska narzędzi.
 * **`clean-head-meta`**: Czyści nagłówek `<head>`, ukrywa wersję WordPressa, blokuje XML-RPC i skrypty emoji.

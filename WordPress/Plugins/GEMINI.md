@@ -1,17 +1,17 @@
-# 🪐 Правила Проекта: WordPress/Plugins
+# 🪐 Project Rules: WordPress/Plugins
 
-> **Проект:**   
-> **Владелец:** Владимир Буланцев
+> **Project:** WordPress/Plugins  
+> **Owner:** Vladimir Bulantsev
 
 ---
 
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ТЕМ (Chat Title Naming Convention)
-1. **Строгий стандарт названия темы/сессии:**
-   - При создании нового диалога или получении любого вопроса/задачи в рамках этого проекта, тема чата (Chat / Topic / Session Title) **ОБЯЗАТЕЛЬНО** должна именоваться строго в формате:
-     `WordPress/Plugins - <Краткое описание задачи>`
-   - *Примеры:*
-     - `WordPress/Plugins - Описание задачи`
-     - `WordPress/Plugins - Исправление ошибки плеера`
-     - `WordPress/Plugins - Добавление новой функции`
-2. **Исключение ручного переименования:**
-   - ИИ-агент обязан автоматически формировать тему чата строго с префиксом `WordPress/Plugins - `, чтобы Владимиру никогда не требовалось переименовывать темы вручную.
+## 🏷️ CHAT & TOPIC NAMING CONVENTION
+1. **Strict Topic/Session Naming Standard:**
+   - When creating a new conversation or receiving any question/task within this project, the chat title (Chat / Topic / Session Title) **MUST** be formatted strictly as:
+     `WordPress/Plugins - <Brief task description>`
+   - *Examples:*
+     - `WordPress/Plugins - Task description`
+     - `WordPress/Plugins - Fix player error`
+     - `WordPress/Plugins - Add new feature`
+2. **No Manual Renaming:**
+   - The AI agent must automatically format the chat title strictly with the `WordPress/Plugins - ` prefix so Vladimir never has to rename topics manually.

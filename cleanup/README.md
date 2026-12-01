@@ -1,39 +1,35 @@
 # 🧹 Server Cleanup & Disk Optimizer
 
-Глубокая дисковая очистка и безопасная оптимизация накопителей для Linux-серверов (**Ubuntu 24.04 / 22.04**, **Debian 12**, **DietPi**).
+Deep disk cleanup and safe storage optimization for Linux servers (**Ubuntu 24.04 / 22.04**, **Debian 12**, **DietPi**).
 
 ---
 
-## ⚡ Быстрый запуск в 1 команду
+## ⚡ Quick 1-Command Launch
 
-``bash
+```bash
 clear; apt-get update -qq && apt-get install -y -qq curl ca-certificates && bash <(curl -fsSL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/scripts/server_cleanup.sh)
-``
+```
 
-*(На серверах с настроенными алиасами достаточно просто набрать команду: cleanup)*
-
----
-
-## 🛡️ Безопасность и защищенные сервисы
-
-Скрипт **100% безопасен** для продакшн-серверов, веб-нод и VPN:
-- 🔐 **VPN:** x-ui, xray, mnezia, wireguard — туннели и трафик не прерываются;
-- 🗂️ **Samba:** smbd, 
-mbd — сетевые диски и шары активны;
-- 🌐 **Web & DB:** 
-ginx, 
-astpanel2, mariadb, mysql, php*-fpm — сессии и веб-сайты работают без даунтайма;
-- 🛡️ **DNS & Monitoring:** AdGuardHome, uptime-kuma, cryptobot (Docker);
-- 🛡️ **Безопасность:** ssh, dropbear, crowdsec, 
-ail2ban, ufw.
+*(On servers with configured aliases, simply run: `cleanup`)*
 
 ---
 
-## 🛠️ Что очищается:
+## 🛡️ Safety & Protected Services
 
-1. **Журналы systemd-journald:** сжатие и вакуум до 30 MB / 2 дней;
-2. **Пакеты и ядра APT:** utoremove --purge, clean, utoclean, удаление старых модулей ядер;
-3. **Умный Swapfile:** уменьшение избыточного swapfile (с 3 GB до 1 GB) на компактных VPS (<= 35 GB) с сохранением zram;
-4. **Телеметрия Canonical:** удаление pport, whoopsie, ubuntu-report, popularity-contest;
-5. **Временные файлы и логи:** /tmp, /var/tmp, /var/crash, архивы *.gz, *.1, *.old без удаления активных сокетов .sock;
-6. **Docker кэш:** docker system prune -f --volumes (если установлен Docker).
+The script is **100% safe** for production servers, web nodes, and VPN hosts:
+- 🔐 **VPN:** `x-ui`, `xray`, `amnezia`, `wireguard` — tunnels and traffic are never interrupted;
+- 🗂️ **Samba:** `smbd`, `nmbd` — network drives and shares remain active;
+- 🌐 **Web & DB:** `nginx`, `fastpanel2`, `mariadb`, `mysql`, `php*-fpm` — sessions and websites run with zero downtime;
+- 🛡️ **DNS & Monitoring:** `AdGuardHome`, `uptime-kuma`, `cryptobot` (Docker);
+- 🛡️ **Security:** `ssh`, `dropbear`, `crowdsec`, `fail2ban`, `ufw`.
+
+---
+
+## 🛠️ What Gets Cleaned:
+
+1. **systemd-journald Logs:** compression and vacuum down to 30 MB / 2 days;
+2. **APT Packages & Kernels:** `autoremove --purge`, `clean`, `autoclean`, removal of old kernel modules;
+3. **Smart Swapfile:** shrinks oversized swapfile (from 3 GB to 1 GB) on compact VPS (<= 35 GB) while preserving `zram`;
+4. **Canonical Telemetry:** removes `apport`, `whoopsie`, `ubuntu-report`, `popularity-contest`;
+5. **Temporary Files & Logs:** `/tmp`, `/var/tmp`, `/var/crash`, rotated archives `*.gz`, `*.1`, `*.old` without touching active `.sock` sockets;
+6. **Docker Cache:** `docker system prune -f --volumes` (if Docker is installed).

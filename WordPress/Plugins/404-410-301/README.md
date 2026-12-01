@@ -13,7 +13,7 @@
 
 **404-410-301** is an ultra-lightweight, zero-bloat dual-engine solution for WordPress designed for high-performance production sites. It provides:
 1. **SEO-Compliant 404/410 Error Handler:** Delivers authentic HTTP 404 (Not Found) or 410 (Gone) headers to search engine crawlers (Google, Yandex, Bing, Seznam) while smoothly redirecting human visitors to the homepage or custom URL via a sleek live countdown card.
-2. **Flexible Maintenance / Under Construction Engine:** Allows site administrators to take the site offline with a single click, serving customizable HTTP status codes (**503 Service Unavailable**, **404 Not Found**, **410 Gone**, **200 OK**, or **302 Found**). It supports multi-language messaging (**Russian**, **English**, **Czech**, or **Auto-Detect**), optional custom messages (*"Сайт в разработке. Зайдите, пожалуйста, позже."* / *"Site under maintenance. Please check back later."*), and optional smooth countdown auto-redirection to a partner/external domain (e.g. `https://4ton-96.ru/`). Authenticated administrators retain full unrestricted access to the WordPress frontend and backend.
+2. **Flexible Maintenance / Under Construction Engine:** Allows site administrators to take the site offline with a single click, serving customizable HTTP status codes (**503 Service Unavailable**, **404 Not Found**, **410 Gone**, **200 OK**, or **302 Found**). It supports multi-language messaging (**Russian**, **English**, **Czech**, or **Auto-Detect**), optional custom messages (*"Site under maintenance. Please check back later."*), and optional smooth countdown auto-redirection to a partner/external domain (e.g. `https://4ton-96.ru/`). Authenticated administrators retain full unrestricted access to the WordPress frontend and backend.
 
 ---
 
@@ -34,7 +34,7 @@
   - `302 Found` *(Temporary Redirect)*
 * **Multilingual Messaging & Language Selection:**
   - 🌐 **Auto-Detect:** Automatically adapts to visitor browser / WordPress locale.
-  - 🇷🇺 **Russian (RU):** *"Сайт в разработке. Зайдите, пожалуйста, позже."*
+  - 🇷🇺 **Russian (RU):** Localized Russian maintenance message (auto-served to `ru` browsers)
   - 🇬🇧 **English (EN):** *"Site under maintenance. Please check back later."*
   - 🇨🇿 **Czech (CS):** *"Web je ve výstavbě. Navštivte nás prosím později."*
   - ✏️ **Custom Message Field:** Override with your own custom announcement.
@@ -56,7 +56,7 @@
 
 Navigate to **WordPress Admin → Settings → 🔀 404-410-301**:
 
-### Section 1: Maintenance Mode (Сайт в разработке)
+### Section 1: Maintenance Mode (Under Construction)
 | Setting | Description | Default |
 | :--- | :--- | :--- |
 | **Enable Maintenance Mode** | Master toggle to activate public under-construction screen | `Disabled (0)` |

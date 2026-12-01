@@ -45,7 +45,7 @@ Most modern WordPress analytics plugins (such as *Burst Statistics*, *MonsterIns
 - **Bot Defense:** Filters out search engine crawlers, monitoring tools, and scraper bots (Googlebot, Bingbot, SeznamBot, YandexBot, Ahrefs, SEMrush, UptimeRobot, etc.) before writing to the database.
 
 ### 📊 5. Responsive Admin Dashboard
-Located under **WP-Admin → Статистика** (`admin.php?page=site-stats`):
+Located under **WP-Admin -> Statistics** (`admin.php?page=site-stats`):
 - **KPI Summary Cards:** Unique Visitors, Total Pageviews, Pages per Visit (Engagement Depth), and Primary Traffic Source.
 - **Interactive SVG Timeline Chart:** Server-rendered responsive SVG chart with daily volume and trends for **Today**, **Yesterday**, **Last 7 Days**, and **Last 30 Days**.
 - **Top Visited Pages:** Direct link previews, page titles, total hits, and unique visitor counts.
@@ -107,7 +107,7 @@ Composite indexes ensure that dashboard queries execute in single-digit millisec
    rm -rf temp_plugins
    ```
 2. Navigate to **Plugins** in WP-Admin and click **Activate**.
-3. Access your analytics under **WP-Admin → Статистика** (`/wp-admin/admin.php?page=site-stats`).
+3. Access your analytics under **WP-Admin -> Statistics** (`/wp-admin/admin.php?page=site-stats`).
 
 ---
 

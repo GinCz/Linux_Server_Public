@@ -1,17 +1,17 @@
-# 🪐 Правила Проекта: Linux_Server_Public/AI
+# 🪐 Project Rules: Linux_Server_Public/AI
 
-> **Проект:**   
-> **Владелец:** Владимир Буланцев
+> **Project:** Linux_Server_Public/AI  
+> **Owner:** Vladimir Bulantsev
 
 ---
 
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ТЕМ (Chat Title Naming Convention)
-1. **Строгий стандарт названия темы/сессии:**
-   - При создании нового диалога или получении любого вопроса/задачи в рамках этого проекта, тема чата (Chat / Topic / Session Title) **ОБЯЗАТЕЛЬНО** должна именоваться строго в формате:
-     `Linux_Server_Public/AI - <Краткое описание задачи>`
-   - *Примеры:*
-     - `Linux_Server_Public/AI - Описание задачи`
-     - `Linux_Server_Public/AI - Исправление ошибки плеера`
-     - `Linux_Server_Public/AI - Добавление новой функции`
-2. **Исключение ручного переименования:**
-   - ИИ-агент обязан автоматически формировать тему чата строго с префиксом `Linux_Server_Public/AI - `, чтобы Владимиру никогда не требовалось переименовывать темы вручную.
+## 🏷️ CHAT & TOPIC NAMING CONVENTION
+1. **Strict Topic/Session Naming Standard:**
+   - When creating a new conversation or receiving any question/task within this project, the chat title (Chat / Topic / Session Title) **MUST** be formatted strictly as:
+     `Linux_Server_Public/AI - <Brief task description>`
+   - *Examples:*
+     - `Linux_Server_Public/AI - Task description`
+     - `Linux_Server_Public/AI - Fix player error`
+     - `Linux_Server_Public/AI - Add new feature`
+2. **No Manual Renaming:**
+   - The AI agent must automatically format the chat title strictly with the `Linux_Server_Public/AI - ` prefix so Vladimir never has to rename topics manually.

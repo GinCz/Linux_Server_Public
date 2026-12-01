@@ -527,7 +527,7 @@ STEP 4/4  Scan SMB for Clonezilla backup folders (blkid.list detection)
 ### 2026-09-19: Multi-Cloud Universal Backups (AWS / Oracle) & Cinnamon GUI on Oracle-157
 - **AWS-67 ([AWS-WIN-NODE]):** Offline injection of 240+ VirtIO 0.1.302-1 drivers into Windows 10 Micro image, Golden AMI mi-029ac201239a2084f, full Clonezilla & raw backups transferred to Master Node DE-222 (/BACKUP/universal/windows_10_micro_multicloud/).
 - **Oracle Cloud Cleanup:** Terminated temporary instance [ORACLE-TEMP-NODE].
-- **ORACLE_49 ([ORACLE-ARM-NODE], ранее ORACLE_157 [ORACLE-PROD-NODE], Debian 12 ARM64):**
+- **ORACLE_49 ([ORACLE-ARM-NODE], formerly ORACLE_157 [ORACLE-PROD-NODE], Debian 12 ARM64):**
   - Installed Cinnamon Desktop Environment (Linux Mint GUI), xRDP, Brave Browser, Telegram Desktop, RustDesk.
   - Configured user 
 lad with sudo permissions; set passwords 
@@ -567,8 +567,8 @@ lad:OKMokm-09.
 ### [2026-10-03] WordPress Auto-Updater Telegram Report Refinement (v2026-10-03)
 - **Script Updated:** `/usr/local/bin/wp_update_all.sh` and `scripts/wp_update_all.sh` (v2026-10-03).
 - **Format Streamlining:**
-  - On successful execution (`FAIL == 0`), Telegram notification is reduced strictly to the essential 4-line summary (Server/IP, Timestamp, Site stats, Updated packages counts). Verbose listing of all updated sites (`📦 Обновленные сайты:`) is removed.
-  - On failures (`FAIL > 0`), the 4-line summary is augmented with a precise domain-by-domain list of errors (`❌ Ошибки обновления:`), highlighting exact plugin/core/theme error diagnostics.
+  - On successful execution (`FAIL == 0`), Telegram notification is reduced strictly to the essential 4-line summary (Server/IP, Timestamp, Site stats, Updated packages counts). Verbose listing of all updated sites (`📦 Updated sites:`) is removed.
+  - On failures (`FAIL > 0`), the 4-line summary is augmented with a precise domain-by-domain list of errors (`❌ Update errors:`), highlighting exact plugin/core/theme error diagnostics.
 - **Deployment & Synchronization:**
   - Deployed to **DE-222** (`[DE-MASTER-NODE]`) at `/usr/local/bin/wp_update_all.sh` and `/root/Linux_Server_Public/scripts/wp_update_all.sh`.
   - Deployed to **RU-109** (`[RU-PROD-NODE]`) at `/usr/local/bin/wp_update_all.sh` and `/root/Linux_Server_Public/scripts/wp_update_all.sh`.

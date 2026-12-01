@@ -8,7 +8,7 @@
 A production-grade collection of automated provisioning scripts, hardening frameworks, live parallel cluster monitoring, and network security tools for enterprise **Ubuntu 24.04 LTS** and **Debian 12** server fleets.
 
 > **Maintained by:** [Vladimir Bulantsev (GinCz)](https://github.com/GinCz) & Anti-Gravity AI  
-> **Ecosystem Navigation:** [🪟 Windows Suite (.EXE & Scripts) ↗](https://github.com/GinCz/Windows_scripts) • [📱 Android Suite (.apk) ↗](https://github.com/GinCz/Android)
+> **Ecosystem Navigation:** [🪟 Windows Suite (.EXE & Scripts)](https://github.com/GinCz/Windows_Public) • [📱 Android Suite (.apk)](https://github.com/GinCz/Android)
 
 ---
 
@@ -148,7 +148,7 @@ Upon installing the master aliases suite (`new_server_install.sh`), the followin
 - **Vladimir Bulantsev (GinCz)** — Systems Architect & DevOps Engineer
 - **GitHub Profile:** [https://github.com/GinCz](https://github.com/GinCz)
 - **Linux Suite:** [https://github.com/GinCz/Linux_Server_Public](https://github.com/GinCz/Linux_Server_Public)
-- **Windows Suite:** [https://github.com/GinCz/Windows_scripts](https://github.com/GinCz/Windows_scripts)
+- **Windows Suite:** [https://github.com/GinCz/Windows_Public](https://github.com/GinCz/Windows_Public)
 - **Android Suite:** [https://github.com/GinCz/Android](https://github.com/GinCz/Android)
 
 ---

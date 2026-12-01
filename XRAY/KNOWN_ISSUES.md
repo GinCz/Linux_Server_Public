@@ -1,63 +1,63 @@
 # XRAY / REALITY — Known Issues
 
-## 2026-08-24 — 3x-ui v3.6.0 / v3.7.0 (Xray-core v26.7.11+) обязательное указание minClientVer = 0.0.0
+## 2026-08-24 — 3x-ui v3.6.0 / v3.7.0 (Xray-core v26.7.11+) Requires Explicit minClientVer = 0.0.0
 
-> ⚠️ **ПРАВИЛО:** В версиях 3x-ui 3.6.0 / 3.7.0+ в настройках каждого Reality inbound обязательно явно вписывать `minClientVer = 0.0.0`.
+> ⚠️ **RULE:** In 3x-ui 3.6.0 / 3.7.0+, every Reality inbound configuration MUST explicitly set `minClientVer = 0.0.0`.
 
-## 2026-08-07 — Xray-core v26.7.11+ ломает подключение старых клиентов (minClientVer)
+## 2026-08-07 — Xray-core v26.7.11+ Breaks Connections for Older Clients (minClientVer)
 
-**Симптом:**
-После обновления Xray-core (через 3x-ui, ядро дошло до `v26.7.28`) клиенты (телефон, компьютер) перестают подключаться к REALITY-инбаунду. И с телефона, и с компьютера — таймаут/отказ на этапе TLS-хендшейка. Предыдущее аналогичное обновление давало ту же проблему, приходилось откатывать ядро.
+**Symptom:**
+After updating Xray-core (via 3x-ui, core updated to `v26.7.28`), clients (mobile and desktop) fail to connect to the REALITY inbound. Both mobile and desktop experience timeouts/rejections during the TLS handshake. Previous similar updates caused the same issue, requiring a core rollback.
 
-**Причина:**
-Начиная с Xray-core `v26.7.11` изменилось поведение поля `minClientVer` в настройках REALITY. Если поле оставлено пустым, сервер больше не трактует это как "без ограничений" — применяется встроенное значение по умолчанию `26.3.27`. Любой клиент со старым внутренним ядром ниже этой версии получает отказ в подключении. В панели 3x-ui поле выглядит пустым, но на самом деле показывает placeholder `26.3.27`, который реально подставляется движком.
+**Root Cause:**
+Starting with Xray-core `v26.7.11`, the behavior of the `minClientVer` field in REALITY settings changed. When left empty, the server no longer treats it as "unrestricted" — instead, a built-in default of `26.3.27` is applied. Any client with an older internal core below this version is rejected. In the 3x-ui panel, the field looks empty, but actually displays a `26.3.27` placeholder that the engine enforces at runtime.
 
-**Где смотреть в панели 3x-ui:**
-`Изменить подключение` → вкладка `Безопасность` (Reality) → поле `Мин. версия клиента` (`minClientVer`).
+**Where to Check in 3x-ui Panel:**
+`Edit Inbound` -> `Security` tab (Reality) -> `Min Client Version` (`minClientVer`).
 
-**Фикс (проверено на AWS-12, 18.195.117.12):**
-1. Открыть панель x-ui → нужный inbound → `Изменить подключение` → `Безопасность`.
-2. В поле `Мин. версия клиента` вписать явно: `0.0.0`
-3. Поле `Макс. версия клиента` оставить пустым.
-4. Сохранить.
+**Fix (Verified on AWS-12):**
+1. Open the x-ui panel -> target inbound -> `Edit` -> `Security`.
+2. In `Min Client Version`, explicitly enter: `0.0.0`
+3. Leave `Max Client Version` empty.
+4. Save.
 
-**Важно:** изменение применяется "на лету" — рестарт Xray/сервиса НЕ потребовался, клиенты подключились сразу после сохранения.
+**Important:** The change applies on the fly — no Xray/service restart was required, and clients connected immediately after saving.
 
-**Затронутые сервера:**
-Проверено и исправлено на AWS-12. Нужно проверить это же поле на остальных серверах с Xray/3x-ui (222, 109, ALEX_39, 4TON_237, TATRA_9, SHAHIN_227, STOLB_24, PILIK_33, ILYA_221, SO_38, IONOS) при следующем обновлении ядра до v26.7.11 или выше — иначе там повторится тот же обрыв подключений у клиентов.
+**Affected Servers:**
+Verified and fixed on AWS-12. Ensure this field is checked on all other Xray/3x-ui nodes before updating Xray-core to v26.7.11 or higher — otherwise clients will experience the same connection drop.
 
-**Источники:**
+**Sources:**
 - 3x-ui v3.6.0 changelog: bundled core moved to xray-core v26.7.28, breaking change note re: minClientVer / Final Mask.
-- Community reports on 3x-ui Reality troubleshooting confirm minClientVer default behavior change.
+- Community reports on 3x-ui Reality troubleshooting confirming the `minClientVer` default behavior change.
 
 ---
 
-## 2026-09-23 — Правильное изменение логина и пароля панели 3X-UI (Bcrypt-хэширование)
+## 2026-09-23 — Properly Changing 3X-UI Panel Username & Password (Bcrypt Hashing)
 
-**Симптом:**
-При попытке сменить пароль прямой записью обычного текста (plaintext) в SQLite базу данных `/etc/x-ui/x-ui.db` (`UPDATE users SET password='...'`), веб-панель выдает ошибку:
-> ❌ *Неверные данные учетной записи.*
+**Symptom:**
+Attempting to change the password by writing plaintext directly into the SQLite database `/etc/x-ui/x-ui.db` (`UPDATE users SET password='...'`) causes the web panel to fail with:
+> ❌ *Invalid credentials.*
 
-**Причина:**
-Современные версии `3X-UI` (начиная с v2.4+) хранят пароли администраторов исключительно в виде **bcrypt-хэша** (`$2a$10$...`). Прямой SQL-запрос `UPDATE` записывает открытый текст, с которым веб-интерфейс не может сопоставить вводимый пароль.
+**Root Cause:**
+Modern `3X-UI` versions (v2.4+) store administrator passwords exclusively as **bcrypt hashes** (`$2a$10$...`). A direct SQL `UPDATE` writes plaintext, which the web UI cannot match against the entered password.
 
-**Правильный способ изменения (CLI через бинарник):**
-Для корректной генерации bcrypt-хэша и применения настроек необходимо вызывать встроенный бинарный модуль 3x-ui:
+**Correct Method (CLI via Binary):**
+To properly generate a bcrypt hash and apply settings, invoke the built-in 3x-ui binary module:
 
 ```bash
-# 1. Установка нового логина и пароля (автоматически рассчитывает bcrypt):
+# 1. Set new username and password (automatically computes bcrypt):
 /usr/local/x-ui/x-ui setting -username "<USERNAME>" -password "<PASSWORD>"
 
-# 2. Перезапуск сервиса для применения изменений:
+# 2. Restart service to apply changes:
 systemctl restart x-ui
 
-# 3. Проверка успешности хэширования в SQLite:
+# 3. Verify hash in SQLite:
 sqlite3 /etc/x-ui/x-ui.db "SELECT id, username, password FROM users;"
-# (В поле password должен отображаться хэш вида $2a$10$...)
+# (The password column must show a hash like $2a$10$...)
 ```
 
-**Альтернативный способ через интерактивное меню:**
-1. Выполнить команду `x-ui` в консоли сервера.
-2. Выбрать пункт `7. Reset Username & Password`.
-3. Ввести новый логин и пароль.
-4. Подтвердить перезапуск панели.
+**Alternative Method via Interactive Menu:**
+1. Run `x-ui` in the server console.
+2. Select `7. Reset Username & Password`.
+3. Enter the new username and password.
+4. Confirm panel restart.

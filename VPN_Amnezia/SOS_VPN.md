@@ -2,7 +2,7 @@
 
 > Version: **v2026-04-10**  
 > Author: `= Rooted by VladiMIR | AI =`  
-> Script: [`sos_vpn.sh`](./sos_vpn.sh)
+> Script: `sos_vpn.sh`
 
 ---
 
@@ -121,7 +121,7 @@ journalctl --vacuum-time=7d
 
 ## Full Script Code
 
-See [`sos_vpn.sh`](./sos_vpn.sh) in this folder.
+See `sos_vpn.sh` in the SOS diagnostics module.
 
 ```bash
 # Quick deploy to a new node:

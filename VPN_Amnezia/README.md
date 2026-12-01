@@ -14,7 +14,7 @@
 | Backup & Restore | [BACKUP.md](./BACKUP.md) |
 | SOS / Emergency Recovery | [SOS_VPN.md](./SOS_VPN.md) |
 | MOTD setup | [MOTD_HOWTO.md](./MOTD_HOWTO.md) |
-| Server 237 — specific notes | [VPN_237_README.md](./VPN_237_README.md) |
+| Server-specific notes | `VPN_237_README.md` (private) |
 
 ---
 

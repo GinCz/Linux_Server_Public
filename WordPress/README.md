@@ -10,75 +10,75 @@ These plugins were built to replace bloated third-party plugins from WordPress.o
 
 - **Primary Author:** `VladiMIR (GinCz) + AI` *(Always write as VladiMIR without last name)*
 - **AI Co-Developer:** `Antigravity AI`
-- **Branding Tag:** `(VladiMIR+AI✅)` — обязателен в конце `Plugin Name` каждого плагина
-- **Version Format:** `YYYY-MM__G.BB` — см. правило ниже
+- **Branding Tag:** `(VladiMIR+AI✅)` — mandatory at the end of `Plugin Name` for every plugin
+- **Version Format:** `YYYY-MM__G.BB` — see policy below
 
-### 🔢 Правило версионирования (обязательное, с 2026-09__1.18)
+### 🔢 Versioning Policy (Mandatory since 2026-09__1.18)
 
-Формат версии: **`ГГГГ-ММ__<поколение>.<сборка>`**
+Version format: **`YYYY-MM__<generation>.<build>`**
 
-| Часть | Что значит | Как меняется |
+| Part | Meaning | How It Changes |
 | :--- | :--- | :--- |
-| `ГГГГ-ММ` | Год и месяц, когда выпущен этот релиз | Ставится заново при каждом релизе — просто текущий месяц |
-| `<поколение>` | Поколение пакета. Сейчас `1` | Меняется только при глобальной переработке: `1` → `2` |
-| `<сборка>` | Порядковый номер сборки внутри поколения, `0`–`99` | Растёт сквозняком и **не сбрасывается** при смене месяца |
+| `YYYY-MM` | Year and month of the release | Updated on each release — simply the current month |
+| `<generation>` | Suite generation. Currently `1` | Changes only on a major architectural overhaul: `1` -> `2` |
+| `<build>` | Sequential build number within the generation, `0`–`99` | Increments monotonically and **does not reset** on month change |
 
-Примеры последовательности:
+Sequence examples:
 
 ```
-2026-09__1.22   <- текущий релиз
-2026-09__1.23   <- следующая правка, тот же месяц
-2026-10__1.24   <- месяц сменился, счётчик продолжается
-2027-03__2.01   <- глобальная переработка: новое поколение, счётчик с начала
+2026-09__1.22   <- current release
+2026-09__1.23   <- next fix, same month
+2026-10__1.24   <- month changed, counter continues
+2027-03__2.01   <- major overhaul: new generation, counter resets
 ```
 
-Правила:
+Rules:
 
-1. Версия **одинаковая у всех плагинов пакета** — весь набор выпускается одной сборкой.
-2. Версия монотонно растёт. WordPress сравнивает версии через `version_compare()`, который приводит `2026-09__1.18` к виду `2026.09.1.18`, поэтому уменьшать любую часть нельзя — иначе обновление не будет предложено.
-3. Версия указывается в заголовке `Version:` главного файла плагина и в `updates.json`. Эти два значения обязаны совпадать — их сверяет CI.
+1. The version is **shared across all suite plugins** — the entire suite is released as a single build.
+2. Versions increase monotonically. WordPress compares versions using `version_compare()`, which normalizes `2026-09__1.18` to `2026.09.1.18`, so decreasing any segment is forbidden — otherwise updates will not be offered.
+3. The version is specified in the `Version:` header of the main plugin PHP file and in `updates.json`. Both values must match — CI verifies this.
 
-### 📓 Правило журнала изменений (обязательное)
+### 📓 Changelog Policy (Mandatory)
 
-В каждой папке плагина лежит `CHANGELOG.md`. При любом изменении кода **до коммита** в него добавляется запись:
+Each plugin folder contains a `CHANGELOG.md`. Before **every commit** that changes code, add an entry:
 
-* номер версии и дата;
-* что именно исправлено или добавлено — так, чтобы позже можно было понять, **какая версия принесла или починила конкретный глюк**;
-* для исправлений — что было сломано и к чему это приводило на сайте, а не только «fix».
+* version number and date;
+* exact details of what was fixed or added — specific enough to trace **which version introduced or fixed a given issue**;
+* for bugfixes — what was broken and what symptoms it caused on the site, not just "fix".
 
-Отдельный раздел в записи — общие изменения пакета, если релиз затронул все плагины сразу.
+Include a separate section for suite-wide changes if a release affects all plugins at once.
 
-### 🌍 Правило переводов (обязательное, 8 языков)
+### 🌍 Translation Policy (Mandatory, 8 Languages)
 
-Описание каждого плагина обязано существовать на восьми языках:
+Every plugin description must exist in eight languages:
 
-| Код | Язык | | Код | Язык |
+| Code | Language | | Code | Language |
 | :-- | :--- | :-- | :-- | :--- |
-| `en` | English (база, берётся из заголовка плагина) | | `it` | Italiano |
-| `ru` | Русский | | `es` | Español |
+| `en` | English (base, taken from plugin header) | | `it` | Italiano |
+| `ru` | Russian | | `es` | Español |
 | `cs` | Čeština | | `fr` | Français |
 | `de` | Deutsch | | `pl` | Polski |
 
-Как это устроено:
+How it works:
 
-* Все переводы лежат **в одном месте** — `_shared/vladimir-ai-i18n.php`, таблица `slug → язык → описание`. Байт-в-байт копия этого файла лежит в папке каждого плагина и подключается через `require_once`; первый загруженный плагин регистрирует фильтр `all_plugins`, остальные выходят по константе `VLADIMIR_AI_I18N_LOADED`. Один фильтр на весь пакет вместо тринадцати одинаковых блоков.
-* **Название плагина не переводится.** Оно одинаково во всех локалях вместе с меткой `(VladiMIR+AI✅)` — это бренд, а не текст интерфейса.
-* Английское описание в таблице не дублируется: оно берётся из заголовка `Description:` самого плагина и служит запасным вариантом для всех остальных языков.
-* Новый плагин без записи в таблице переводов в пакет не принимается.
-* Строки интерфейса внутри страниц настроек (заголовки полей, кнопки) остаются на английском, если для них не заведён явный локализованный блок. Зашивать русский текст мимо механизма локализации запрещено.
+* All translations live **in one place** — `_shared/vladimir-ai-i18n.php`, a `slug -> language -> description` map. A byte-identical copy lives in each plugin folder and is loaded via `require_once`; the first loaded plugin registers the `all_plugins` filter, while the rest exit via `VLADIMIR_AI_I18N_LOADED`. One filter for the entire suite instead of thirteen duplicate blocks.
+* **Plugin names are not translated.** They remain identical across all locales including the `(VladiMIR+AI✅)` badge.
+* The English description is not duplicated in the table: it is read from the plugin's `Description:` header and serves as the fallback for all other languages.
+* New plugins without an entry in the translation table are not accepted into the suite.
+* UI strings on settings pages (field labels, buttons) stay in English unless an explicit localized block is defined. Hardcoding non-English text outside the i18n mechanism is forbidden.
 
 ---
 
 ## 📦 Plugins Catalog (13 Active Modules)
 
-> 🛑 **Архитектурные решения по оптимизации пакета (VladiMIR+AI):**
+> 🛑 **Suite Optimization Architectural Decisions (VladiMIR+AI):**
 > 
-> 1. **Единый модуль 404-410-301 вместо двух:** Плагин `wp-redirect-404-to-homepage` упразднен и удален как избыточный. Плагин `404-410-301` полностью закрывает обе задачи: поисковые боты (Google/Yandex) получают честный HTTP 404/410 Not Found для мгновенного удаления битых ссылок из индекса (без ошибок в панелях вебмастеров), а посетители плавно и красиво перенаправляются на главную через таймер (время настраивается: от 0 до 60 сек).
-> 2. **Объединение Classic Editor и TinyMCE:** Модули `classic-editor` и `wp-tinymce-micro` объединены в единый мощный плагин `classic-editor-tinymce` (`Classic Editor - TinyMCE`). Он отключает Gutenberg и блочные виджеты, включает классический редактор и держит всегда открытой 2-ю строчку тулбара Word-форматирования (шрифты, цвета, таблицы, очистка стилей).
-> 3. **Случайные 5-значные артикулы вразброс в `wp-auto-sku`:** Плагин генерирует уникальные случайные 5-значные коды (например, `74921`, `18304`), исключая предсказуемую цепочку 1, 2, 3, и обеспечивает мгновенный поиск товаров по SKU на фронтенде и в админке.
-> 4. **Гранулярная сортировка записей и категорий в `wp-simple-post-order`:** В панели настроек можно точечно выбрать, для чего именно активировать drag-and-drop сортировку (отдельно для записей, товаров, страниц, а также рубрик и категорий товаров магазина).
-> 5. **Чистое массовое удаление в `wp-bulk-delete-clean`:** Полная замена WP Bulk Delete без рекламы, баннеров и ограничений. Пакетное AJAX-удаление любых типов записей, товаров WooCommerce и рубрик по дате без таймаутов сервера.
-> 6. **Google Analytics и Seznam Webmaster:** Разработка закрыта, используются `Google for WooCommerce` и стандартная верификация через HTML/DNS.
+> 1. **Unified `404-410-301` Module Instead of Two:** `wp-redirect-404-to-homepage` was retired and removed as redundant. `404-410-301` covers both needs: search bots (Google/Yandex) receive a true HTTP 404/410 Not Found for fast deindexing of broken URLs (without webmaster console errors), while visitors are smoothly redirected to the homepage via a configurable countdown (0–60s).
+> 2. **Merged Classic Editor & TinyMCE:** `classic-editor` and `wp-tinymce-micro` were merged into `classic-editor-tinymce` (`Classic Editor - TinyMCE`). It disables Gutenberg and block widgets, enables the classic editor, and keeps the 2nd Word-style formatting toolbar row always open (fonts, colors, tables, clear formatting).
+> 3. **Randomized 5-Digit SKUs in `wp-auto-sku`:** Generates unique random 5-digit codes (e.g. `74921`, `18304`), avoiding predictable 1, 2, 3 sequences, and enables instant SKU search on both frontend and admin.
+> 4. **Granular Post & Category Sorting in `wp-simple-post-order`:** Settings allow toggling drag-and-drop sorting individually for posts, products, pages, and categories/product taxonomies.
+> 5. **Clean Bulk Deletion in `wp-bulk-delete-clean`:** Complete replacement for WP Bulk Delete with zero ads, banners, or limits. Batch AJAX deletion of any post types, WooCommerce products, and taxonomies by date without server timeouts.
+> 6. **Google Analytics & Seznam Webmaster:** Custom modules retired in favor of `Google for WooCommerce` and standard HTML/DNS verification.
 
 | # | Module / Directory | Source | Replaces | Key Features | Action Links |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -98,104 +98,102 @@ These plugins were built to replace bloated third-party plugins from WordPress.o
 
 ---
 
+## 🔐 Suite Security Audit (2026-09__1.22)
 
----
+Full audit of all 13 plugins and shared modules via automated checks and manual code review.
 
-## 🔐 Аудит безопасности пакета (2026-09__1.22)
+### Verified Clean
 
-Сплошная проверка всех 13 плагинов и общих модулей. Проверялось и автоматически, и чтением кода.
-
-### Что проверено и чисто
-
-| Проверка | Результат |
+| Check | Result |
 | :--- | :--- |
-| Вывод `$_GET` / `$_POST` / `$_SERVER` в HTML напрямую (XSS) | не найдено ни одного случая |
-| SQL, собранный из переменных без `$wpdb->prepare()` | не найдено; везде `prepare()` + `esc_like()` |
-| Обработчики `admin_post_*` и `wp_ajax_*` без проверки прав | не найдено; везде nonce + `current_user_can()` |
-| Прямой вызов файла плагина из браузера | у всех файлов стоит guard `ABSPATH` |
-| Опасные функции (`eval`, `exec`, `system`, `unserialize`, `extract`) | не используются |
-| Вывод в атрибуты и URL | `esc_attr()`, `esc_url()`, `esc_html()` |
+| Direct output of `$_GET` / `$_POST` / `$_SERVER` into HTML (XSS) | None found |
+| SQL built from variables without `$wpdb->prepare()` | None found; `prepare()` + `esc_like()` used everywhere |
+| `admin_post_*` and `wp_ajax_*` handlers without capability checks | None found; nonce + `current_user_can()` enforced everywhere |
+| Direct browser access to plugin files | `ABSPATH` guard present in all files |
+| Dangerous functions (`eval`, `exec`, `system`, `unserialize`, `extract`) | Not used |
+| Attribute and URL escaping | `esc_attr()`, `esc_url()`, `esc_html()` |
 
-### Что исправлено по итогам аудита
+### Fixed During Audit
 
-1. **Сортировка перетаскиванием разрешала слишком много.** `wp-simple-post-order` принимал от браузера любой ID записи и требовал лишь право `edit_posts` — участник мог переставлять чужой контент, а теоретически и трогать `menu_order` строк, не относящихся к управляемым типам. Теперь проверяются `edit_others_posts`, право на конкретную запись и её тип; то же для терминов.
-2. **XML-RPC оставался открытым.** Галочка «отключить XML-RPC» в `clean-head-meta` закрывала только `pings_open`, сам `xmlrpc.php` (основной вектор брутфорса и pingback-DDoS) продолжал отвечать. Теперь отключается `xmlrpc_enabled`, вырезаются методы `pingback.*` и убирается заголовок `X-Pingback`.
-3. **HTML в описаниях таксономий фильтруется корректно.** `wp-allow-html-cats` раньше снимал фильтрацию глобально для всех таксономий. Теперь для включённых таксономий применяется `wp_kses_post()` — разметка сохраняется, а `<script>`, `<iframe>` и обработчики `on*` вырезаются. Полностью нефильтрованный ввод остаётся только у пользователей с правом `unfiltered_html`, как в самом WordPress.
-4. **Автообновление не принимает посторонние архивы.** Ссылка на ZIP из манифеста проверяется по строгому списку: только HTTPS и только релиз этого репозитория. Даже подменённый манифест не сможет заставить сайт скачать чужой архив.
-5. **Закрыт листинг каталогов.** В каждую папку плагина добавлен `index.php` с заглушкой.
-6. **Ужесточён вывод URL в JavaScript** на странице 404 (`wp_json_encode` с `JSON_HEX_TAG`).
+1. **Drag-and-drop ordering was overly permissive.** `wp-simple-post-order` accepted any post ID from the browser and only checked `edit_posts`. Now `edit_others_posts`, per-post capability, and post type are verified; same for taxonomy terms.
+2. **XML-RPC remained exposed.** Disabling XML-RPC in `clean-head-meta` previously only closed `pings_open`, leaving `xmlrpc.php` (a primary brute-force and pingback-DDoS vector) active. Now `xmlrpc_enabled` is disabled, `pingback.*` methods are stripped, and the `X-Pingback` header is removed.
+3. **Taxonomy description HTML is properly sanitized.** `wp-allow-html-cats` previously disabled filtering globally. Now `wp_kses_post()` is applied to enabled taxonomies — safe markup is preserved while `<script>`, `<iframe>`, and `on*` handlers are stripped. Unfiltered input remains restricted to users with `unfiltered_html`.
+4. **Auto-updater rejects untrusted packages.** ZIP URLs from the manifest are validated against a strict allow-list: HTTPS only and strictly releases from this repository.
+5. **Directory listing blocked.** Added stub `index.php` files to every plugin directory.
+6. **Hardened JS URL output** on the 404 page (`wp_json_encode` with `JSON_HEX_TAG`).
 
-### Осознанные риски, о которых нужно помнить
+### Accepted Design Trade-offs
 
-| Плагин | Риск | Почему оставлено |
+| Plugin | Risk | Rationale |
 | :--- | :--- | :--- |
-| `classic-editor-tinymce` | Опция «расширенные теги» задаёт TinyMCE `extended_valid_elements = *[*]`, то есть снимает фильтрацию разметки в редакторе | Это осознанная функция для доверенных редакторов. Серверная фильтрация `kses` для пользователей без `unfiltered_html` продолжает работать. Не включать на сайтах с внешними авторами |
-| `wp-test-email-micro` | Позволяет отправить письмо с произвольным адресом отправителя | Доступно только пользователю с `manage_options` и защищено nonce. Это диагностический инструмент, подмена `From` — его прямое назначение |
-| `wp-allow-html-cats` | Разрешает картинки и ссылки в описаниях рубрик | Ровно то, ради чего плагин написан; фильтрация `wp_kses_post()` остаётся |
-| Автообновление | Компрометация репозитория GitHub = компрометация всех сайтов | Это верно для любого источника обновлений, включая wordpress.org. Защита — 2FA на аккаунте GitHub и ограниченный доступ на запись в репозиторий |
+| `classic-editor-tinymce` | "Extended tags" option sets TinyMCE `extended_valid_elements = *[*]` | Intentional feature for trusted editors. Server-side `kses` filtering remains active for users without `unfiltered_html`. Do not enable on sites with untrusted external authors. |
+| `wp-test-email-micro` | Allows sending test email with arbitrary `From` address | Restricted to `manage_options` and nonce-protected. Diagnostic tool where testing custom `From` headers is its primary purpose. |
+| `wp-allow-html-cats` | Allows images and links in category descriptions | Core purpose of the plugin; `wp_kses_post()` filtering remains enforced. |
+| Auto-updater | GitHub repository compromise = site compromise | True for any update source including wordpress.org. Mitigated via GitHub 2FA and restricted write access. |
 
 ---
 
-## ✂️ Нужно ли что-то разделять?
+## ✂️ Module Granularity Review
 
-Проверено отдельно, по просьбе: не стоит ли разбить крупные плагины на части.
+Evaluated whether larger plugins should be split into smaller modules:
 
-| Плагин | Размер / состав | Вывод |
+| Plugin | Scope / Contents | Conclusion |
 | :--- | :--- | :--- |
-| `wp-seo-micro` | Самый крупный: title, meta description, keywords, Open Graph, canonical, robots, XML-карта, метабокс | **Разделять не нужно.** Это единый SEO-модуль, заменяющий Yoast/RankMath; разнесение по плагинам заставило бы дублировать чтение одних и тех же метаполей и усложнило бы совместимость с данными SEOPress. Единственная тяжёлая часть — карта сайта — уже вынесена в кэш на 12 часов |
-| `classic-editor-tinymce` | Отключение Gutenberg + панель форматирования + отключение CSS блоков | **Разделять не нужно.** Эти три вещи включают всегда вместе; ранее они и были двумя плагинами и объединены осознанно |
-| `clean-head-meta` | Чистка `<head>` + XML-RPC + emoji + мета автора | **Разделять не нужно**, но XML-RPC здесь — единственный пункт про безопасность, а не про чистоту вывода. Если когда-нибудь понадобится жёсткая политика безопасности отдельно, выносить стоит именно его |
-| Остальные 10 | Одна задача на плагин | Уже минимальны |
-## 🔍 Пересечения модулей: что решено
+| `wp-seo-micro` | Largest: title, meta description, keywords, Open Graph, canonical, robots, XML sitemap, metabox | **Keep unified.** Single SEO module replacing Yoast/RankMath; splitting would duplicate meta-field reads and complicate SEOPress migration. The only heavy part — sitemap generation — is already cached for 12 hours. |
+| `classic-editor-tinymce` | Disable Gutenberg + formatting toolbar + disable block CSS | **Keep unified.** Always enabled together; previously two separate plugins intentionally merged. |
+| `clean-head-meta` | `<head>` cleanup + XML-RPC + emoji + author meta | **Keep unified**, noting XML-RPC is security-focused while the rest is output hygiene. |
+| Remaining 10 | Single responsibility per plugin | Already minimal. |
 
-Сплошная проверка всех плагинов на дублирование логики и принятые по ней решения.
+## 🔍 Module Overlap Audit
 
-### 1. Объединено ✅ (2026-09__1.22)
+Full check across all plugins for duplicate logic:
 
-**`wc-admin-default-sort-date`** влит в **`wp-simple-post-order`** и удалён из пакета.
+### 1. Merged ✅ (2026-09__1.22)
 
-Оба плагина выставляли сортировку списка товаров в админке по дате DESC при пустом `orderby` — один здесь был лишний. Теперь это не отдельный плагин, а строка «Товары» в блоке настроек **«Сортировка списков в админке»** плагина `wp-simple-post-order`.
+**`wc-admin-default-sort-date`** was merged into **`wp-simple-post-order`** and removed from the suite.
 
-Важное изменение поведения:
+Both plugins set default admin product list sorting to date DESC on empty `orderby`. Now this lives as the "Products" setting inside **Admin List Sorting** in `wp-simple-post-order`.
 
-* **По умолчанию товары не трогаются вообще.** Для всех типов записей стоит `WordPress default` — плагин не вмешивается в сортировку. Раньше список товаров безусловно переводился на дату DESC, из-за чего у владельца магазина «пропадали» только что добавленные товары, и причину искали по телефонному звонку. Больше такого не будет: перехват сортировки включается только вручную.
-* **Для каждого типа — свой выбор.** Записи, страницы и товары настраиваются отдельно: поле сортировки (дата создания, дата изменения, заголовок, ручной порядок `menu_order`, ID — или «не вмешиваться») и направление (по возрастанию / по убыванию).
-* **Явный выбор пользователя всегда главнее.** Если в списке нажата колонка сортировки (`?orderby=` в адресе), плагин не вмешивается.
-* Если старый плагин `wc-admin-default-sort-date` где-то ещё активен, в админке появится предупреждение с указанием, что делать.
+Key behavior changes:
 
-### 2. Решено НЕ объединять ❌
+* **Products are untouched by default.** All post types default to `WordPress default`.
+* **Per-type configuration.** Posts, pages, and products are configured independently: sort field (creation date, modified date, title, `menu_order`, ID, or "do not touch") and direction (ASC/DESC).
+* **Explicit user sort always wins.** If `?orderby=` is present in the URL, the plugin steps aside.
+* If the legacy `wc-admin-default-sort-date` plugin is still active, an admin warning is shown.
 
-**`clean-head-meta`** и **`disable-update-emails`** остаются **отдельными плагинами**.
+### 2. Kept Separate ❌
 
-Формально они оба «убирают шум», но задачи разные: первый чистит вывод и закрывает XML-RPC, второй гасит почтовые уведомления. Решение — держать их раздельно: так каждый можно включать и выключать независимо, и ни один сайт не тянет чужие настройки.
+**`clean-head-meta`** and **`disable-update-emails`** remain **separate plugins**.
 
-### 3. Проверено, объединять не нужно
+Though both "reduce noise", they serve distinct purposes: one cleans HTML output and closes XML-RPC, while the other silences update emails. Keeping them separate allows independent toggling per site.
 
-| Пара | Вывод |
+### 3. Verified Non-Overlapping
+
+| Pair | Conclusion |
 | :--- | :--- |
-| `404-410-301` ↔ `wp-seo-micro` | Оба помечают 404 как `noindex`, но первый отдаёт собственную страницу и завершает запрос до `wp_head()`, поэтому мета-тег второго просто не печатается. Конфликта нет, зоны ответственности разные. |
-| `clean-head-meta` ↔ `wp-seo-micro` | Первый **удаляет** служебные теги ядра, второй **добавляет** SEO-теги. Пересечения по конкретным тегам нет. |
-| `translit-cyr-lat` ↔ `wp-seo-micro` | Первый работает со слагом, второй — с метаданными. Независимы. |
-| `disable-update-emails` ↔ автообновление пакета | Первый глушит только письма и не влияет на доставку обновлений — еженедельный демон обновлений продолжает работать. |
-| `image-resizer` ↔ остальные | Единственный, кто трогает загружаемые файлы. |
+| `404-410-301` <-> `wp-seo-micro` | Both mark 404 as `noindex`, but `404-410-301` serves its own page and exits before `wp_head()`, so there is no conflict. |
+| `clean-head-meta` <-> `wp-seo-micro` | The former **removes** core clutter tags; the latter **adds** SEO tags. No overlapping tags. |
+| `translit-cyr-lat` <-> `wp-seo-micro` | The former handles slugs; the latter handles metadata. Independent. |
+| `disable-update-emails` <-> suite auto-updates | Silences emails only without affecting update delivery — weekly update daemon continues working. |
+| `image-resizer` <-> others | Only plugin touching uploaded media files. |
 
 ---
 
-## ⚙️ Управление плагинами: Кнопки «Настройки» и «Документация» (Action Links)
+## ⚙️ Plugin Management: Settings & Documentation Action Links
 
-У каждого плагина в таблице плагинов WordPress (`wp-admin/plugins.php`) под его заголовком встроены быстрые ссылки (по аналогии с **Google for WooCommerce**):
-- **Настройки (Settings / Nastavení)** — прямой переход на единую страницу параметров плагина. Все доступные опции плагина собраны компактно на одной странице без лишних вкладок и сложных меню.
-- **Документация (Documentation / Dokumentace)** — кликабельная ссылка на исходный код и описание модуля в GitHub.
-- **Деактивировать (Deactivate)** — стандартное действие деактивации.
+Every plugin displays quick action links under its title in WordPress (`wp-admin/plugins.php`), similar to **Google for WooCommerce**:
+- **Settings** — direct link to the plugin's single-page settings screen with zero extra tabs.
+- **Documentation** — clickable link to the module's source code and documentation on GitHub.
+- **Deactivate** — standard deactivation action.
 
 ---
 
 ## 🛡️ Security, Patches & Hardening Tools
 
-| Модуль / Документ | Назначение | Описание |
+| Module / Document | Purpose | Description |
 | :--- | :--- | :--- |
-| [**htaccess_Shield**](./htaccess_Shield/) | `.htaccess` Security Shield | Готовый экранирующий `.htaccess` для защиты WordPress от сканеров, ботов, вредоносных query string и прямого доступа к файлам |
-| [**ADBLOCK_SAFE_FOOTER_BADGES.md**](./ADBLOCK_SAFE_FOOTER_BADGES.md) | Безопасные бейджи | Настройка чистых HTML/CSS счетчиков и бейджей в подвале без блокировки AdBlock |
+| [**htaccess_Shield**](./htaccess_Shield/) | `.htaccess` Security Shield | Hardened `.htaccess` template protecting WordPress against scanners, bots, malicious query strings, and direct file access |
+| [**ADBLOCK_SAFE_FOOTER_BADGES.md**](./ADBLOCK_SAFE_FOOTER_BADGES.md) | Safe Footer Badges | Configuring clean HTML/CSS footer counters and badges without triggering AdBlock |
 
 ---
 
@@ -218,80 +216,70 @@ These plugins were built to replace bloated third-party plugins from WordPress.o
 
 ### Option B: Upload via WordPress Admin
 1. Compress the plugin folder into a standard `.zip` (e.g. `wp-online-counter.zip`).
-2. In WordPress Admin, navigate to **Plugins** → **Add New** → **Upload Plugin**.
-3. Choose the `.zip` file and click **Install Now** → **Activate**.
+2. In WordPress Admin, navigate to **Plugins** -> **Add New** -> **Upload Plugin**.
+3. Choose the `.zip` file and click **Install Now** -> **Activate**.
 
 ---
 
+## 🔄 Native Auto-Updates Directly from GitHub
 
-## 🔄 Автообновление плагинов прямо из GitHub
+The suite updates itself via **native WordPress core mechanisms**: the standard "New version available" banner appears in Plugins, and the "Update" button, auto-updates, and `wp plugin update` all work out of the box. No third-party libraries (`plugin-update-checker`, Git Updater) or tokens on sites are needed — the repository is public.
 
-Пакет обновляется сам, **штатным механизмом WordPress**: в списке плагинов появляется обычная плашка «Доступна новая версия», работают и кнопка «Обновить», и автообновление, и `wp plugin update`. Никаких сторонних библиотек (`plugin-update-checker`, Git Updater) и никаких токенов на сайтах — репозиторий публичный.
-
-### Как это устроено
+### How It Works
 
 ```
 GitHub (public: GinCz/Linux_Server_Public)
   WordPress/Plugins/<slug>/<slug>.php     Version: 2026-09__1.22
-  WordPress/Plugins/updates.json          манифест: версия + ссылка на ZIP для каждого плагина
-  .github/workflows/                      CI: собирает ZIP, создаёт Release, переписывает манифест
+  WordPress/Plugins/updates.json          manifest: version + ZIP URL for each plugin
+  .github/workflows/                      CI: builds ZIP, creates Release, updates manifest
         |
-        |  обычный HTTPS GET к raw.githubusercontent.com,
-        |  раз в 6 часов, ОДИН запрос на весь пакет
+        |  standard HTTPS GET to raw.githubusercontent.com,
+        |  every 6 hours, ONE request for the entire suite
         v
-Сайт на WordPress
-  wp-content/plugins/<slug>/vladimir-ai-updater.php   общий клиент (одинаковая копия в каждом плагине)
+WordPress Site
+  wp-content/plugins/<slug>/vladimir-ai-updater.php   shared client (identical copy in each plugin)
 ```
 
-Механика:
+Mechanics:
 
-1. В заголовке каждого плагина стоит `Update URI: https://vladimir-ai.updates/<slug>`. Это не реальный адрес, а ключ маршрутизации: WordPress 5.8+ по имени хоста вызывает фильтр `update_plugins_vladimir-ai.updates` и **перестаёт** спрашивать про этот слаг на wordpress.org — подмена чужим плагином с тем же именем папки исключена.
-2. Фильтр обрабатывает `vladimir-ai-updater.php`: он забирает `WordPress/Plugins/updates.json` обычным `wp_remote_get()` и кэширует ответ на 6 часов (ошибку — на 15 минут, чтобы недоступность GitHub не превращала каждую админ-страницу в зависающий запрос).
-3. Клиент общий для всех плагинов и защищён константой `VLADIMIR_AI_UPDATER_LOADED`: сколько бы плагинов пакета ни стояло на сайте, запрос к GitHub делается **один**.
-4. Если версия в манифесте выше установленной, WordPress получает ссылку на публичный ZIP релиза и скачивает его своим штатным апгрейдером.
-5. Кэш сбрасывается при заходе на страницу «Обновления» и после любого обновления, поэтому «Проверить снова» не отвечает из старого кэша.
+1. Each plugin header declares `Update URI: https://vladimir-ai.updates/<slug>`. WordPress 5.8+ routes this to the `update_plugins_vladimir-ai.updates` filter and **stops** querying `wordpress.org` for that slug.
+2. `vladimir-ai-updater.php` fetches `WordPress/Plugins/updates.json` via `wp_remote_get()` and caches it for 6 hours (errors cached for 15 minutes).
+3. Shared across all suite plugins via `VLADIMIR_AI_UPDATER_LOADED`: regardless of how many suite plugins are installed, only **one** request is made to GitHub.
+4. If the manifest version is higher than installed, WordPress downloads the public release ZIP using its native upgrader.
+5. Cache clears automatically when visiting Dashboard -> Updates or after any update.
 
-### Настройка сайта
+### Site Configuration
 
-**Её нет.** Достаточно, чтобы папка плагина была свежей версии (то есть содержала `vladimir-ai-updater.php`). Ни констант в `wp-config.php`, ни ключей, ни настроек.
+**None required.** Simply ensure the plugin folder is up to date (contains `vladimir-ai-updater.php`). No constants in `wp-config.php`, no API keys, no settings.
 
-Автообновление без участия человека включается там же, где для любого плагина: **Плагины → «Включить автообновления»**.
+Enable unattended auto-updates via **Plugins -> Enable auto-updates**.
 
-### Выпуск новой версии
+### Releasing a New Version
 
-1. Поднять версию во всех изменённых плагинах по правилу `ГГГГ-ММ__<поколение>.<сборка>` и дописать `CHANGELOG.md` в папке каждого затронутого плагина.
-2. Закоммитить и запушить в `main`.
-3. CI (`.github/workflows/wp-plugins-release.yml`) собирает ZIP для каждой папки плагина, публикует Release с тегом `wp-<версия>` и переписывает `WordPress/Plugins/updates.json`.
-4. Сайты видят обновление в течение 6 часов, либо сразу по кнопке «Проверить снова».
+1. Bump the version in modified plugins using `YYYY-MM__<generation>.<build>` and update `CHANGELOG.md` in each affected plugin folder.
+2. Commit and push to `main`.
+3. CI (`.github/workflows/wp-plugins-release.yml`) builds ZIPs for updated plugins, publishes a Release tagged `wp-<version>`, and updates `WordPress/Plugins/updates.json`.
+4. Sites detect the update within 6 hours or immediately via "Check again".
 
-Ручной путь, если CI недоступен: собрать ZIP так, чтобы внутри архива был **один корневой каталог `<slug>/`**, приложить его к релизу и вписать в `updates.json` версию и `package` — ссылку вида `https://github.com/GinCz/Linux_Server_Public/releases/download/wp-<версия>/<slug>.zip`.
+Manual fallback if CI is unavailable: build a ZIP containing **a single root folder `<slug>/`**, attach it to the release, and update `updates.json` with `https://github.com/GinCz/Linux_Server_Public/releases/download/wp-<version>/<slug>.zip`.
 
-### Первая установка на сайт, где стоит старая версия
+### Upgrading from Legacy Format
 
-Плагины, выпущенные до перехода на новый формат, имеют версию `2026.09.18`. `version_compare()` приводит `2026-09__1.22` к виду `2026.09.1.20`, и третий сегмент (`1`) оказывается **меньше** `18`. То есть в сентябре 2026 автообновление с `2026.09.18` не предложится.
+Plugins released before the format transition used `2026.09.18`. `version_compare()` evaluates `2026-09__1.22` as `2026.09.1.20` (`1 < 18`). This is a one-time transition solved by either updating the plugin folders once manually or upgrading to `2026-10__1.21+`.
 
-Это разовая ситуация, у неё два решения:
+### Compatibility with Weekly Update Daemon (Nodes 222 & 109)
 
-* обновить папки плагинов один раз вручную (или скриптом на сервере) — дальше всё идёт автоматически;
-* либо дождаться октябрьского релиза (`2026-10__1.21`), где первый сегмент уже больше, и обновление предложится само.
+Because the mechanism is **native**, `wp_update_all.sh` treats suite plugins identically to wordpress.org plugins:
 
-Начиная с этого момента последовательность версий монотонна, и вопрос больше не возникает.
-
-### Совместимость с еженедельным демоном обновлений (серверы 222 и 109)
-
-Механизм намеренно выбран **штатный**, а не собственный: плагин не скачивает ничего сам и не лезет в файловую систему. Он лишь отвечает на тот же вопрос ядра «есть ли новая версия?», на который для обычных плагинов отвечает wordpress.org. Поэтому демон, который еженедельно обновляет сайты, видит наши плагины ровно так же, как любые другие:
-
-| Способ обновления | Работает | Почему |
+| Update Method | Supported | Reason |
 | :--- | :-- | :--- |
-| `wp plugin update --all` (WP-CLI) | ✅ | Вызывает `wp_update_plugins()`, а он — наш фильтр `update_plugins_{host}` |
-| `wp plugin update <slug>` | ✅ | То же самое |
-| Штатное автообновление WordPress (`wp_maybe_auto_update` по cron) | ✅ | Включается ссылкой «Включить автообновления» на странице «Плагины» |
-| Кнопка «Обновить» в админке | ✅ | Обычный `Plugin_Upgrader` |
-| Обновление в один клик из списка обновлений | ✅ | Там же |
+| `wp plugin update --all` (WP-CLI) | ✅ | Calls `wp_update_plugins()`, triggering our `update_plugins_{host}` filter |
+| `wp plugin update <slug>` | ✅ | Same mechanism |
+| Native WordPress auto-update (`wp_maybe_auto_update` cron) | ✅ | Enabled via "Enable auto-updates" on Plugins page |
+| Admin "Update" button | ✅ | Standard `Plugin_Upgrader` |
+| 1-click update from Updates list | ✅ | Same mechanism |
 
-Никаких дополнительных условий: ни токенов, ни констант в `wp-config.php` — репозиторий публичный, и демону достаточно сетевого доступа к `raw.githubusercontent.com` и `github.com`.
-
-Проверить на сервере, что ядро действительно видит нашу версию:
+Verify on server that core sees our version:
 
 ```bash
 wp plugin list --fields=name,version,update,update_version --path=/var/www/<site>
@@ -301,43 +289,36 @@ wp plugin list --fields=name,version,update,update_version --path=/var/www/<site
 wp plugin update wp-seo-micro --dry-run --path=/var/www/<site>
 ```
 
-Если `update` показывает `none`, а в `updates.json` версия выше — смотрите раздел «Проверка на сайте» ниже.
-
-### Проверка на сайте
+### Checking on Site
 
 ```
-Плагины → Обновления → «Проверить снова»
+Plugins -> Updates -> "Check again"
 ```
 
-Если обновление не появляется:
+If an update does not appear:
 
-* версия в `updates.json` не выше установленной (в том числе из-за отката номера сборки);
-* токен не задан или просрочен — на странице «Плагины» будет красное уведомление с кодом ошибки;
-* сайт не ходит наружу к `api.github.com` (firewall).
-
-
+* version in `updates.json` is not higher than installed;
+* site cannot reach `api.github.com` / `raw.githubusercontent.com` (firewall).
 
 ---
 
-## 🙈 Правило маскирования IP-адресов (обязательное для всего репозитория)
+## 🙈 IP Masking Policy (Mandatory Repository-Wide)
 
-Репозиторий публичный, поэтому **реальные IP-адреса серверов в нём не пишутся никогда** — ни в документации, ни в скриптах, ни в конфигах, ни в примерах команд.
+Because this repository is public, **real server IP addresses are never committed** — not in documentation, scripts, configs, or command examples.
 
-Формат записи: скрыты первые три октета, виден только последний — он же служит привычным коротким именем сервера.
+Format: mask the first three octets, keeping only the last octet as the short node identifier.
 
 ```
-152.53.182.222   ->   xxx.xxx.xxx.222      (сервер 222)
-212.109.223.109  ->   xxx.xxx.xxx.109      (сервер 109)
+198.51.100.222  ->   xxx.xxx.xxx.222      (node 222)
+203.0.113.109   ->   xxx.xxx.xxx.109      (node 109)
 ```
 
-Правила:
+Rules:
 
-1. Новый файл с адресом сервера пишется сразу в замаскированном виде — маскировать задним числом нельзя рассчитывать.
-2. Реальные адреса живут только в приватных местах: KeePass, приватный репозиторий, локальный `~/.ssh/config`.
-3. То же относится к доменам заражённых сайтов, спискам учётных записей и любой истории инцидентов.
-4. Маскировка в рабочей копии **не стирает адрес из истории git**. Если адрес уже был опубликован, считать его известным: менять его смысл имеет только вместе со сменой самого адреса или чисткой истории.
-
-Проверка перед коммитом:
+1. Write masked IPs in new files from the start.
+2. Real IPs live exclusively in private locations: KeePass, private repository, local `~/.ssh/config`.
+3. Same applies to compromised domains, account lists, and incident histories.
+4. Pre-commit check:
 
 ```bash
 grep -rnE '\b([0-9]{1,3}\.){3}[0-9]{1,3}\b' . --exclude-dir=.git | grep -vE '0\.0\.0\.0|127\.0\.0\.1|xxx\.xxx\.xxx\.'

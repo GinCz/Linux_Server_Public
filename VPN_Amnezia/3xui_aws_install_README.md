@@ -85,6 +85,6 @@ bash <(curl -Ls https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main
 
 ## Related files
 
-- [`xray_clean_install.sh`](./xray_clean_install.sh) — Xray-only install (without panel)
-- [`xray_safe_install.sh`](./xray_safe_install.sh) — Safe Xray reinstall preserving config
+- `xray_clean_install.sh` — Xray-only install (without panel)
+- `xray_safe_install.sh` — Safe Xray reinstall preserving config
 - [`README.md`](./README.md) — VPN infrastructure overview

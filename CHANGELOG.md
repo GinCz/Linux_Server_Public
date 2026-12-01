@@ -1,78 +1,78 @@
-# 📜 Linux Server Automation: История Изменений (Changelog)
+# 📜 Linux Server Automation: Changelog
 
-> **Проект:** Linux Server Automation & WinSambaBackup  
-> **Репозиторий:** [Linux_Server_Public ↗](https://github.com/GinCz/Linux_Server_Public)  
-> **Автор:** Владимир Буланцев ([GinCz ↗](https://github.com/GinCz)) + Anti-Gravity AI  
-> **Назначение:** Полный интерактивный хронологический журнал версий и архитектурных улучшений серверного стека.
+> **Project:** Linux Server Automation & WinSambaBackup  
+> **Repository:** [Linux_Server_Public](https://github.com/GinCz/Linux_Server_Public)  
+> **Author:** Vladimir Bulantsev ([GinCz](https://github.com/GinCz)) + Anti-Gravity AI  
+> **Purpose:** Complete interactive chronological log of versions and architectural improvements for the server stack.
 
 ---
 
-## 🔬 Детальный разбор версий (Интерактивный журнал)
+## 🔬 Detailed Version Breakdown (Interactive Log)
 
-*(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
+*(Click any release header below to expand or collapse details)*
 
 <details open>
-<summary><b>🔥 Релиз v.2026.07.31j — WinSambaBackup & Настраиваемый путь SMB</b></summary>
+<summary><b>🔥 Release v.2026.07.31j — WinSambaBackup & Configurable SMB Path</b></summary>
 <br>
 
-* **Ключевые изменения:**
-  - **Ребрендинг WinSambaBackup:** Единое официальное имя в заголовках, баннерах, статусах и уведомлениях.
-  - **Редактируемый путь Samba/SMB на Шаге 2** с предзаполненным значением по умолчанию (`read -e -i "${SMB_HOST_DEFAULT}"`).
-  - Разделение константы `SMB_HOST_DEFAULT` и runtime-переменной `SMB_HOST`.
-  - Универсальное использование с любым Samba/SMB/CIFS ресурсом.
+* **Key Changes:**
+  - **WinSambaBackup Rebranding:** Unified official name across headers, banners, statuses, and notifications.
+  - **Editable Samba/SMB path in Step 2** with prefilled default value (`read -e -i "${SMB_HOST_DEFAULT}"`).
+  - Separation of the `SMB_HOST_DEFAULT` constant and `SMB_HOST` runtime variable.
+  - Universal compatibility with any Samba/SMB/CIFS share.
 
 </details>
 
 <details>
-<summary><b>📐 Релиз v.2026.07.31i — Оптимизация под консоль KVM/VNC (90 символов)</b></summary>
+<summary><b>📐 Release v.2026.07.31i — KVM/VNC Console Optimization (90 chars)</b></summary>
 <br>
 
-* **Ключевые изменения:**
-  - Ширина разделителей строго ограничена 90 символами (`=` и `-`) для исключения переносов в узких консолях KVM/VNC.
-  - Замена опции `[B]` на числовой выбор `[0]` для полной унификации ввода.
+* **Key Changes:**
+  - Separator width strictly limited to 90 characters (`=` and `-`) to prevent line wrapping in narrow KVM/VNC consoles.
+  - Replaced `[B]` option with numeric choice `[0]` for full input unification.
 
 </details>
 
 <details>
-<summary><b>🖥️ Релиз v.2026.07.31h — Агрессивное разрешение 1024×768</b></summary>
+<summary><b>🖥️ Release v.2026.07.31h — Aggressive 1024×768 Resolution</b></summary>
 <br>
 
-* **Ключевые изменения:**
-  - Принудительное выставление разрешения 1024×768 через 7 независимых системных методов (`fbset`, kernel sysfs, `setterm`, `xrandr`, `stty`, ANSI escape, `mode2`).
-  - Однострочные статусные сообщения для экономии вертикального пространства экрана.
+* **Key Changes:**
+  - Forced 1024×768 resolution via 7 independent system methods (`fbset`, kernel sysfs, `setterm`, `xrandr`, `stty`, ANSI escape, `mode2`).
+  - Single-line status messages to conserve vertical screen space.
 
 </details>
 
 <details>
-<summary><b>🔄 Релиз v.2026.07.31g — Новый пользовательский сценарий (User Flow)</b></summary>
+<summary><b>🔄 Release v.2026.07.31g — New User Flow</b></summary>
 <br>
 
-* **Ключевые изменения:**
-  - Перенос ввода реквизитов SMB на Шаг 2 в начало работы.
-  - Мгновенный вывод списка резервных копий WinSambaBackup сразу после подключения хранилища.
-  - Действия над резервной копией: выбор номера ➔ `[1] RESTORE` или `[2] DELETE`.
+* **Key Changes:**
+  - Moved SMB credentials prompt to Step 2 at the start of execution.
+  - Instant listing of WinSambaBackup backups immediately after mounting storage.
+  - Backup actions: select number ➔ `[1] RESTORE` or `[2] DELETE`.
 
 </details>
 
 <details>
-<summary><b>🛡️ Релиз v.2026.07.31b — Автоопределение разделов Windows и глубокая очистка</b></summary>
+<summary><b>🛡️ Release v.2026.07.31b — Windows Partition Auto-Detection & Deep Cleanup</b></summary>
 <br>
 
-* **Ключевые изменения:**
-  - Умное обнаружение NTFS-разделов Windows с проверкой каталога `\Windows`.
-  - Глубокая пред-очистка 10 категорий временных файлов (`pagefile.sys`, `hiberfil.sys`, `swapfile.sys`, `Temp`, `Prefetch`, `Logs`, `Minidump`, `SoftwareDistribution\Download`, `Recycle.Bin`).
-  - Счетчик освобожденного места и расчет запаса свободного пространства на целевом сервере SMB.
+* **Key Changes:**
+  - Smart detection of Windows NTFS partitions with `\Windows` directory verification.
+  - Deep pre-cleanup of 10 temporary file categories (`pagefile.sys`, `hiberfil.sys`, `swapfile.sys`, `Temp`, `Prefetch`, `Logs`, `Minidump`, `SoftwareDistribution\Download`, `Recycle.Bin`).
+  - Freed space counter and free-space margin calculation on the target SMB server.
 
 </details>
 
 <details>
-<summary><b>🚀 Релиз v.2026.07.31 — Базовый релиз WinSambaBackup</b></summary>
+<summary><b>🚀 Release v.2026.07.31 — Initial WinSambaBackup Release</b></summary>
 <br>
 
-* **Базовая функциональность:**
-  - Интерактивный переключатель режимов BACKUP / RESTORE.
-  - Автоустановка зависимостей (`clonezilla`, `cifs-utils`, `pigz`, `ntfs-3g`).
-  - Параллельное сжатие `ocs-sr savedisk` с чанками по 4 ГБ.
-  - Trap-очистка: гарантированное размонтирование временных NTFS и SMB при любом выходе или сбое.
+* **Core Features:**
+  - Interactive BACKUP / RESTORE mode switcher.
+  - Automatic dependency installation (`clonezilla`, `cifs-utils`, `pigz`, `ntfs-3g`).
+  - Parallel `ocs-sr savedisk` compression with 4 GB chunks.
+  - Trap cleanup: guaranteed unmounting of temporary NTFS and SMB mounts on any exit or failure.
 
 </details>

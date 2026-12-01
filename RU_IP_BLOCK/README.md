@@ -1,110 +1,110 @@
-# RU Block — проверка доступности серверов из России
+# RU Block — Server Reachability Checker from Russia
 
-Сравнивает доступность **существующего TCP-порта публичного IPv4** из российских и зарубежных сетей через Check-Host. Работает с одного Linux-сервера: собственные российские устройства для базовой проверки не нужны.
+Compares reachability of an **existing TCP port on a public IPv4** from Russian and international networks via Check-Host. Runs from a single Linux server: no dedicated Russian devices are required for basic checks.
 
-**Это индикатор возможной фильтрации, а не доказательство блокировки РКН и не проверка работоспособности VPN.** Успешное TCP-соединение не означает, что VPN-протокол или передача данных через туннель работают. Российские точки Check-Host преимущественно размещены в дата-центрах; результат нельзя переносить на всех домашних и мобильных операторов.
+**This is an indicator of potential filtering, not proof of RKN blocking and not a VPN functionality test.** A successful TCP connection does not mean the VPN protocol or tunnel data transfer works. Russian Check-Host nodes are mostly located in data centers; results cannot be extrapolated to all residential and mobile ISPs.
 
-## Быстрый запуск
+## Quick Start
 
-Цель: разовая проверка. Окружение: Linux, Bash, Python 3.8+ и curl. Место запуска: SSH-терминал сервера, например встроенный терминал VS Code Remote SSH. SFTP/FTP-клиент сам команды не выполняет. Root не нужен.
+Purpose: one-off check. Environment: Linux, Bash, Python 3.8+, and curl. Where to run: server SSH terminal (such as the VS Code Remote SSH integrated terminal). SFTP/FTP clients do not execute commands. Root is not required.
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/RU_IP_BLOCK/run.sh) --public-checks
 ```
 
-Ввести **полный IPv4 из четырёх частей** и **существующий TCP-порт**. Имя сервера и окончание IP не угадываются. Для WireGuard/AmneziaWG на UDP нельзя вводить UDP-порт как TCP: это будет другой тест. Можно проверить отдельный уже открытый TCP-порт того же адреса, но это не проверяет UDP/VPN.
+Enter a **full 4-octet IPv4** and an **existing TCP port**. Server names and partial IPs are not guessed. For WireGuard/AmneziaWG on UDP, do not enter a UDP port as TCP: that would test something else. You may check a separate open TCP port on the same IP, though that does not verify UDP/VPN.
 
-Перед вводом адреса выводится предупреждение: IP и порт будут переданы публичному сервису Check-Host и его узлам. Сервис может сохранять отчёты. Ключи, пароли, VPN-профили и журналы ему не отправляются. Если адрес нельзя раскрывать сервису, не запускайте публичные проверки — нужны свои проверяющие устройства.
+Before entering an address, a warning is displayed: the IP and port will be sent to the public Check-Host service and its nodes. The service may retain reports. Keys, passwords, VPN profiles, and logs are never sent. If the address must not be disclosed to a public service, do not run public checks — use your own probing devices instead.
 
-Скрипт скачивается во временный каталог, его SHA-256 сверяется со значением в launcher. Каталог удаляется после выхода. Launcher с `main` остаётся доверяемым изменяемым кодом; хеш защищает целостность скачанного Python-файла, а не от компрометации репозитория. Если запуск ничего не вывел, проверьте ошибку curl: process substitution не передаёт его код возврата Bash.
+The script is downloaded into a temporary directory and its SHA-256 is verified against the launcher's expected value. The directory is deleted on exit. The launcher on `main` remains trusted mutable code; the hash protects the integrity of the downloaded Python file, not against repository compromise. If nothing is printed, check for a curl error: process substitution does not propagate curl's exit code to Bash.
 
-На сервере не устанавливаются пакеты, не изменяются VPN, SSH, firewall, маршруты, cron или systemd. Создаются только временные файлы и каталог результатов `./RU_IP_BLOCK_DATA` в текущем рабочем каталоге. Выполняются небольшие сетевые TCP-проверки; необязательный пользовательский `probe_command` имеет собственное поведение.
+No packages are installed on the server, and VPN, SSH, firewall, routes, cron, or systemd are not modified. Only temporary files and the results directory `./RU_IP_BLOCK_DATA` in the current working directory are created. Lightweight TCP checks are performed; an optional custom `probe_command` has its own behavior.
 
-## Повторные проверки и несколько серверов
+## Repeated Checks & Multiple Servers
 
-Цель: наблюдение каждые 5 минут до Ctrl+C. Окружение: Linux/Bash. Место запуска: SSH-терминал, рабочий каталог с правом записи.
+Purpose: monitor every 5 minutes until Ctrl+C. Environment: Linux/Bash. Where to run: SSH terminal in a writable working directory.
 
 ```bash
 set -euo pipefail
 bash <(curl -fsSL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/RU_IP_BLOCK/run.sh) --public-checks --watch
 ```
 
-Режим работает на переднем плане. Закрытие SSH может остановить его; автоматический запуск после перезагрузки не устанавливается. Для постоянной службы сначала сохраните и проверьте локальную копию, затем отдельно настройте supervisor/systemd. Не скачивайте изменяемый код с GitHub каждые пять минут из cron.
+This mode runs in the foreground. Closing SSH may stop it; no automatic startup after reboot is installed. For a persistent service, save and audit a local copy first, then configure supervisor/systemd separately. Do not download mutable code from GitHub every five minutes via cron.
 
-Для нескольких серверов скопируйте `targets.example.json` в локальный `targets.local.json`, замените заглушку реальным публичным IP, укажите порт и добавьте объекты в `targets`. Имена уникальные, только английские буквы, цифры, `_`, `.` и `-`. Максимум 20 целей. Не загружайте заполненную конфигурацию в публичный репозиторий.
+For multiple servers, copy `targets.example.json` to a local `targets.local.json`, replace the placeholder with a real public IP, specify the port, and add objects to `targets`. Names must be unique, using only English letters, digits, `_`, `.`, and `-`. Maximum 20 targets. Do not commit a populated configuration to a public repository.
 
-Цель: проверка локального списка серверов. Окружение: Linux/Bash. Место запуска: SSH-терминал в каталоге с `targets.local.json`.
+Purpose: check a local list of servers. Environment: Linux/Bash. Where to run: SSH terminal in the directory containing `targets.local.json`.
 
 ```bash
 set -euo pipefail
 bash <(curl -fsSL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/RU_IP_BLOCK/run.sh) --public-checks --config ./targets.local.json --public-checks --watch
 ```
 
-Опции: `--ip` и `--port` вместо конфигурации; `--name`; `--output /absolute/path`; `--interval 300` (минимум 300 секунд паузы между завершёнными циклами); `--threshold 3`; `--control example.com:443`; `--help`. При неинтерактивном запуске нужен `--public-checks`. Контрольный адрес можно заменить вашим независимым заведомо доступным TCP-сервисом. Его недоступность снижает уверенность результатов.
+Options: `--ip` and `--port` instead of config; `--name`; `--output /absolute/path`; `--interval 300` (minimum 300 seconds pause between completed cycles); `--threshold 3`; `--control example.com:443`; `--help`. Non-interactive runs require `--public-checks`. You may replace the control address with your own independent, reliably reachable TCP service; its unavailability reduces confidence in results.
 
-## Алгоритм и статусы
+## Algorithm & Statuses
 
-1. Получить текущий каталог узлов Check-Host. Выбрать до трёх российских и до трёх зарубежных узлов, с разными ASN внутри каждой группы. Реальное число может быть меньше.
-2. На выбранных узлах проверить независимый контрольный адрес `example.com:443`.
-3. На тех же узлах проверить IP и TCP-порт каждой цели. Ожидание результата ограничено; незавершённые, отсутствующие и некорректные результаты — `NO_DATA`.
-4. Сравнить результаты. Ошибка TCP учитывается как свидетельство сетевого отказа только при успешном контрольном соединении с этого узла.
-5. После трёх последовательных одинаковых статусов вывести `EVENT` при изменении устойчивого состояния, включая восстановление. Пропуск данных прерывает серию другого статуса. Первое устойчивое состояние также даёт событие.
+1. Fetch the current Check-Host node catalog. Select up to three Russian and up to three international nodes with distinct ASNs within each group. Actual counts may be lower.
+2. Probe the independent control target `example.com:443` from the selected nodes.
+3. Probe each target's IP and TCP port from the same nodes. Wait time is bounded; incomplete, missing, or invalid results become `NO_DATA`.
+4. Compare results. A TCP failure counts as evidence of network failure only if the control connection succeeded from that same node.
+5. After three consecutive identical statuses, emit `EVENT` when the confirmed state changes, including recovery. Missing data breaks a streak of another status. The first confirmed state also emits an event.
 
-| Статус | Значение |
+| Status | Meaning |
 | --- | --- |
-| `TCP_REACHABLE` | Все выбранные российские узлы (минимум два разных ASN) и хотя бы один зарубежный успешно подключились. VPN не проверен. |
-| `RU_RESTRICTION_SUSPECTED` | Отказ минимум в двух российских ASN при успешных контролях и доступности цели за рубежом. Возможна фильтрация или региональная проблема маршрутизации. |
-| `RU_NETWORK_FAILURE` | Такой отказ выявлен только в одном российском ASN. |
-| `TARGET_OR_ROUTE_FAILURE` | Подтверждённые контролем отказы в РФ и за рубежом без успешного зарубежного подключения; проверить сервис, firewall и маршруты. |
-| `PARTIAL_DATA` | Есть успешное российское подключение, но недостаточно покрытия для общего положительного результата. |
-| `INCONCLUSIVE` | Недостаточно достоверных данных, нет подходящих узлов, API недоступен или картина неоднозначна. |
+| `TCP_REACHABLE` | All selected Russian nodes (at least two distinct ASNs) and at least one international node connected successfully. VPN is not verified. |
+| `RU_RESTRICTION_SUSPECTED` | Failure in at least two Russian ASNs with passing control checks and international reachability. Possible filtering or regional routing issue. |
+| `RU_NETWORK_FAILURE` | Such failure detected in only one Russian ASN. |
+| `TARGET_OR_ROUTE_FAILURE` | Control-confirmed failures in both Russia and abroad with no successful international connection; check service, firewall, and routes. |
+| `PARTIAL_DATA` | At least one Russian connection succeeded, but coverage is insufficient for a full positive result. |
+| `INCONCLUSIVE` | Insufficient reliable data, no suitable nodes, API unavailable, or ambiguous results. |
 
-В консоли каждый узел показан отдельно: страна, ASN, результат цели и контроля. Значение `confirmed_status` в JSON — последнее устойчивое состояние; оно может отличаться от текущего `status`. Смотрите оба поля и время, а не только старый подтверждённый статус.
+In the console, each node is shown individually: country, ASN, target result, and control result. The `confirmed_status` field in JSON is the last steady state and may differ from the current `status`. Inspect both fields and timestamps rather than relying solely on the older confirmed status.
 
-Код выхода 0 означает завершённый цикл, **не** доступность сервера. Ошибка аргументов/локальной записи — 2, Ctrl+C — 130. API-отказ сохраняется как `INCONCLUSIVE`, наблюдение продолжается; повтор после обычного интервала, без агрессивных повторов при ограничениях API.
+Exit code 0 means a completed cycle, **not** server reachability. Argument/local write error is 2, Ctrl+C is 130. API failures are recorded as `INCONCLUSIVE` and monitoring continues; retries follow the normal interval without aggressive bursts on rate limits.
 
-## Локальные данные
+## Local Data
 
-- `latest.json`: последний полный отчёт, включая узлы и идентификаторы публичных измерений.
-- `history.jsonl`: история циклов; при достижении 5 MB переносится в `history.jsonl.1`, предыдущий архив заменяется. Максимум примерно 10 MB плюс один цикл.
-- `state.json`: счётчики последовательных результатов и устойчивое состояние. После длительного перерыва (более двух интервалов) состояние не переиспользуется.
-- `.lock`: OS-lock запрещает два одновременных процесса с одним каталогом результатов; автоматически освобождается при выходе/аварии.
+- `latest.json`: latest full report, including nodes and public measurement IDs.
+- `history.jsonl`: cycle history; rotated to `history.jsonl.1` at 5 MB, replacing any previous archive. Maximum ~10 MB plus one cycle.
+- `state.json`: consecutive result counters and steady state. After a long gap (more than two intervals), prior state is not reused.
+- `.lock`: OS lock preventing two concurrent processes from sharing one results directory; automatically released on exit or crash.
 
-На Linux новые файлы создаются с приватной маской 077. Существующий каталог должен принадлежать вам и быть недоступен посторонним. Отчёты содержат реальные IP: не публикуйте их. Для разных независимых запусков используйте разные `--output`.
+On Linux, new files are created with a private `077` umask. An existing directory must be owned by you and inaccessible to others. Reports contain real IPs: do not publish them. Use separate `--output` directories for independent runs.
 
-## Проверка настоящего VPN: расширение
+## True VPN Verification: Extension
 
-Полная система требует минимум домашнюю и мобильную сеть РФ плюс контрольную точку за рубежом. Проверяющие устройства должны устанавливать настоящий VPN-сеанс, передавать данные и исключать выход напрямую. Сбор результатов должен работать отдельно от проверяемого VPN, а потеря самого устройства означать «нет данных».
+A complete setup requires at least a Russian residential and mobile network plus an international control point. Probing devices must establish a real VPN session, pass traffic, and prevent direct bypass. Result collection must run independently of the tested VPN, and losing the probing device itself must report "no data".
 
-Опциональное поле цели `probe_command` — массив аргументов локальной команды, например `["/opt/vpn-check/probe.sh", "test-profile"]`. Команда выполняется **на машине запуска монитора**, без shell, с тайм-аутом 45 секунд. stdout/stderr отбрасываются; секреты не передавайте аргументами. Код 0 означает `PASS`, 1 — `FAIL`, другие коды, отсутствие файла и тайм-аут — `NO_DATA`. Без команды — `NOT_CONFIGURED`. Этот результат отображается отдельно от публичной TCP-классификации и не запускает отдельное уведомление о VPN-отказе.
+The optional target field `probe_command` is an argument array for a local command, e.g. `["/opt/vpn-check/probe.sh", "test-profile"]`. It executes **on the monitor host**, without a shell, with a 45-second timeout. stdout/stderr are discarded; never pass secrets as arguments. Exit code 0 means `PASS`, 1 means `FAIL`, and any other code, missing file, or timeout means `NO_DATA`. Without a command, it reports `NOT_CONFIGURED`. This result is displayed separately from the public TCP classification and does not trigger a separate VPN failure event.
 
-Контракт вашего адаптера:
+Your adapter contract:
 
-1. Использовать отдельный тестовый профиль и уже подготовленный изолированный namespace/контейнер, не менять маршрут SSH-сессии.
-2. Проверить handshake/состояние конкретного клиента, затем запросить два независимых адреса через туннель.
-3. Проверить ожидаемый маршрут или внешний IP; запретить прямой fallback.
-4. Вернуть 0 только после проверки передачи данных; 1 для достоверного отказа VPN; 2 для отсутствия условий проверки.
-5. Хранить учётные данные локально и не печатать их. Не оставлять дочерние фоновые процессы.
+1. Use a dedicated test profile and an already prepared isolated namespace/container; do not alter the SSH session route.
+2. Verify the specific client's handshake/state, then request two independent URLs through the tunnel.
+3. Verify the expected route or external IP; forbid direct fallback.
+4. Return 0 only after verifying data transfer; 1 for a confirmed VPN failure; 2 if test preconditions are missing.
+5. Store credentials locally and never print them. Leave no background child processes behind.
 
-Готового адаптера для WireGuard, AmneziaWG, OpenVPN или Xray здесь пока нет: он зависит от конкретного протокола и локальных профилей. Запуск с зарубежного сервера не превращает локальный адаптер в российскую точку. Не используйте произвольные загруженные конфигурации: `probe_command` выполняет указанный в них код с вашими правами.
+No ready-made adapter for WireGuard, AmneziaWG, OpenVPN, or Xray is included yet, as it depends on the specific protocol and local profiles. Running from an international server does not turn a local adapter into a Russian vantage point. Do not use untrusted downloaded configs: `probe_command` executes the specified binary with your user privileges.
 
-## Дополнительные методы и границы первой версии
+## Additional Methods & v1 Boundaries
 
-Реестр РКН, DNS/TLS с нужным именем, ping, traceroute/MTR, потери/скорость/MTU, серверные журналы и метрики помогают уточнять причину. Отсутствие записи в реестре или успешный ping не доказывают работу VPN. Обычная отправка UDP без ответа также не доказывает блокировку.
+RKN registry checks, DNS/TLS with target SNI, ping, traceroute/MTR, packet loss/speed/MTU, server logs, and metrics help pinpoint root causes. Absence from the registry or a successful ping does not prove VPN functionality. Sending UDP packets without a reply also does not prove blocking.
 
-Эти методы, резервный провайдер измерений, агентская инфраструктура, dashboard, Telegram/email и systemd-установка **не реализованы в первой версии**. Реализованы публичный TCP-мониторинг, контрольные измерения, история, устойчивые события в консоли и интерфейс локального теста. Скрипт не обходит CAPTCHA и не обещает обнаруживать все виды фильтрации.
+These methods, a fallback measurement provider, agent infrastructure, dashboard, Telegram/email alerts, and systemd installation are **not implemented in v1**. Implemented features are public TCP monitoring, control checks, history, console steady-state events, and the local test interface. The script does not bypass CAPTCHAs and does not claim to detect all forms of filtering.
 
-Источники и варианты расширения:
+Sources & extension references:
 
-- [Check-Host API](https://check-host.net/about/api?lang=en): используемый API и форматы TCP-результатов.
-- [Globalping](https://globalping.io/): альтернативные распределённые измерения.
-- [RIPE Atlas](https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/creating-measurements/definitions/): маршруты, DNS, TLS и другие типы измерений.
-- [OONI Explorer](https://explorer.ooni.org/): контекст ограничений по сетям, не готовая проверка частного VPN.
-- [Роскомсвобода: блокировки VPN-протоколов](https://roskomsvoboda.org/ru/analysis/vpn-russia-2023-eng/).
+- [Check-Host API](https://check-host.net/about/api?lang=en): API used and TCP result formats.
+- [Globalping](https://globalping.io/): alternative distributed measurements.
+- [RIPE Atlas](https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/creating-measurements/definitions/): routes, DNS, TLS, and other measurement types.
+- [OONI Explorer](https://explorer.ooni.org/): network restriction context, not a turnkey private VPN test.
+- [Roskomsvoboda: VPN Protocol Blocking Analysis](https://roskomsvoboda.org/ru/analysis/vpn-russia-2023-eng/).
 
-## Проверка разработки
+## Development Verification
 
-Цель: автономные регрессионные тесты без сетевых запросов. Окружение: Python 3.8+. Место запуска: терминал в каталоге `RU_IP_BLOCK`.
+Purpose: offline regression tests without network requests. Environment: Python 3.8+. Where to run: terminal in the `RU_IP_BLOCK` directory.
 
 ```bash
 set -euo pipefail
@@ -112,4 +112,4 @@ python3 -m unittest -v test_monitor.py
 bash -n run.sh
 ```
 
-Живой тест провайдера на публичном контрольном адресе не подтверждает доступность ваших серверов. Для этого нужен корректный полный IP, существующий TCP-порт и, отдельно, тест VPN-протокола.
+A live provider test against a public control target does not confirm reachability of your servers. For that, you need a valid full IP, an existing TCP port, and separately a VPN protocol test.

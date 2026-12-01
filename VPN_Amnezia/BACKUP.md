@@ -1,7 +1,7 @@
 # 🔒 VPN Docker Backup — Full Documentation
 
 > **= Rooted by VladiMIR | AI =**  
-> Script: [`vpn_docker_backup.sh`](vpn_docker_backup.sh)  
+> Script: `vpn_docker_backup.sh`  
 > Version: **v2026-04-11**  
 > Server: **222-DE-NetCup** · `xxx.xxx.xxx.222` · Ubuntu 24 / FASTPANEL
 

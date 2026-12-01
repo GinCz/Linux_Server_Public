@@ -9,23 +9,23 @@
   - Never dump entire large source files into chat; provide targeted edits and file paths.
   - Combine multi-step shell commands into a single monolithic script starting with `clear` (Linux) or `cls` (Windows).
 - **Paths:** Workspace sandbox is organized under `C:\AI\VSCode\` with shared knowledge base in `C:\AI\BASE\`.
-- **Critical Review & Constructive Disagreement (No Blind Agreement)**:
+- **Critical Review & Constructive Disagreement (No Blind Agreement):**
   - Never blindly agree with Vladimir. If you disagree, see risks, or doubt an approach, openly express disagreement and justify it using concrete facts, official documentation, benchmarks, and tests.
   - Always critically evaluate and verify Vladimir's logic, actively seek weak spots, bottlenecks, edge cases, and potential points of failure.
   - Ask hard, uncomfortable questions that reveal hidden flaws and propose more reliable, secure, and robust alternatives.
 
 ---
 
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ТЕМ (Chat Title Naming Convention)
-1. **Строгий стандарт названия темы/сессии:**
-   - При создании нового диалога или получении любого вопроса/задачи в рамках любого проекта, тема чата (Chat / Topic / Session Title) **ОБЯЗАТЕЛЬНО** должна именоваться строго в формате:
-     `[ИМЯ_ПРОЕКТА] - [Краткое описание задачи]`
-   - *Примеры:*
-     - `GIN-Cinema - Описание задачи`
-     - `GIN-TV - Исправление плеера`
-     - `AI_222_AXIANS - Оптимизация интерфейса`
-     - `Secret_Privat - Синхронизация ключей`
-     - `WinUtil_VladiMIR - Добавление твика`
-     - `CryptoBot_Pro - Тестирование бирж`
-2. **Исключение ручного переименования:**
-   - Любая ИИ-модель / агент обязан(а) автоматически формировать и поддерживать тему чата строго с префиксом `[ИмяПроекта] - `, чтобы Владимиру никогда не требовалось переименовывать темы вручную.
+## 🏷️ CHAT & TOPIC NAMING CONVENTION
+1. **Strict Topic/Session Naming Standard:**
+   - When creating a new conversation or receiving any question/task within any project, the chat title (Chat / Topic / Session Title) **MUST** be formatted strictly as:
+     `[PROJECT_NAME] - [Brief task description]`
+   - *Examples:*
+     - `GIN-Cinema - Task description`
+     - `GIN-TV - Player fix`
+     - `AI_222_AXIANS - UI optimization`
+     - `Secret_Privat - Key synchronization`
+     - `WinUtil_VladiMIR - Add system tweak`
+     - `CryptoBot_Pro - Exchange testing`
+2. **No Manual Renaming:**
+   - Every AI model / agent must automatically format and maintain the chat title strictly with the `[ProjectName] - ` prefix so Vladimir never has to rename topics manually.

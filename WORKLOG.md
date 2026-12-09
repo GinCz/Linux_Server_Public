@@ -614,3 +614,6 @@ lad:OKMokm-09.
 - **Deployment:** Deployed to **DE-222** and **RU-109** at `/usr/local/bin/wp_update_all.sh` and mirror directories.
 
 
+
+## [2026-12-09 03:10 CET] `[Antigravity]` — Update `AWS-29` -> `AWS-177` (`3.72.19.177`)
+- Updated `scripts/vpn_infrastructure_backup.sh` to reflect `AWS_Amazon_Zorin18_177` (`3.72.19.177`, Zorin OS 18.1 Lite).

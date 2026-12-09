@@ -6,6 +6,17 @@
 
 ---
 
+## Session: 2026-12-09 — GIN-Mint-Beauty v001 (Linux Mint 19+ 3D Theme, Icons, Cursors & Oxygen Sounds)
+
+**Environment:** GitHub repository `GinCz/Linux_Server_Public/Mint_Beauty.sh`  
+**Status:** ✅ Completed & Pushed
+
+### Summary
+- Created `Mint_Beauty.sh` (`v001`) modeled after `Zorin_Beauty.sh`, tailored for **Linux Mint 19 (Ubuntu 18.04 Bionic)** and newer Mint releases (20/21/22) across **Cinnamon**, **MATE**, and **XFCE**.
+- Added automatic DE detection (`cinnamon`, `mate`, `xfce`) and `/proc/<pid>/environ` `DBUS_SESSION_BUS_ADDRESS` fallback for Mint 19 / SSH sessions.
+- Added fallback for older `sassc` (3.4.8 on Mint 19) so `Orchis-Dark` installs cleanly with pre-built CSS if `--tweaks macos` SCSS compilation fails, plus `gtk2-engines-murrine` and `libcanberra-gtk-module`/`libcanberra-gtk3-module`.
+- Configured `WhiteSur-dark` icons, `WhiteSur-cursors` (including `/usr/share/icons/default/index.theme`), `rgba`/`slight` font smoothing, `oxygen-sounds` theme, and `--reset` restore support.
+
 ## Session: 2026-09-21  Cluster Monitor (stat_all.sh v14.0) OS Column, Windows Node Support & Unicode Layout Optimization
 
 **Environment:** Server DE-222 (`[DE-MASTER-NODE]`), GitHub repository `GinCz/Linux_Server_Public/monitoring/stat_all.sh`, `/etc/stat_all/servers.conf`  

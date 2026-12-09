@@ -44,6 +44,7 @@ Designed for distributed hybrid infrastructure spread across European and intern
 
 | Module / Directory | Category | Description | Documentation |
 | :--- | :--- | :--- | :--- |
+| 🎨 **[`Linux/`](Linux/)** | Desktop UX | 1-command 3D themes (`Orchis-Dark`), icons (`WhiteSur-dark`), cursors & `oxygen-sounds` for Ubuntu, Mint 19+ & Zorin OS | [`Linux/README.md`](Linux/README.md) |
 | 📊 **[`monitoring/`](monitoring/)** | Observability | Parallel Multi-Node Live Cluster & VPN Monitor (`stat_all` / `stat`) | [`monitoring/README.md`](monitoring/README.md) |
 | 🔍 **[`sos/`](sos/)** | Diagnostics | Interactive Deep Server Diagnostics & Security Audit Suite (`sos`) | [`sos/README.md`](sos/README.md) |
 | 🛡️ **[`IPGuard/`](IPGuard/)** | Security | Dynamic IP Whitelist & Samba / SSH Protection Daemon | [`IPGuard/README.md`](IPGuard/README.md) |

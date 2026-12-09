@@ -6,6 +6,18 @@
 
 ---
 
+## Session: 2026-12-09 — Desktop Beauty Suite Reorganized into `Linux/` + Universal `Ubuntu_Beauty.sh` (`v001`)
+
+**Environment:** GitHub repository `GinCz/Linux_Server_Public/Linux/`  
+**Status:** ✅ Completed & Pushed
+
+### Summary
+- Reorganized desktop beauty scripts into dedicated subdirectories under `Linux/`:
+  - `Linux/Ubuntu_Beauty/Ubuntu_Beauty.sh` (`v001`): Universal modern GNOME edition for Ubuntu Desktop 20.04/22.04/24.04+, Debian GNOME, Pop!_OS, and Zorin OS (`Orchis-Dark` with `libadwaita`/GTK4 `-l`, `WhiteSur-dark`, `WhiteSur-cursors`, `oxygen-sounds`, and smart `--reset` for `Yaru`/`ZorinBlue-Dark`/`Adwaita`).
+  - `Linux/Mint_Beauty/Mint_Beauty.sh` (`v001`): Legacy & Linux Mint 19–22 edition (Cinnamon/MATE/XFCE, `sassc 3.4.8` fallback, `/proc/<pid>/environ` DBUS fallback).
+  - `Linux/Zorin_Beauty/Zorin_Beauty.sh` (`v001`): Zorin OS 16/17 edition.
+- Created `README.md` documentation in `Linux/`, `Linux/Ubuntu_Beauty/`, `Linux/Mint_Beauty/`, `Linux/Zorin_Beauty/`, and linked `Linux/` in root `README.md`.
+
 ## Session: 2026-12-09 — GIN-Mint-Beauty v001 (Linux Mint 19+ 3D Theme, Icons, Cursors & Oxygen Sounds)
 
 **Environment:** GitHub repository `GinCz/Linux_Server_Public/Mint_Beauty.sh`  

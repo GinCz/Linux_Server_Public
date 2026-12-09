@@ -6,6 +6,15 @@
 
 ---
 
+## Session: 2026-12-09 — Added Theme & Icon Preview Screenshots to `Linux/screenshots/`
+
+**Environment:** GitHub repository `GinCz/Linux_Server_Public/Linux/screenshots/`  
+**Status:** ✅ Completed & Pushed
+
+### Summary
+- Downloaded official preview screenshots for `Orchis-Dark`, `Orchis-Dark libadwaita`, `WhiteSur-dark` icons, and `WhiteSur-cursors` into `Linux/screenshots/`.
+- Embedded all 4 screenshots directly in `Linux/README.md` for instant visual preview on GitHub.
+
 ## Session: 2026-12-09 — Desktop Beauty Suite Reorganized into `Linux/` + Universal `Ubuntu_Beauty.sh` (`v001`)
 
 **Environment:** GitHub repository `GinCz/Linux_Server_Public/Linux/`  

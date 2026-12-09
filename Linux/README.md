@@ -22,3 +22,19 @@
 - **Sound Theme (`oxygen-sounds`):** Crystalline glass notification, window, and UI feedback sounds.
 
 > Every script supports `--reset` to restore the original distribution theme at any time.
+
+---
+
+## 🖼️ Visual Preview (Screenshots)
+
+### Orchis-Dark GTK & GNOME Shell Theme
+![Orchis Theme Preview](screenshots/orchis-theme-preview.png)
+
+### Orchis-Dark libadwaita (GTK4 / Modern Ubuntu)
+![Orchis Dark libadwaita Preview](screenshots/orchis-dark-libadwaita.png)
+
+### WhiteSur-dark 3D Gradient Icons
+![WhiteSur Icons Preview](screenshots/whitesur-icons-preview.png)
+
+### WhiteSur Cursors
+![WhiteSur Cursors Preview](screenshots/whitesur-cursors-preview.png)

@@ -6,6 +6,17 @@
 
 ---
 
+## Session: 2026-12-11 — Fix `wp-plugins-release.yml` Idempotency (Existing Release Tag Collision)
+
+**Environment:** GitHub Actions `.github/workflows/wp-plugins-release.yml` (`GinCz/Linux_Server_Public`)  
+**Status:** ✅ Completed & Pushed
+
+### Summary
+- Diagnosed failed workflow run `#48590477013` (`cb7758c`): `gh release create wp-404-410-301-2026-11__1.34` exited with code 1 because the tag already existed on GitHub while `WordPress/Plugins/updates.json` was still behind (`2026-10__1.33`).
+- Updated `.github/workflows/wp-plugins-release.yml`:
+  - Checked `gh release view <tag>` before `gh release create`; if the release already exists, updates the ZIP asset via `gh release upload <tag> <archive> --clobber` instead of failing.
+  - Guarded `git commit` with `git diff --cached --quiet` and added `git pull --rebase origin main` before `git push` to prevent race-condition push failures.
+
 ## Session: 2026-12-09 — Added Theme & Icon Preview Screenshots to `Linux/screenshots/`
 
 **Environment:** GitHub repository `GinCz/Linux_Server_Public/Linux/screenshots/`  

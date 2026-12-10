@@ -89,11 +89,20 @@ jobs:
               subprocess.run([
                   "zip", "-qr", os.path.abspath(archive), slug, "-x", "*/.*"
               ], cwd="WordPress/Plugins", check=True)
-              subprocess.run([
-                  "gh", "release", "create", tag, archive,
-                  "--title", f"{slug} {version}",
-                  "--notes", f"Automated release of {slug}, version {version}."
-              ], check=True)
+              exists = subprocess.run([
+                  "gh", "release", "view", tag
+              ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+              if exists:
+                  print(f"Release {tag} already exists; updating asset {archive}")
+                  subprocess.run([
+                      "gh", "release", "upload", tag, archive, "--clobber"
+                  ], check=True)
+              else:
+                  subprocess.run([
+                      "gh", "release", "create", tag, archive,
+                      "--title", f"{slug} {version}",
+                      "--notes", f"Automated release of {slug}, version {version}."
+                  ], check=True)
           PY
         env:
           GH_TOKEN: ${{ github.token }}
@@ -150,5 +159,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add WordPress/Plugins/updates.json
-          git commit -m "CI: update individual plugin manifest [skip ci]"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "CI: update individual plugin manifest [skip ci]"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to WordPress/Plugins/updates.json"
+          fi

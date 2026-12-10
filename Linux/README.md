@@ -11,6 +11,7 @@
 | 🟠 **[`Ubuntu_Beauty/`](Ubuntu_Beauty/)** | **Ubuntu 20.04 / 22.04 / 24.04+**, Debian GNOME, Pop!_OS, Zorin OS | **Universal Modern GNOME** (X11, Wayland, `libadwaita`/GTK4) | `curl -sL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/Linux/Ubuntu_Beauty/Ubuntu_Beauty.sh \| sudo bash` |
 | 🟢 **[`Mint_Beauty/`](Mint_Beauty/)** | **Linux Mint 19 (Ubuntu 18.04)** – **Mint 22** (Cinnamon, MATE, XFCE) | **Legacy & Mint Edition** (safe `sassc 3.4.8` fallback, X11) | `curl -sL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/Linux/Mint_Beauty/Mint_Beauty.sh \| sudo bash` |
 | 🔵 **[`Zorin_Beauty/`](Zorin_Beauty/)** | **Zorin OS 16 / 17** (GNOME / X11 & Wayland) | **Zorin OS Edition** (resets cleanly to `ZorinBlue-Dark`) | `curl -sL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/Linux/Zorin_Beauty/Zorin_Beauty.sh \| sudo bash` |
+| 🔓 **[`NoPass_Admin/`](NoPass_Admin/)** | **Linux Mint / Zorin OS / Ubuntu / Debian** | **Universal Password-Prompt Removal** (`sudo`, `polkit`, Brave/Chrome/CentBrowser keyring) | `curl -sL https://raw.githubusercontent.com/GinCz/Linux_Server_Public/main/Linux/NoPass_Admin/NoPass_Admin.sh \| sudo bash` |
 
 ---
 

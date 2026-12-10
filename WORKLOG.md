@@ -622,3 +622,7 @@ lad:OKMokm-09.
 ## [2026-12-10] GIN-Agent Linux v004: Unified Cross-Platform Hardware GIN-PIN
 - **Fixed:** Replaced OS-dependent `/etc/machine-id` hashing in `GIN-Agent_Linux.sh` (`v003` -> `v004`) with the unified cross-platform DMI formula (`hw_win_{UUID_UPPER}_{BOARD_SERIAL}`, SHA-256 Big-Endian Int64), guaranteeing identical GIN-PINs across Windows, Linux, and OS reinstalls on the same motherboard/hardware.
 - **Updated:** `GIN-Agent_Linux.sh`, `GIN-Agent/GIN-Agent_Linux_v004.sh`, `GIN-Agent/linux_version.txt`.
+
+## [2026-12-10] Linux/NoPass_Admin v1.0.0: Universal Password-Prompt Removal
+- **Added:** `Linux/NoPass_Admin/NoPass_Admin.sh`, `Linux/NoPass_Admin/README.md`, and updated `Linux/README.md`.
+- **Capabilities:** Configures passwordless `sudo` (`/etc/sudoers.d/99-nopass-admin`), PolicyKit (`0.105` `.pkla` + `0.120+` `.rules`), and Chromium-based browser keyring bypass (`--password-store=basic` across Brave, Chrome, Chromium, CentBrowser, Vivaldi, Edge, Opera, Yandex + APT `DPkg::Post-Invoke` hook for newly installed/updated browsers), while keeping the OS login password intact. Supports `--reset`.

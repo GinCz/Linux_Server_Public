@@ -3,7 +3,7 @@
  * Plugin Name: WP SEO Micro (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/Linux_Server_Public/tree/main/WordPress/Plugins/wp-seo-micro
  * Description: Ultra-lightweight SEO engine: Smart Title, Meta Description & Keywords, Open Graph social tags, canonical URLs, full robots indexation control, native XML sitemap (/sitemap.xml & /sitemaps.xml), instant Google Indexing API & IndexNow push, and seamless backward compatibility with SEOPress metadata. Zero database bloat.
- * Version:     2026-11__1.40
+ * Version:     2026-12__1.42
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -47,6 +47,18 @@ function vladimir_seo_get_settings() {
         'enable_daily_cron_ping' => 1,
         'home_description'       => '',
         'home_keywords'          => '',
+        'schema_business_type'   => '',
+        'schema_business_name'   => '',
+        'schema_phone'           => '',
+        'schema_email'           => '',
+        'schema_street'          => '',
+        'schema_city'            => '',
+        'schema_postal'          => '',
+        'schema_country'         => '',
+        'schema_geo_lat'         => '',
+        'schema_geo_lng'         => '',
+        'schema_opening_hours'   => '',
+        'schema_price_range'     => '',
     );
     $saved = get_option( '_vladimir_seo_settings', array() );
     return wp_parse_args( is_array( $saved ) ? $saved : array(), $defaults );
@@ -552,6 +564,62 @@ function vladimir_seo_render_settings_page() {
                     </td>
                 </tr>
                 <tr>
+                    <th scope="row"><strong>Schema.org LocalBusiness (Optional)</strong></th>
+                    <td>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                            <div>
+                                <label for="schema_business_type" style="font-size:12px;font-weight:600;">@type (e.g. AutoRepair, LocalBusiness, Store)</label>
+                                <input type="text" name="schema_business_type" id="schema_business_type" value="<?php echo esc_attr( $settings['schema_business_type'] ); ?>" class="regular-text" style="width:100%;" placeholder="AutoRepair">
+                            </div>
+                            <div>
+                                <label for="schema_business_name" style="font-size:12px;font-weight:600;">Business Name</label>
+                                <input type="text" name="schema_business_name" id="schema_business_name" value="<?php echo esc_attr( $settings['schema_business_name'] ); ?>" class="regular-text" style="width:100%;">
+                            </div>
+                            <div>
+                                <label for="schema_phone" style="font-size:12px;font-weight:600;">Telephone</label>
+                                <input type="text" name="schema_phone" id="schema_phone" value="<?php echo esc_attr( $settings['schema_phone'] ); ?>" class="regular-text" style="width:100%;" placeholder="+420602100330">
+                            </div>
+                            <div>
+                                <label for="schema_email" style="font-size:12px;font-weight:600;">Email</label>
+                                <input type="email" name="schema_email" id="schema_email" value="<?php echo esc_attr( $settings['schema_email'] ); ?>" class="regular-text" style="width:100%;">
+                            </div>
+                            <div>
+                                <label for="schema_street" style="font-size:12px;font-weight:600;">Street Address</label>
+                                <input type="text" name="schema_street" id="schema_street" value="<?php echo esc_attr( $settings['schema_street'] ); ?>" class="regular-text" style="width:100%;">
+                            </div>
+                            <div>
+                                <label for="schema_city" style="font-size:12px;font-weight:600;">City (Locality)</label>
+                                <input type="text" name="schema_city" id="schema_city" value="<?php echo esc_attr( $settings['schema_city'] ); ?>" class="regular-text" style="width:100%;">
+                            </div>
+                            <div>
+                                <label for="schema_postal" style="font-size:12px;font-weight:600;">Postal Code</label>
+                                <input type="text" name="schema_postal" id="schema_postal" value="<?php echo esc_attr( $settings['schema_postal'] ); ?>" class="regular-text" style="width:100%;">
+                            </div>
+                            <div>
+                                <label for="schema_country" style="font-size:12px;font-weight:600;">Country Code (CZ, RU, US...)</label>
+                                <input type="text" name="schema_country" id="schema_country" value="<?php echo esc_attr( $settings['schema_country'] ); ?>" class="regular-text" style="width:100%;" placeholder="CZ">
+                            </div>
+                            <div>
+                                <label for="schema_geo_lat" style="font-size:12px;font-weight:600;">Geo Latitude</label>
+                                <input type="text" name="schema_geo_lat" id="schema_geo_lat" value="<?php echo esc_attr( $settings['schema_geo_lat'] ); ?>" class="regular-text" style="width:100%;">
+                            </div>
+                            <div>
+                                <label for="schema_geo_lng" style="font-size:12px;font-weight:600;">Geo Longitude</label>
+                                <input type="text" name="schema_geo_lng" id="schema_geo_lng" value="<?php echo esc_attr( $settings['schema_geo_lng'] ); ?>" class="regular-text" style="width:100%;">
+                            </div>
+                            <div>
+                                <label for="schema_opening_hours" style="font-size:12px;font-weight:600;">Opening Hours (e.g. Mo-Su 00:00-24:00)</label>
+                                <input type="text" name="schema_opening_hours" id="schema_opening_hours" value="<?php echo esc_attr( $settings['schema_opening_hours'] ); ?>" class="regular-text" style="width:100%;" placeholder="Mo-Su 00:00-24:00">
+                            </div>
+                            <div>
+                                <label for="schema_price_range" style="font-size:12px;font-weight:600;">Price Range (e.g. $$)</label>
+                                <input type="text" name="schema_price_range" id="schema_price_range" value="<?php echo esc_attr( $settings['schema_price_range'] ); ?>" class="regular-text" style="width:100%;" placeholder="$$">
+                            </div>
+                        </div>
+                        <p class="description">Leave @type empty on standard blogs or WooCommerce shops. Set e.g. <code>AutoRepair</code> for local service businesses.</p>
+                    </td>
+                </tr>
+                <tr>
                     <th scope="row"><label for="google_json_key"><strong>Google Service Account JSON</strong></label></th>
                     <td>
                         <textarea name="google_json_key" id="google_json_key" rows="4" class="large-text" style="width:100%;font-family:monospace;font-size:11px;" placeholder='{"type": "service_account", "project_id": "...", "private_key": "...", ...}'><?php echo esc_textarea( get_option( '_vladimir_seo_google_json', '' ) ); ?></textarea>
@@ -598,6 +666,18 @@ add_action( 'admin_post_vladimir_save_seo_settings', function() {
         'enable_daily_cron_ping' => isset( $_POST['enable_daily_cron_ping'] ) ? 1 : 0,
         'home_description'       => sanitize_textarea_field( (string) ( $_POST['home_description'] ?? '' ) ),
         'home_keywords'          => sanitize_text_field( (string) ( $_POST['home_keywords'] ?? '' ) ),
+        'schema_business_type'   => sanitize_text_field( (string) ( $_POST['schema_business_type'] ?? '' ) ),
+        'schema_business_name'   => sanitize_text_field( (string) ( $_POST['schema_business_name'] ?? '' ) ),
+        'schema_phone'           => sanitize_text_field( (string) ( $_POST['schema_phone'] ?? '' ) ),
+        'schema_email'           => sanitize_email( (string) ( $_POST['schema_email'] ?? '' ) ),
+        'schema_street'          => sanitize_text_field( (string) ( $_POST['schema_street'] ?? '' ) ),
+        'schema_city'            => sanitize_text_field( (string) ( $_POST['schema_city'] ?? '' ) ),
+        'schema_postal'          => sanitize_text_field( (string) ( $_POST['schema_postal'] ?? '' ) ),
+        'schema_country'         => sanitize_text_field( (string) ( $_POST['schema_country'] ?? '' ) ),
+        'schema_geo_lat'         => sanitize_text_field( (string) ( $_POST['schema_geo_lat'] ?? '' ) ),
+        'schema_geo_lng'         => sanitize_text_field( (string) ( $_POST['schema_geo_lng'] ?? '' ) ),
+        'schema_opening_hours'   => sanitize_text_field( (string) ( $_POST['schema_opening_hours'] ?? '' ) ),
+        'schema_price_range'     => sanitize_text_field( (string) ( $_POST['schema_price_range'] ?? '' ) ),
     );
 
     update_option( '_vladimir_seo_settings', $updated );
@@ -623,6 +703,13 @@ add_action( 'admin_post_vladimir_save_seo_settings', function() {
 // ─────────────────────────────────────────────
 // 4. TITLE TAG GENERATION
 // ─────────────────────────────────────────────
+
+// Map ?keyword= to ?s= for universal search compatibility across classifieds and standard sites
+add_action( "init", function() {
+    if ( isset( $_GET["keyword"] ) && ! isset( $_GET["s"] ) ) {
+        $_GET["s"] = sanitize_text_field( (string) $_GET["keyword"] );
+    }
+} );
 
 add_filter( 'pre_get_document_title', function( $title ) {
     $settings  = vladimir_seo_get_settings();
@@ -757,6 +844,9 @@ add_filter( 'wp_robots', function( $robots ) {
     if ( is_page( $service_slugs ) || is_search() || is_404() || is_paged() || is_author() || is_date() || is_attachment() || is_tag() ) {
         return array( 'noindex' => true, 'follow' => true );
     }
+    if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
+        return array( 'noindex' => true, 'follow' => true );
+    }
 
     return $robots;
 }, 99 );
@@ -813,7 +903,7 @@ add_action( 'wp_head', function() {
         'oshibka-tranzakczii', 'istoriya-platezhej', 'vosstanovlenie-parolya',
         'sbros-parolya', 'cart', 'my-account', 'manage', 'classifieds'
     );
-    if ( is_page( $service_slugs ) ) {
+    if ( is_page( $service_slugs ) || ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) ) {
         echo "<meta name=\"robots\" content=\"noindex,follow\">\n";
         return;
     }
@@ -889,7 +979,9 @@ add_action( 'wp_head', function() {
             $keywords = ! empty( $settings['home_keywords'] ) ? $settings['home_keywords'] : '';
         }
         $title     = wp_get_document_title();
-        $permalink = ( $front_obj instanceof WP_Post ) ? get_permalink( $front_obj->ID ) : home_url( '/' );
+        $permalink = ( $front_obj instanceof WP_Post )
+            ? get_permalink( $front_obj->ID )
+            : ( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) );
         $og_img    = vladimir_seo_get_post_image( ( $front_obj instanceof WP_Post ) ? $front_obj->ID : 0 );
 
     } elseif ( is_post_type_archive( 'vb_listing' ) ) {
@@ -1078,16 +1170,38 @@ add_action( 'init', function() {
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
-    // Homepage
-    echo '  <url><loc>' . esc_url( home_url( '/' ) ) . '</loc><changefreq>daily</changefreq><priority>1.0</priority></url>' . "\n";
+    $seen_urls = array();
+    $emit_url  = static function( $loc, $changefreq = 'weekly', $priority = '0.7', $lastmod = '' ) use ( &$seen_urls ) {
+        $loc = esc_url_raw( $loc );
+        if ( empty( $loc ) || isset( $seen_urls[ $loc ] ) ) {
+            return;
+        }
+        $seen_urls[ $loc ] = true;
+        echo '  <url><loc>' . esc_url( $loc ) . '</loc>';
+        if ( ! empty( $lastmod ) ) {
+            echo '<lastmod>' . esc_xml( $lastmod ) . '</lastmod>';
+        }
+        echo '<changefreq>' . esc_xml( $changefreq ) . '</changefreq><priority>' . esc_xml( $priority ) . '</priority></url>' . "\n";
+    };
 
-    // All ads archive
+    // Homepage (all Polylang languages if active, otherwise single home_url)
+    if ( function_exists( 'pll_languages_list' ) && function_exists( 'pll_home_url' ) ) {
+        $pll_langs = pll_languages_list( array( 'fields' => 'slug' ) );
+        if ( is_array( $pll_langs ) && ! empty( $pll_langs ) ) {
+            foreach ( $pll_langs as $lang_slug ) {
+                $emit_url( pll_home_url( $lang_slug ), 'daily', '1.0' );
+            }
+        }
+    }
+    $emit_url( home_url( '/' ), 'daily', '1.0' );
+
+    // All ads archive (for classifieds/directory sites)
     if ( post_type_exists( 'vb_listing' ) ) {
-        echo '  <url><loc>' . esc_url( home_url( '/ads/' ) ) . '</loc><changefreq>daily</changefreq><priority>0.9</priority></url>' . "\n";
+        $emit_url( home_url( '/ads/' ), 'daily', '0.9' );
     }
 
-    // Posts, Pages, Products, Listings
-    $post_types = array( 'post', 'page' );
+    // Posts, Pages, Products, Listings (pass lang='' so Polylang includes all languages)
+    $post_types = array( 'page', 'post' );
     if ( post_type_exists( 'product' ) ) {
         $post_types[] = 'product';
     }
@@ -1095,14 +1209,18 @@ add_action( 'init', function() {
         $post_types[] = 'vb_listing';
     }
 
-    $posts = get_posts( array(
+    $post_query_args = array(
         'post_type'        => $post_types,
         'posts_per_page'   => 3000,
         'post_status'      => 'publish',
         'orderby'          => 'modified',
         'order'            => 'DESC',
         'suppress_filters' => true,
-    ) );
+    );
+    if ( function_exists( 'pll_languages_list' ) ) {
+        $post_query_args['lang'] = '';
+    }
+    $posts = get_posts( $post_query_args );
 
     $exclude_slugs = array(
         'dashboard', 'my-ads', 'kabinet', 'checkout-9', 'checkout',
@@ -1122,10 +1240,10 @@ add_action( 'init', function() {
         }
         $date = get_the_modified_date( 'c', $p->ID );
         $prio = ( 'page' === $p->post_type ) ? '0.8' : ( ( 'product' === $p->post_type || 'vb_listing' === $p->post_type ) ? '0.8' : '0.7' );
-        echo '  <url><loc>' . esc_url( get_permalink( $p->ID ) ) . '</loc><lastmod>' . esc_xml( $date ) . '</lastmod><changefreq>weekly</changefreq><priority>' . $prio . '</priority></url>' . "\n";
+        $emit_url( get_permalink( $p->ID ), 'weekly', $prio, $date );
     }
 
-    // Categories and Locations
+    // Categories and Locations (all languages when Polylang is active)
     $taxonomies = array( 'category' );
     if ( taxonomy_exists( 'product_cat' ) ) {
         $taxonomies[] = 'product_cat';
@@ -1137,14 +1255,21 @@ add_action( 'init', function() {
         $taxonomies[] = 'vb_location';
     }
 
-    $terms = get_terms( array(
+    $term_query_args = array(
         'taxonomy'   => $taxonomies,
         'hide_empty' => true,
-    ) );
+    );
+    if ( function_exists( 'pll_languages_list' ) ) {
+        $term_query_args['lang'] = '';
+    }
+    $terms = get_terms( $term_query_args );
 
     if ( ! is_wp_error( $terms ) ) {
         foreach ( $terms as $t ) {
-            echo '  <url><loc>' . esc_url( get_term_link( $t ) ) . '</loc><changefreq>daily</changefreq><priority>0.8</priority></url>' . "\n";
+            $t_link = get_term_link( $t );
+            if ( ! is_wp_error( $t_link ) ) {
+                $emit_url( $t_link, 'daily', '0.8' );
+            }
         }
     }
 
@@ -1190,31 +1315,119 @@ add_action( 'wp_head', function() {
     $country_name = $country_info['country'];
 
     if ( is_front_page() || is_home() ) {
-        $schema = array(
-            '@context' => 'https://schema.org',
-            '@graph'   => array(
-                array(
-                    '@type'       => 'WebSite',
-                    '@id'         => home_url( '/#website' ),
-                    'url'         => home_url( '/' ),
-                    'name'        => get_bloginfo( 'name' ),
-                    'description' => get_bloginfo( 'description' ),
-                    'potentialAction' => array(
-                        '@type'       => 'SearchAction',
-                        'target'      => home_url( '/poisk-obyavlenij/?keyword={search_term_string}' ),
-                        'query-input' => 'required name=search_term_string',
-                    ),
-                ),
-                array(
-                    '@type' => 'Organization',
-                    '@id'   => home_url( '/#organization' ),
-                    'name'  => get_bloginfo( 'name' ),
-                    'url'   => home_url( '/' ),
-                    'logo'  => vladimir_seo_get_post_image( 0 ),
+        $settings     = vladimir_seo_get_settings();
+        $site_url     = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+        $front_id     = (int) get_option( 'page_on_front' );
+        $site_desc    = '';
+        if ( $front_id > 0 ) {
+            $site_desc = get_post_meta( $front_id, '_wsm_desc', true );
+            if ( empty( $site_desc ) ) {
+                $site_desc = get_post_meta( $front_id, '_seopress_titles_desc', true );
+            }
+        }
+        if ( empty( $site_desc ) ) {
+            $site_desc = get_bloginfo( 'description' );
+        }
+
+        $search_target = home_url( '/?s={search_term_string}' );
+        if ( post_type_exists( 'vb_listing' ) ) {
+            if ( get_page_by_path( 'find' ) ) {
+                $search_target = home_url( '/find/?s={search_term_string}' );
+            } elseif ( get_page_by_path( 'poisk-obyavlenij' ) ) {
+                $search_target = home_url( '/poisk-obyavlenij/?keyword={search_term_string}' );
+            }
+        }
+
+        $graph = array(
+            array(
+                '@type'       => 'WebSite',
+                '@id'         => trailingslashit( $site_url ) . '#website',
+                'url'         => $site_url,
+                'name'        => get_bloginfo( 'name' ),
+                'description' => wp_strip_all_tags( (string) $site_desc ),
+                'inLanguage'  => get_bloginfo( 'language' ) ?: 'en',
+                'potentialAction' => array(
+                    '@type'       => 'SearchAction',
+                    'target'      => $search_target,
+                    'query-input' => 'required name=search_term_string',
                 ),
             ),
+            array(
+                '@type' => 'Organization',
+                '@id'   => home_url( '/#organization' ),
+                'name'  => ! empty( $settings['schema_business_name'] ) ? $settings['schema_business_name'] : get_bloginfo( 'name' ),
+                'url'   => home_url( '/' ),
+                'logo'  => vladimir_seo_get_post_image( 0 ),
+            ),
+        );
+
+        if ( ! empty( $settings['schema_business_type'] ) ) {
+            $biz = array(
+                '@type'       => $settings['schema_business_type'],
+                '@id'         => home_url( '/#localbusiness' ),
+                'name'        => ! empty( $settings['schema_business_name'] ) ? $settings['schema_business_name'] : get_bloginfo( 'name' ),
+                'description' => wp_strip_all_tags( (string) $site_desc ),
+                'url'         => $site_url,
+                'image'       => vladimir_seo_get_post_image( 0 ),
+            );
+            if ( ! empty( $settings['schema_phone'] ) ) {
+                $biz['telephone'] = $settings['schema_phone'];
+            }
+            if ( ! empty( $settings['schema_email'] ) ) {
+                $biz['email'] = $settings['schema_email'];
+            }
+            if ( ! empty( $settings['schema_price_range'] ) ) {
+                $biz['priceRange'] = $settings['schema_price_range'];
+            }
+            if ( ! empty( $settings['schema_street'] ) || ! empty( $settings['schema_city'] ) ) {
+                $addr = array( '@type' => 'PostalAddress' );
+                if ( ! empty( $settings['schema_street'] ) ) { $addr['streetAddress'] = $settings['schema_street']; }
+                if ( ! empty( $settings['schema_city'] ) ) { $addr['addressLocality'] = $settings['schema_city']; }
+                if ( ! empty( $settings['schema_postal'] ) ) { $addr['postalCode'] = $settings['schema_postal']; }
+                if ( ! empty( $settings['schema_country'] ) ) { $addr['addressCountry'] = $settings['schema_country']; }
+                $biz['address'] = $addr;
+            }
+            if ( ! empty( $settings['schema_geo_lat'] ) && ! empty( $settings['schema_geo_lng'] ) ) {
+                $biz['geo'] = array(
+                    '@type'     => 'GeoCoordinates',
+                    'latitude'  => (float) $settings['schema_geo_lat'],
+                    'longitude' => (float) $settings['schema_geo_lng'],
+                );
+            }
+            if ( ! empty( $settings['schema_opening_hours'] ) ) {
+                $biz['openingHours'] = $settings['schema_opening_hours'];
+                if ( preg_match( '/^Mo-Su\s+00:00-24:00$/i', trim( $settings['schema_opening_hours'] ) ) ) {
+                    $biz['openingHoursSpecification'] = array(
+                        '@type'     => 'OpeningHoursSpecification',
+                        'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
+                        'opens'     => '00:00',
+                        'closes'    => '23:59',
+                    );
+                }
+            }
+            $graph[] = $biz;
+        }
+
+        $schema = array(
+            '@context' => 'https://schema.org',
+            '@graph'   => $graph,
         );
         echo "<script type=\"application/ld+json\">\n" . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n</script>\n";
+
+        if ( $front_id > 0 ) {
+            $faq_raw = get_post_meta( $front_id, '_wsm_faq_json', true );
+            if ( ! empty( $faq_raw ) && is_string( $faq_raw ) ) {
+                $faq_items = json_decode( $faq_raw, true );
+                if ( is_array( $faq_items ) && ! empty( $faq_items ) ) {
+                    $faq_schema = array(
+                        '@context'   => 'https://schema.org',
+                        '@type'      => 'FAQPage',
+                        'mainEntity' => $faq_items,
+                    );
+                    echo "<script type=\"application/ld+json\">\n" . wp_json_encode( $faq_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n</script>\n";
+                }
+            }
+        }
 
     } elseif ( is_singular( 'vb_listing' ) ) {
         $post_id   = get_queried_object_id();
@@ -1404,6 +1617,72 @@ add_action( 'wp_head', function() {
 
             echo "<script type=\"application/ld+json\">\n" . wp_json_encode( $breadcrumbs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n</script>\n";
             echo "<script type=\"application/ld+json\">\n" . wp_json_encode( $collection, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n</script>\n";
+        }
+    } elseif ( is_singular( array( 'post', 'page' ) ) && ! is_front_page() ) {
+        $is_wc = function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() );
+        if ( ! $is_wc ) {
+            $post_id   = get_queried_object_id();
+            $post_obj  = get_post( $post_id );
+            $title     = wp_strip_all_tags( html_entity_decode( get_the_title( $post_id ), ENT_QUOTES, 'UTF-8' ) );
+            $permalink = get_permalink( $post_id );
+            $site_url  = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+            $desc      = get_post_meta( $post_id, '_wsm_desc', true );
+            if ( empty( $desc ) ) {
+                $desc = get_post_meta( $post_id, '_seopress_titles_desc', true );
+            }
+            if ( empty( $desc ) && $post_obj ) {
+                $desc = vladimir_seo_clean_text( $post_obj->post_excerpt ?: $post_obj->post_content, 160 );
+            }
+
+            $breadcrumbs = array(
+                '@context'        => 'https://schema.org',
+                '@type'           => 'BreadcrumbList',
+                'itemListElement' => array(
+                    array(
+                        '@type'    => 'ListItem',
+                        'position' => 1,
+                        'name'     => get_bloginfo( 'name' ),
+                        'item'     => $site_url,
+                    ),
+                    array(
+                        '@type'    => 'ListItem',
+                        'position' => 2,
+                        'name'     => $title,
+                        'item'     => $permalink,
+                    ),
+                ),
+            );
+            echo "<script type=\"application/ld+json\">\n" . wp_json_encode( $breadcrumbs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n</script>\n";
+
+            $page_schema = array(
+                '@context'      => 'https://schema.org',
+                '@type'         => is_singular( 'post' ) ? 'Article' : 'WebPage',
+                'name'          => $title,
+                'headline'      => $title,
+                'description'   => wp_strip_all_tags( (string) $desc ),
+                'url'           => $permalink,
+                'datePublished' => get_post_time( 'c', false, $post_id ) ?: gmdate( 'c' ),
+                'dateModified'  => get_post_modified_time( 'c', false, $post_id ) ?: gmdate( 'c' ),
+                'inLanguage'    => get_bloginfo( 'language' ) ?: 'en',
+            );
+            $img = vladimir_seo_get_post_image( $post_id );
+            if ( ! empty( $img ) ) {
+                $page_schema['image'] = $img;
+            }
+            echo "<script type=\"application/ld+json\">\n" . wp_json_encode( $page_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n</script>\n";
+
+            $faq_raw = get_post_meta( $post_id, '_wsm_faq_json', true );
+            if ( ! empty( $faq_raw ) && is_string( $faq_raw ) ) {
+                $faq_items = json_decode( $faq_raw, true );
+                if ( is_array( $faq_items ) && ! empty( $faq_items ) ) {
+                    $faq_schema = array(
+                        '@context'   => 'https://schema.org',
+                        '@type'      => 'FAQPage',
+                        'mainEntity' => $faq_items,
+                    );
+                    echo "<script type=\"application/ld+json\">\n" . wp_json_encode( $faq_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n</script>\n";
+                }
+            }
         }
     }
 }, 10 );

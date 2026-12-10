@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# GIN-Agent Linux v003 - Universal Installer for Linux Mint & Zorin OS
+# GIN-Agent Linux v004 - Universal Installer for Linux Mint & Zorin OS
 # (Also supports Ubuntu, Debian, RHEL/Fedora, Arch)
 # Owner: Vladimir Bulantsev (@GinCz)
 # Source: https://github.com/GinCz/Linux_Server_Public
@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-VERSION="v003"
+VERSION="v004"
 INSTALL_DIR="/opt/gin-agent"
 CONFIG_FILE="${INSTALL_DIR}/config.json"
 SERVICE_NAME="gin-agent.service"
@@ -198,33 +198,39 @@ echo "[4/6] Generating Hardware GIN-PIN & fetching EU agent config..."
 mkdir -p "${INSTALL_DIR}/state" "${INSTALL_DIR}/logs" "${INSTALL_DIR}/backup"
 chmod 700 "${INSTALL_DIR}"
 
-if [ ! -s "${INSTALL_DIR}/pin.txt" ]; then
-    python3 - << 'PY_PIN' > "${INSTALL_DIR}/pin.txt"
-import hashlib, os
+python3 - << 'PY_PIN' > "${INSTALL_DIR}/pin.txt"
+import hashlib, os, socket, struct, subprocess
 
-parts = []
-for p in [
-    "/sys/class/dmi/id/product_uuid",
-    "/sys/class/dmi/id/board_serial",
-    "/etc/machine-id",
-    "/var/lib/dbus/machine-id",
-]:
-    if os.path.isfile(p):
+def read_dmi(sysfs_path: str, dmi_key: str) -> str:
+    if os.path.isfile(sysfs_path):
         try:
-            with open(p, "r", encoding="utf-8", errors="ignore") as f:
-                val = f.read().strip()
-                if val and val.lower() not in ("none", "to be filled by o.e.m.", "default string"):
-                    parts.append(val)
+            with open(sysfs_path, "r", encoding="utf-8", errors="ignore") as f:
+                v = f.read().strip()
+                if v:
+                    return v
         except Exception:
             pass
+    try:
+        v = subprocess.check_output(["dmidecode", "-s", dmi_key], text=True, stderr=subprocess.DEVNULL, timeout=3).strip()
+        if v:
+            return v
+    except Exception:
+        pass
+    return ""
 
-seed = "|".join(parts) if parts else os.uname().nodename
-digest = hashlib.sha256(seed.encode("utf-8")).hexdigest()
-num = int(digest[:12], 16) % 900000000 + 100000000
-s = str(num)
+uuid = read_dmi("/sys/class/dmi/id/product_uuid", "system-uuid").upper()
+board = read_dmi("/sys/class/dmi/id/board_serial", "baseboard-serial-number")
+if not uuid or uuid.lower() in ("none", "to be filled by o.e.m.", "default string"):
+    uuid = socket.gethostname()
+if not board or board.lower() in ("none", "to be filled by o.e.m.", "default string"):
+    board = "DefaultBoard"
+
+raw_pin = f"hw_win_{uuid}_{board}"
+digest = hashlib.sha256(raw_pin.encode("utf-8")).digest()
+num = abs(struct.unpack(">q", digest[:8])[0]) % 900000000 + 100000000
+s = f"{num:09d}"
 print(f"{s[0:3]}-{s[3:6]}-{s[6:9]}")
 PY_PIN
-fi
 GIN_PIN=$(tr -d '[:space:]' < "${INSTALL_DIR}/pin.txt")
 echo "    -> GIN-PIN: ${GIN_PIN}"
 
@@ -246,19 +252,21 @@ cat > "${INSTALL_DIR}/gin_agent.py" << 'EOF_PY'
 """GIN-Agent Linux Daemon: Universal Mint/Zorin/Ubuntu EU remote control, rd.gincz.com heartbeat, and GitHub auto-update."""
 
 import glob
+import hashlib
 import json
 import os
 import re
 import shutil
 import socket
 import ssl
+import struct
 import subprocess
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "v003"
+VERSION = "v004"
 INSTALL_DIR = "/opt/gin-agent"
 CONFIG_FILE = os.path.join(INSTALL_DIR, "config.json")
 STATE_FILE = os.path.join(INSTALL_DIR, "state", "heartbeat.json")
@@ -296,12 +304,49 @@ def load_runtime_config() -> tuple:
         return "", DEFAULT_GATEWAYS
 
 
+def _read_dmi(sysfs_path: str, dmi_key: str) -> str:
+    if os.path.isfile(sysfs_path):
+        try:
+            with open(sysfs_path, "r", encoding="utf-8", errors="ignore") as f:
+                v = f.read().strip()
+                if v:
+                    return v
+        except Exception:
+            pass
+    try:
+        v = subprocess.check_output(["dmidecode", "-s", dmi_key], text=True, stderr=subprocess.DEVNULL, timeout=3).strip()
+        if v:
+            return v
+    except Exception:
+        pass
+    return ""
+
+
 def get_pin() -> str:
     try:
-        with open(PIN_FILE, "r", encoding="utf-8") as f:
-            return f.read().strip()
+        uuid = _read_dmi("/sys/class/dmi/id/product_uuid", "system-uuid").upper()
+        board = _read_dmi("/sys/class/dmi/id/board_serial", "baseboard-serial-number")
+        if not uuid or uuid.lower() in ("none", "to be filled by o.e.m.", "default string"):
+            uuid = socket.gethostname()
+        if not board or board.lower() in ("none", "to be filled by o.e.m.", "default string"):
+            board = "DefaultBoard"
+        raw_pin = f"hw_win_{uuid}_{board}"
+        digest = hashlib.sha256(raw_pin.encode("utf-8")).digest()
+        num = abs(struct.unpack(">q", digest[:8])[0]) % 900000000 + 100000000
+        s = f"{num:09d}"
+        pin = f"{s[0:3]}-{s[3:6]}-{s[6:9]}"
+        try:
+            with open(PIN_FILE, "w", encoding="utf-8") as f:
+                f.write(pin + "\n")
+        except Exception:
+            pass
+        return pin
     except Exception:
-        return "000-000-000"
+        try:
+            with open(PIN_FILE, "r", encoding="utf-8") as f:
+                return f.read().strip()
+        except Exception:
+            return "000-000-000"
 
 
 def get_active_user() -> str:

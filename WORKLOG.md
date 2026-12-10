@@ -618,3 +618,7 @@ lad:OKMokm-09.
 ## [2026-12-09 03:10 CET] `[Antigravity]` — Update `AWS-29` -> `AWS-177` (`3.72.19.177`)
 - Updated `scripts/vpn_infrastructure_backup.sh` to reflect `AWS_Amazon_Zorin18_177` (`3.72.19.177`, Zorin OS 18.1 Lite).
 - Upgraded `Linux/Zorin_Beauty/Zorin_Beauty.sh` (`v001` -> `v002`): added full Zorin OS 18+ Lite (XFCE) & Core (GNOME) support, `zram` + `sysctl` lightweight optimization, Brave Browser check/install, Windows-style `Orchis-Dark` (without `--tweaks macos`), `Papirus-Dark` + `DMZ-White`, bottom-left Whisker Start Menu taskbar (`p=10`), and `Log Out.desktop` shortcut.
+
+## [2026-12-10] GIN-Agent Linux v004: Unified Cross-Platform Hardware GIN-PIN
+- **Fixed:** Replaced OS-dependent `/etc/machine-id` hashing in `GIN-Agent_Linux.sh` (`v003` -> `v004`) with the unified cross-platform DMI formula (`hw_win_{UUID_UPPER}_{BOARD_SERIAL}`, SHA-256 Big-Endian Int64), guaranteeing identical GIN-PINs across Windows, Linux, and OS reinstalls on the same motherboard/hardware.
+- **Updated:** `GIN-Agent_Linux.sh`, `GIN-Agent/GIN-Agent_Linux_v004.sh`, `GIN-Agent/linux_version.txt`.

@@ -16,6 +16,7 @@
 - Updated `.github/workflows/wp-plugins-release.yml`:
   - Checked `gh release view <tag>` before `gh release create`; if the release already exists, updates the ZIP asset via `gh release upload <tag> <archive> --clobber` instead of failing.
   - Guarded `git commit` with `git diff --cached --quiet` and added `git pull --rebase origin main` before `git push` to prevent race-condition push failures.
+- Verified that [run #48673365191](https://github.com/GinCz/Linux_Server_Public/actions/runs/48673365191) succeeded through ZIP publication and the manifest push (`dec1bfd`). GitHub Releases confirms the `wp-seo-micro-2026-12__1.42.zip` asset, and `WordPress/Plugins/updates.json` lists that version and its download URL.
 
 ## Session: 2026-12-09 — Added Theme & Icon Preview Screenshots to `Linux/screenshots/`
 

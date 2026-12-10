@@ -615,7 +615,7 @@ lad:OKMokm-09.
 
 
 
-## [2026-12-09 03:10 CET] `[Antigravity]` — Update `AWS-29` -> `AWS-177` (`3.72.19.177`)
+## [2026-12-09 03:10 CET] `[Antigravity]` — Update AWS-177 inventory (`3.72.19.177`)
 - Updated `scripts/vpn_infrastructure_backup.sh` to reflect `AWS_Amazon_Zorin18_177` (`3.72.19.177`, Zorin OS 18.1 Lite).
 - Upgraded `Linux/Zorin_Beauty/Zorin_Beauty.sh` (`v001` -> `v002`): added full Zorin OS 18+ Lite (XFCE) & Core (GNOME) support, `zram` + `sysctl` lightweight optimization, Brave Browser check/install, Windows-style `Orchis-Dark` (without `--tweaks macos`), `Papirus-Dark` + `DMZ-White`, bottom-left Whisker Start Menu taskbar (`p=10`), and `Log Out.desktop` shortcut.
 

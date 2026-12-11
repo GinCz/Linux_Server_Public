@@ -57,8 +57,8 @@ if [[ ${#SERVERS[@]} -eq 0 ]]; then
         "109_RU_FirstVDS:212.109.223.109:Ubuntu_24"
         "ORACLE_49:92.5.111.49:Debian_12_ARM"
         "ORACLE_1:130.61.212.1:Debian_12_ARM"
+        "AWS-32:18.159.50.32:Windows_10_LTSC"
         "STOLB_AdGuard_24:144.124.239.24:Debian_12"
-        "AWS_WIN_74:63.184.229.74:Windows_10_LTSC"
         "vds4you_208:195.158.255.208:Debian_12"
         "CloudCore_191:31.59.126.191:Debian_12"
     )

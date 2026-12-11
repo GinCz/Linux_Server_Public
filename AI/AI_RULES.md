@@ -52,14 +52,14 @@
 3. **Mandatory Standardized Header on Every Code Block:**
    - Every executable script or block MUST start with an exact English header comment:
      * `Execution Context :` (e.g. `PowerShell (Run as Administrator)`, `Bash (SSH root)`)
-     * `Target Server     :` (Host name and exact IP address, e.g. `AWS 82 (IP: 3.67.43.82)`, `DE-222 (IP: 152.53.182.222)`, `Local PC`)
+     * `Target Server     :` (Host name and exact IP address, e.g. `AWS 82 (IP: [retired AWS IP])`, `DE-222 (IP: 152.53.182.222)`, `Local PC`)
      * `Description       :` (Concise summary of the task and operations performed)
    - Immediately following the header, the very first executable command MUST be `clear` (PowerShell/Bash) or `cls` (CMD).
 
 ```powershell
 # =============================================================================
 # Execution Context : PowerShell (Run as Administrator)
-# Target Server     : AWS 82 (IP: 3.67.43.82)
+# Target Server     : AWS 82 (IP: [retired AWS IP])
 # Description       : Deep system cleanup, telemetry removal and volume trim
 # =============================================================================
 clear

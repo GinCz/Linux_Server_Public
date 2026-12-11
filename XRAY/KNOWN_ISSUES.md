@@ -15,7 +15,7 @@ Starting with Xray-core `v26.7.11`, the behavior of the `minClientVer` field in 
 **Where to Check in 3x-ui Panel:**
 `Edit Inbound` -> `Security` tab (Reality) -> `Min Client Version` (`minClientVer`).
 
-**Fix (Verified on AWS-12):**
+**Fix (Verified on retired-AWS-node):**
 1. Open the x-ui panel -> target inbound -> `Edit` -> `Security`.
 2. In `Min Client Version`, explicitly enter: `0.0.0`
 3. Leave `Max Client Version` empty.
@@ -24,7 +24,7 @@ Starting with Xray-core `v26.7.11`, the behavior of the `minClientVer` field in 
 **Important:** The change applies on the fly — no Xray/service restart was required, and clients connected immediately after saving.
 
 **Affected Servers:**
-Verified and fixed on AWS-12. Ensure this field is checked on all other Xray/3x-ui nodes before updating Xray-core to v26.7.11 or higher — otherwise clients will experience the same connection drop.
+Verified and fixed on retired-AWS-node. Ensure this field is checked on all other Xray/3x-ui nodes before updating Xray-core to v26.7.11 or higher — otherwise clients will experience the same connection drop.
 
 **Sources:**
 - 3x-ui v3.6.0 changelog: bundled core moved to xray-core v26.7.28, breaking change note re: minClientVer / Final Mask.

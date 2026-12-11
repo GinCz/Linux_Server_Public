@@ -58,7 +58,7 @@
 ### Goal
 
 1. Add a 3rd column `OS` (between `IP ADDRESS` and `SMB`) displaying the operating system version (`Ubuntu_24`, `Ubuntu_22`, `Debian_12`, `Windows_10`).
-2. Add support for monitoring Windows servers (`Amazon_Win_67` at `[AWS-WIN-NODE]` and `AWS_Amazon_82` at `[AWS-PROD-NODE]`) without SSH dependency.
+2. Add support for monitoring Windows servers (`Amazon_Win_67` at `[AWS-WIN-NODE]` and `retired-AWS-node` at `[AWS-PROD-NODE]`) without SSH dependency.
 3. Optimize background polling execution time for offline or non-SSH servers.
 4. Eliminate terminal unicode encoding corruption (`[?????]`) and line wrapping issues across PuTTY, Windows SSH, and RDP terminals.
 5. Apply custom compact column layout with exact user-requested spacing and 5-star graphical indicator bars (`?`/`?`).
@@ -70,7 +70,7 @@
    - **Solution:** Added explicit UTF-8 exports (`export LC_ALL=C.UTF-8`, `export LANG=C.UTF-8`) in both script header and worker subshells. Defined stars using raw UTF-8 byte sequences (`STAR_FILLED=$(printf '\xe2\x98\x85')`, `STAR_EMPTY=$(printf '\xe2\x98\x86')`), allowing bash to output raw UTF-8 streams directly to stdout without locale conversion errors.
 
 2. **First-Load Timeout Delay on Windows Nodes:**
-   - **Problem:** Initial script execution hung for 710 seconds because offline or non-SSH Windows hosts (`Amazon_Win_67` / `AWS_Amazon_82`) hit default SSH and netcat connection timeouts, stalling the main subshell `wait`.
+   - **Problem:** Initial script execution hung for 710 seconds because offline or non-SSH Windows hosts (`Amazon_Win_67` / `retired-AWS-node`) hit default SSH and netcat connection timeouts, stalling the main subshell `wait`.
    - **Solution:** Tightened SSH and probing timeouts to 1 second (`-o ConnectTimeout=1 -o ServerAliveInterval=1`, `nc -z -w 1`). If port 22 is closed/filtered, fallback to probing SMB (port 445) and RDP (port 3389) via `nc -z -w 1` and ICMP ping. If SMB port 445 is open, SMB status is set to `ON` (green) and OS is reported as `Windows_10`. Total refresh time dropped to under 1.5s.
 
 3. **Double Percentage Text Artifacts:**
@@ -100,7 +100,7 @@
 ### Goal
 
 1. Add a 3rd column OS (between IP ADDRESS and SMB) displaying the operating system version (Ubuntu_24, Ubuntu_22, Debian_12, Windows_10).
-2. Add support for monitoring Windows servers (Amazon_Win_67 at [AWS-WIN-NODE] and AWS_Amazon_82 at [AWS-PROD-NODE]) without SSH dependency.
+2. Add support for monitoring Windows servers (Amazon_Win_67 at [AWS-WIN-NODE] and retired-AWS-node at [AWS-PROD-NODE]) without SSH dependency.
 3. Optimize background polling execution time for offline or non-SSH servers.
 4. Eliminate terminal unicode encoding corruption ([?????]) and line wrapping issues across PuTTY, Windows SSH, and RDP terminals.
 5. Apply custom compact column layout with exact user-requested spacing and 5-star graphical indicator bars (?/?).
@@ -112,7 +112,7 @@
    - **Solution:** Added explicit UTF-8 exports (export LC_ALL=C.UTF-8, export LANG=C.UTF-8) in both script header and worker subshells. Defined stars using raw UTF-8 byte sequences (STAR_FILLED=, STAR_EMPTY=), allowing bash to output raw UTF-8 streams directly to stdout without locale conversion errors.
 
 2. **First-Load Timeout Delay on Windows Nodes:**
-   - **Problem:** Initial script execution hung for 710 seconds because offline or non-SSH Windows hosts (Amazon_Win_67 / AWS_Amazon_82) hit default SSH and netcat connection timeouts, stalling the main subshell wait.
+   - **Problem:** Initial script execution hung for 710 seconds because offline or non-SSH Windows hosts (Amazon_Win_67 / retired-AWS-node) hit default SSH and netcat connection timeouts, stalling the main subshell wait.
    - **Solution:** Tightened SSH and probing timeouts to 1 second (-o ConnectTimeout=1 -o ServerAliveInterval=1, 
 c -z -w 1). If port 22 is closed/filtered, fallback to probing SMB (port 445) and RDP (port 3389) via 
 c -z -w 1 and ICMP ping. If SMB port 445 is open, SMB status is set to ON (green) and OS is reported as Windows_10. Total refresh time dropped to under 1.5s.
@@ -569,7 +569,7 @@ STEP 4/4  Scan SMB for Clonezilla backup folders (blkid.list detection)
 
 
 ### 2026-09-19: Multi-Cloud Universal Backups (AWS / Oracle) & Cinnamon GUI on Oracle-157
-- **AWS-67 ([AWS-WIN-NODE]):** Offline injection of 240+ VirtIO 0.1.302-1 drivers into Windows 10 Micro image, Golden AMI mi-029ac201239a2084f, full Clonezilla & raw backups transferred to Master Node DE-222 (/BACKUP/universal/windows_10_micro_multicloud/).
+- **retired-AWS-node ([AWS-WIN-NODE]):** Offline injection of 240+ VirtIO 0.1.302-1 drivers into Windows 10 Micro image, Golden AMI mi-029ac201239a2084f, full Clonezilla & raw backups transferred to Master Node DE-222 (/BACKUP/universal/windows_10_micro_multicloud/).
 - **Oracle Cloud Cleanup:** Terminated temporary instance [ORACLE-TEMP-NODE].
 - **ORACLE_49 ([ORACLE-ARM-NODE], formerly ORACLE_157 [ORACLE-PROD-NODE], Debian 12 ARM64):**
   - Installed Cinnamon Desktop Environment (Linux Mint GUI), xRDP, Brave Browser, Telegram Desktop, RustDesk.
@@ -627,8 +627,8 @@ lad:OKMokm-09.
 
 
 
-## [2026-12-09 03:10 CET] `[Antigravity]` — Update AWS-177 inventory (`3.72.19.177`)
-- Updated `scripts/vpn_infrastructure_backup.sh` to reflect `AWS_Amazon_Zorin18_177` (`3.72.19.177`, Zorin OS 18.1 Lite).
+## [2026-12-09 03:10 CET] `[Antigravity]` — Update retired-AWS-node inventory (`[retired AWS IP]`)
+- Updated `scripts/vpn_infrastructure_backup.sh` to reflect `retired-AWS-node` (`[retired AWS IP]`, Zorin OS 18.1 Lite).
 - Upgraded `Linux/Zorin_Beauty/Zorin_Beauty.sh` (`v001` -> `v002`): added full Zorin OS 18+ Lite (XFCE) & Core (GNOME) support, `zram` + `sysctl` lightweight optimization, Brave Browser check/install, Windows-style `Orchis-Dark` (without `--tweaks macos`), `Papirus-Dark` + `DMZ-White`, bottom-left Whisker Start Menu taskbar (`p=10`), and `Log Out.desktop` shortcut.
 
 ## [2026-12-10] GIN-Agent Linux v004: Unified Cross-Platform Hardware GIN-PIN
@@ -638,3 +638,7 @@ lad:OKMokm-09.
 ## [2026-12-10] Linux/NoPass_Admin v1.0.0: Universal Password-Prompt Removal
 - **Added:** `Linux/NoPass_Admin/NoPass_Admin.sh`, `Linux/NoPass_Admin/README.md`, and updated `Linux/README.md`.
 - **Capabilities:** Configures passwordless `sudo` (`/etc/sudoers.d/99-nopass-admin`), PolicyKit (`0.105` `.pkla` + `0.120+` `.rules`), and Chromium-based browser keyring bypass (`--password-store=basic` across Brave, Chrome, Chromium, CentBrowser, Vivaldi, Edge, Opera, Yandex + APT `DPkg::Post-Invoke` hook for newly installed/updated browsers), while keeping the OS login password intact. Supports `--reset`.
+
+## [2026-12-11] AWS-32 inventory
+
+- Updated the current inventory for AWS-32 (18.159.50.32, Windows 10 LTSC, RDP 3389). Removed or redacted superseded targets so older addresses are not used by current tooling.

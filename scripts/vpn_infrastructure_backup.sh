@@ -38,9 +38,7 @@ REPLICA_DEST="/BACKUP/"
 
 # =============================================================================
 #  SERVERS LIST (6 Active Remote VPN Nodes)
-#  Note: AWS_Amazon_Zorin18_177 (3.72.19.177) is Windows 10 LTSC (No VPN, replaced old 74).
 #  It is intentionally excluded from VPN backup to prevent connection errors.
-#  AWS_88 (63.178.216.88) decommissioned/deleted.
 # =============================================================================
 declare -a VPN_NODES=(
     "STOLB_24|144.124.239.24"

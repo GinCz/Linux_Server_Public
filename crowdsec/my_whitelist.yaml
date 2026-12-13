@@ -1,0 +1,25 @@
+name: my_whitelist
+description: "Trusted IPs - servers, VPN clients, admin. v2026-07-24"
+whitelist:
+  reason: "Trusted admin, VPN clients, monitoring and partner servers"
+  ip:
+    # --- OWN SERVERS ---
+    - "xxx.xxx.xxx.222"   # DE_222: FastPanel + CloudFlare + Samba + XRAY VPN + CryptoBot
+    - "xxx.xxx.xxx.109"  # RU_109: FastPanel + Samba + XRAY VPN
+    - "195.158.255.208"  # vds4you_208: Debian 12 Node
+    - "31.59.126.191"    # CloudCore_191: Debian 12 Node
+    - "92.5.111.49"       # ORACLE_49: Always Free 1 (ранее ORACLE_157)
+    - "130.61.212.1"      # ORACLE_1: Always Free 2 (ранее ORACLE_118)
+
+    # --- VPN NODES ---
+    - "78.40.193.108"    # VPN_4ER_108: XRAY + Samba
+    - "144.124.239.24"   # VPN_STOLB_24: XRAY + Samba + AdGuard Home
+    - "195.63.138.33"    # VPN_PILIK_33: XRAY + Samba
+
+  cidr:
+    # --- HOME IP RANGES ---
+    - "185.100.197.0/24" # HOME_IP_1: Home IP range
+    - "185.14.232.0/23"  # HOME_IP_2: Home IP range
+
+    # --- NOTIX WORK ---
+    - "90.181.133.0/24"  # NOTIX Work Subnet (remote laptop)
